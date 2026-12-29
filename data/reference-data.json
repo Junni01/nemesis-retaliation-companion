@@ -1,0 +1,1210 @@
+{
+  "rooms": [
+    {
+      "title": "Alarm Room",
+      "number": "10",
+      "group": "Room type ?",
+      "computer": "Yes",
+      "items": "Green, Red",
+      "text": "Resolve or discard a Noise marker from a chosen Corridor in the Facility.",
+      "notes": [
+        {
+          "source": "FAQ v1.2 · General rules 6 and 8",
+          "text": "A Noise marker must exist to be resolved or discarded. Noise markers can be placed or discarded through closed Doors."
+        },
+        {
+          "source": "Rulebook · page 25",
+          "text": "Resolve means remove the marker and draw an Intruder token for that corridor; discard means remove it without drawing. Use Resolve noise token in the app only for the first option."
+        }
+      ],
+      "commonRules": [
+        {
+          "source": "Rulebook · pages 12, 13 and 20",
+          "text": "The Basic Action Use the Room costs 2 Action cards. Follow the cost of a specific card or Item if it provides another way to use a room. Choose one effect separated by OR and resolve it entirely; you cannot choose an effect you cannot fully perform."
+        },
+        {
+          "source": "Rulebook · page 23; FAQ v1.2 · General rules 2",
+          "text": "A room with a Malfunction marker cannot be used unless a specific effect overrides this. Its Item icons remain available, and its Computer icon remains available unless a specific effect says otherwise."
+        },
+        {
+          "source": "Rulebook · pages 23 and 29",
+          "text": "Fire does not disable a Room Action, but ending your turn in a burning room costs 1 HP. Keep the room’s limits on Secure tokens and Malfunctions."
+        }
+      ],
+      "sources": [
+        "Official Rooms Help Sheet · room 10",
+        "Rulebook · pages 12–13, 19–20 and 23"
+      ]
+    },
+    {
+      "title": "Armory",
+      "number": "5",
+      "group": "Room type ?",
+      "computer": "No",
+      "items": "Red ×3",
+      "text": "Gain any number of Ammo tokens and Grenade tokens.\n\nAll gained Tactical Gear tokens must be placed in empty Tactical Gear slots. You may discard any number of your Tactical Gear tokens once, before or during this Action.",
+      "notes": [],
+      "commonRules": [
+        {
+          "source": "Rulebook · pages 12, 13 and 20",
+          "text": "The Basic Action Use the Room costs 2 Action cards. Follow the cost of a specific card or Item if it provides another way to use a room. Choose one effect separated by OR and resolve it entirely; you cannot choose an effect you cannot fully perform."
+        },
+        {
+          "source": "Rulebook · page 23; FAQ v1.2 · General rules 2",
+          "text": "A room with a Malfunction marker cannot be used unless a specific effect overrides this. Its Item icons remain available, and its Computer icon remains available unless a specific effect says otherwise."
+        },
+        {
+          "source": "Rulebook · pages 23 and 29",
+          "text": "Fire does not disable a Room Action, but ending your turn in a burning room costs 1 HP. Keep the room’s limits on Secure tokens and Malfunctions."
+        }
+      ],
+      "sources": [
+        "Official Rooms Help Sheet · room 5",
+        "Rulebook · pages 12–13, 19–20 and 23"
+      ]
+    },
+    {
+      "title": "Cooling System",
+      "number": "21",
+      "group": "Room type B",
+      "computer": "Yes",
+      "items": "Yellow ×3",
+      "text": "Activate the Autodestruction Procedure.",
+      "notes": [
+        {
+          "source": "Rulebook · page 38",
+          "text": "To activate Autodestruction, place its token 5 spaces ahead of the current Round marker, leaving 4 empty spaces between. If there are not enough spaces, place it beyond the final space; destruction occurs at game end. Only the Reactor can switch it off."
+        },
+        {
+          "source": "FAQ v1.2 · General rules 3",
+          "text": "If Autodestruction is active when the game ends, destroy the Facility before the end-game sequence. Characters still inside, including Hibernated Characters, die."
+        },
+        {
+          "source": "Rooms Help Sheet · Reactor",
+          "text": "Once the Reactor has removed the Autodestruction token from the game, Autodestruction cannot be activated again."
+        }
+      ],
+      "commonRules": [
+        {
+          "source": "Rulebook · pages 12, 13 and 20",
+          "text": "The Basic Action Use the Room costs 2 Action cards. Follow the cost of a specific card or Item if it provides another way to use a room. Choose one effect separated by OR and resolve it entirely; you cannot choose an effect you cannot fully perform."
+        },
+        {
+          "source": "Rulebook · page 23; FAQ v1.2 · General rules 2",
+          "text": "A room with a Malfunction marker cannot be used unless a specific effect overrides this. Its Item icons remain available, and its Computer icon remains available unless a specific effect says otherwise."
+        },
+        {
+          "source": "Rulebook · pages 23 and 29",
+          "text": "Fire does not disable a Room Action, but ending your turn in a burning room costs 1 HP. Keep the room’s limits on Secure tokens and Malfunctions."
+        }
+      ],
+      "sources": [
+        "Official Rooms Help Sheet · room 21",
+        "Rulebook · pages 12–13, 19–20 and 23"
+      ]
+    },
+    {
+      "title": "Decontamination Room",
+      "number": "13",
+      "group": "Room type ?",
+      "computer": "No",
+      "items": "Green ×3",
+      "text": "Discard all Action cards and spend 2 Oxygen to remove all Contaminations from your deck and discard pile without scanning.\n\nYou may not perform this Room Action if you have 1 Oxygen or fewer (if you would gain a Suffocation token as a result).",
+      "notes": [
+        {
+          "source": "Rooms Help Sheet · Decontamination Room",
+          "text": "You need at least 2 Oxygen before performing this effect. Discarding all Action cards also moves any Contamination cards in hand into the discard pile before the removal. Do not scan the removed cards."
+        }
+      ],
+      "commonRules": [
+        {
+          "source": "Rulebook · pages 12, 13 and 20",
+          "text": "The Basic Action Use the Room costs 2 Action cards. Follow the cost of a specific card or Item if it provides another way to use a room. Choose one effect separated by OR and resolve it entirely; you cannot choose an effect you cannot fully perform."
+        },
+        {
+          "source": "Rulebook · page 23; FAQ v1.2 · General rules 2",
+          "text": "A room with a Malfunction marker cannot be used unless a specific effect overrides this. Its Item icons remain available, and its Computer icon remains available unless a specific effect says otherwise."
+        },
+        {
+          "source": "Rulebook · pages 23 and 29",
+          "text": "Fire does not disable a Room Action, but ending your turn in a burning room costs 1 HP. Keep the room’s limits on Secure tokens and Malfunctions."
+        }
+      ],
+      "sources": [
+        "Official Rooms Help Sheet · room 13",
+        "Rulebook · pages 12–13, 19–20 and 23"
+      ]
+    },
+    {
+      "title": "Door Control Room",
+      "number": "6",
+      "group": "Room type ?",
+      "computer": "Yes",
+      "items": "Red, Yellow",
+      "text": "Open and/or Close any number of Doors in a chosen Section.\n\nDoors may be Closed only on Door slots.",
+      "notes": [],
+      "commonRules": [
+        {
+          "source": "Rulebook · pages 12, 13 and 20",
+          "text": "The Basic Action Use the Room costs 2 Action cards. Follow the cost of a specific card or Item if it provides another way to use a room. Choose one effect separated by OR and resolve it entirely; you cannot choose an effect you cannot fully perform."
+        },
+        {
+          "source": "Rulebook · page 23; FAQ v1.2 · General rules 2",
+          "text": "A room with a Malfunction marker cannot be used unless a specific effect overrides this. Its Item icons remain available, and its Computer icon remains available unless a specific effect says otherwise."
+        },
+        {
+          "source": "Rulebook · pages 23 and 29",
+          "text": "Fire does not disable a Room Action, but ending your turn in a burning room costs 1 HP. Keep the room’s limits on Secure tokens and Malfunctions."
+        }
+      ],
+      "sources": [
+        "Official Rooms Help Sheet · room 6",
+        "Rulebook · pages 12–13, 19–20 and 23"
+      ]
+    },
+    {
+      "title": "Drilling Station",
+      "number": "17",
+      "group": "Room type A",
+      "computer": "Yes",
+      "items": "Yellow ×3",
+      "text": "Place a new Corridor leading from the Room with the Robot.\n\nThis Corridor may be placed leading to an already Discovered Room or to an Undiscovered Room.",
+      "notes": [
+        {
+          "source": "FAQ v1.2 · Rooms 1",
+          "text": "You cannot use the Drilling Station if the Robot has a Malfunction marker."
+        },
+        {
+          "source": "Rulebook · pages 19, 23 and 37",
+          "text": "The Robot must have been revealed and be usable. Its Malfunction disables Rooms that interact with it. A new corridor must fit inside the Facility borders."
+        }
+      ],
+      "commonRules": [
+        {
+          "source": "Rulebook · pages 12, 13 and 20",
+          "text": "The Basic Action Use the Room costs 2 Action cards. Follow the cost of a specific card or Item if it provides another way to use a room. Choose one effect separated by OR and resolve it entirely; you cannot choose an effect you cannot fully perform."
+        },
+        {
+          "source": "Rulebook · page 23; FAQ v1.2 · General rules 2",
+          "text": "A room with a Malfunction marker cannot be used unless a specific effect overrides this. Its Item icons remain available, and its Computer icon remains available unless a specific effect says otherwise."
+        },
+        {
+          "source": "Rulebook · pages 23 and 29",
+          "text": "Fire does not disable a Room Action, but ending your turn in a burning room costs 1 HP. Keep the room’s limits on Secure tokens and Malfunctions."
+        }
+      ],
+      "sources": [
+        "Official Rooms Help Sheet · room 17",
+        "Rulebook · pages 12–13, 19–20 and 23"
+      ]
+    },
+    {
+      "title": "Emergency Room",
+      "number": "3",
+      "group": "Room type ?",
+      "computer": "No",
+      "items": "Green ×3",
+      "text": "Restore 2 HP.\nOR\nDiscard 1 Serious Wound.",
+      "notes": [
+        {
+          "source": "FAQ v1.2 · Items and Tactical Gear 8; Rulebook · page 29",
+          "text": "With their consent, you may apply the HP restoration or Serious Wound removal to another Character in the same room. Interplay applies to these effects from Room Actions as well as cards and Items."
+        }
+      ],
+      "commonRules": [
+        {
+          "source": "Rulebook · pages 12, 13 and 20",
+          "text": "The Basic Action Use the Room costs 2 Action cards. Follow the cost of a specific card or Item if it provides another way to use a room. Choose one effect separated by OR and resolve it entirely; you cannot choose an effect you cannot fully perform."
+        },
+        {
+          "source": "Rulebook · page 23; FAQ v1.2 · General rules 2",
+          "text": "A room with a Malfunction marker cannot be used unless a specific effect overrides this. Its Item icons remain available, and its Computer icon remains available unless a specific effect says otherwise."
+        },
+        {
+          "source": "Rulebook · pages 23 and 29",
+          "text": "Fire does not disable a Room Action, but ending your turn in a burning room costs 1 HP. Keep the room’s limits on Secure tokens and Malfunctions."
+        }
+      ],
+      "sources": [
+        "Official Rooms Help Sheet · room 3",
+        "Rulebook · pages 12–13, 19–20 and 23"
+      ]
+    },
+    {
+      "title": "Escape Shuttle",
+      "number": "24",
+      "group": "Room type C",
+      "computer": "No",
+      "items": "Green, Red",
+      "text": "Make a Noise roll to get into the Escape Shuttle.\n\nIf there is an Intruder in your Room after the Noise roll, this Action fails.\nWhen a Character Escapes using the Escape Shuttle, the Escape Shuttle cannot be used again in that game – there is only 1 shuttle available.",
+      "notes": [
+        {
+          "source": "Rulebook · pages 19 and 38",
+          "text": "Only 1 Character can Escape by Shuttle during the game. Complete the Noise roll first; any Intruder in the room afterward makes the attempt fail. On success, the Character Escapes immediately and takes no further part until the end-game checks. Anti-Aircraft systems do not affect the Shuttle."
+        }
+      ],
+      "commonRules": [
+        {
+          "source": "Rulebook · pages 12, 13 and 20",
+          "text": "The Basic Action Use the Room costs 2 Action cards. Follow the cost of a specific card or Item if it provides another way to use a room. Choose one effect separated by OR and resolve it entirely; you cannot choose an effect you cannot fully perform."
+        },
+        {
+          "source": "Rulebook · page 23; FAQ v1.2 · General rules 2",
+          "text": "A room with a Malfunction marker cannot be used unless a specific effect overrides this. Its Item icons remain available, and its Computer icon remains available unless a specific effect says otherwise."
+        },
+        {
+          "source": "Rulebook · pages 23 and 29",
+          "text": "Fire does not disable a Room Action, but ending your turn in a burning room costs 1 HP. Keep the room’s limits on Secure tokens and Malfunctions."
+        }
+      ],
+      "sources": [
+        "Official Rooms Help Sheet · room 24",
+        "Rulebook · pages 12–13, 19–20 and 23"
+      ]
+    },
+    {
+      "title": "Experimental Military Lab",
+      "number": "11",
+      "group": "Room type ?",
+      "computer": "No",
+      "items": "Red, Yellow",
+      "text": "Gain any number of Ammo tokens.\nOR\nDraw 2 random Support Equipments. You may keep 1 of them and discard the other.\n\nAll gained Tactical Gear tokens must be placed in empty Tactical Gear slots. You may discard any number of your Tactical Gear tokens once, before or during this Action.\nMake sure that no Support Equipment cards used in Setup were shuffled back into the Support Equipment deck.",
+      "notes": [],
+      "commonRules": [
+        {
+          "source": "Rulebook · pages 12, 13 and 20",
+          "text": "The Basic Action Use the Room costs 2 Action cards. Follow the cost of a specific card or Item if it provides another way to use a room. Choose one effect separated by OR and resolve it entirely; you cannot choose an effect you cannot fully perform."
+        },
+        {
+          "source": "Rulebook · page 23; FAQ v1.2 · General rules 2",
+          "text": "A room with a Malfunction marker cannot be used unless a specific effect overrides this. Its Item icons remain available, and its Computer icon remains available unless a specific effect says otherwise."
+        },
+        {
+          "source": "Rulebook · pages 23 and 29",
+          "text": "Fire does not disable a Room Action, but ending your turn in a burning room costs 1 HP. Keep the room’s limits on Secure tokens and Malfunctions."
+        }
+      ],
+      "sources": [
+        "Official Rooms Help Sheet · room 11",
+        "Rulebook · pages 12–13, 19–20 and 23"
+      ]
+    },
+    {
+      "title": "Gunnery Room",
+      "number": "8",
+      "group": "Room type ?",
+      "computer": "Yes",
+      "items": "Red ×3",
+      "text": "Choose a Corridor adjacent to a Room with a Red Item and without a Malfunction marker. Roll a Burst die and deal Hits equal to the result in that Corridor.\n\nNote that \"roll a Burst die\" does not mean a Burst Action, so it does not require spending Ammo tokens.",
+      "notes": [
+        {
+          "source": "Rooms Help Sheet · Gunnery Room",
+          "text": "The room with the Red Item icon must have no Malfunction marker. Roll the Burst die without spending Ammo: this is not a Burst Action."
+        },
+        {
+          "source": "FAQ v1.2 · General rules 2",
+          "text": "A Malfunction normally leaves Item and Computer icons intact. The no-Malfunction condition here is an explicit restriction of this Room effect."
+        }
+      ],
+      "commonRules": [
+        {
+          "source": "Rulebook · pages 12, 13 and 20",
+          "text": "The Basic Action Use the Room costs 2 Action cards. Follow the cost of a specific card or Item if it provides another way to use a room. Choose one effect separated by OR and resolve it entirely; you cannot choose an effect you cannot fully perform."
+        },
+        {
+          "source": "Rulebook · page 23; FAQ v1.2 · General rules 2",
+          "text": "A room with a Malfunction marker cannot be used unless a specific effect overrides this. Its Item icons remain available, and its Computer icon remains available unless a specific effect says otherwise."
+        },
+        {
+          "source": "Rulebook · pages 23 and 29",
+          "text": "Fire does not disable a Room Action, but ending your turn in a burning room costs 1 HP. Keep the room’s limits on Secure tokens and Malfunctions."
+        }
+      ],
+      "sources": [
+        "Official Rooms Help Sheet · room 8",
+        "Rulebook · pages 12–13, 19–20 and 23"
+      ]
+    },
+    {
+      "title": "Hibernatorium",
+      "number": "18",
+      "group": "Section B · Border room",
+      "computer": "No",
+      "items": "—",
+      "text": "Make a Noise Roll to Hibernate.\n\nYou can only perform this Room's effect if the Hibernatorium is active. The Hibernatorium can be turned active in Life Support Control C.\nIf there is an Intruder in your Room after the Noise roll, this Action fails.",
+      "notes": [
+        {
+          "source": "Rulebook · pages 19 and 38",
+          "text": "It begins Undiscovered and Inactive. It must be Discovered and Active before use. After the Noise roll, any Intruder in the room makes the attempt fail. Success removes you from further play, but Hibernation does not count as Escape and does not protect you from Facility destruction."
+        },
+        {
+          "source": "Objectives Help Sheet · Reconnaissance",
+          "text": "For all Section B rooms to count as Discovered, the Hibernatorium must be connected by a corridor to at least 1 room."
+        },
+        {
+          "source": "FAQ v1.2 · General rules 4",
+          "text": "Exploration effects that close Doors around a newly placed room close only Doors touching that room. They do not close Hibernatorium Doors."
+        }
+      ],
+      "commonRules": [
+        {
+          "source": "Rulebook · pages 12, 13 and 20",
+          "text": "The Basic Action Use the Room costs 2 Action cards. Follow the cost of a specific card or Item if it provides another way to use a room. Choose one effect separated by OR and resolve it entirely; you cannot choose an effect you cannot fully perform."
+        },
+        {
+          "source": "Rulebook · page 23; FAQ v1.2 · General rules 2",
+          "text": "A room with a Malfunction marker cannot be used unless a specific effect overrides this. Its Item icons remain available, and its Computer icon remains available unless a specific effect says otherwise."
+        },
+        {
+          "source": "Rulebook · pages 23 and 29",
+          "text": "Fire does not disable a Room Action, but ending your turn in a burning room costs 1 HP. Keep the room’s limits on Secure tokens and Malfunctions."
+        }
+      ],
+      "sources": [
+        "Official Rooms Help Sheet · room 18",
+        "Rulebook · pages 12–13, 19–20 and 23"
+      ]
+    },
+    {
+      "title": "Landing Zone",
+      "number": "14",
+      "group": "Section A · Border room",
+      "computer": "No",
+      "items": "—",
+      "text": "Gain any number of Tactical Gear tokens from the connected slots.\nOR\nMake a Noise roll to get into the Lander.\n\nAll gained Tactical Gear tokens must be placed in empty Tactical Gear slots. You may discard any number of your Tactical Gear tokens once, before or during this Action.\nYou can only get into the Lander if the Lander token is already in this Room. If there is an Intruder in your Room after the Noise roll, this Action fails.",
+      "notes": [
+        {
+          "source": "Rulebook · pages 37–38",
+          "text": "The Lander must have landed before you can board it. Finish the Noise roll: if any Intruder is in the Landing Zone afterward, boarding fails. Boarding is not Escape yet; you wait inside until launch."
+        },
+        {
+          "source": "Rulebook · page 37",
+          "text": "While in the Lander, your only Action is Pass. You cannot voluntarily leave, lose Oxygen or take damage, but Facility destruction still affects you. An Intruder appearing in the Landing Zone ejects everyone from the Lander."
+        },
+        {
+          "source": "Rulebook · page 37",
+          "text": "At the very start of the Event Phase, any Character inside may launch the Lander. One player’s decision is enough; all aboard Escape and the Lander is removed. Everyone aboard still takes part in Cleanup while waiting."
+        },
+        {
+          "source": "FAQ v1.2 · General rules 10",
+          "text": "Intruders do not move toward Characters inside the Lander."
+        }
+      ],
+      "commonRules": [
+        {
+          "source": "Rulebook · pages 12, 13 and 20",
+          "text": "The Basic Action Use the Room costs 2 Action cards. Follow the cost of a specific card or Item if it provides another way to use a room. Choose one effect separated by OR and resolve it entirely; you cannot choose an effect you cannot fully perform."
+        },
+        {
+          "source": "Rulebook · page 23; FAQ v1.2 · General rules 2",
+          "text": "A room with a Malfunction marker cannot be used unless a specific effect overrides this. Its Item icons remain available, and its Computer icon remains available unless a specific effect says otherwise."
+        },
+        {
+          "source": "Rulebook · pages 23 and 29",
+          "text": "Fire does not disable a Room Action, but ending your turn in a burning room costs 1 HP. Keep the room’s limits on Secure tokens and Malfunctions."
+        }
+      ],
+      "sources": [
+        "Official Rooms Help Sheet · room 14",
+        "Rulebook · pages 12–13, 19–20 and 23"
+      ]
+    },
+    {
+      "title": "Life Support Control \"A\"",
+      "number": "15",
+      "group": "Room type A",
+      "computer": "Yes",
+      "items": "Green, Red",
+      "text": "Flip a Life Support token in Section A.\nOR\nDiscard a Fire marker from any Room in the Facility.\nWith this Room's top effect you can activate or deactivate the Life Support System in the \"A\" Section.",
+      "notes": [
+        {
+          "source": "Rulebook · pages 12 and 19",
+          "text": "The Section A Life Support state determines Oxygen loss at the end of each Character’s turn there. A Reactor shutdown removes the Life Support tokens permanently; you cannot turn them on again."
+        }
+      ],
+      "commonRules": [
+        {
+          "source": "Rulebook · pages 12, 13 and 20",
+          "text": "The Basic Action Use the Room costs 2 Action cards. Follow the cost of a specific card or Item if it provides another way to use a room. Choose one effect separated by OR and resolve it entirely; you cannot choose an effect you cannot fully perform."
+        },
+        {
+          "source": "Rulebook · page 23; FAQ v1.2 · General rules 2",
+          "text": "A room with a Malfunction marker cannot be used unless a specific effect overrides this. Its Item icons remain available, and its Computer icon remains available unless a specific effect says otherwise."
+        },
+        {
+          "source": "Rulebook · pages 23 and 29",
+          "text": "Fire does not disable a Room Action, but ending your turn in a burning room costs 1 HP. Keep the room’s limits on Secure tokens and Malfunctions."
+        }
+      ],
+      "sources": [
+        "Official Rooms Help Sheet · room 15",
+        "Rulebook · pages 12–13, 19–20 and 23"
+      ]
+    },
+    {
+      "title": "Life Support Control \"B\"",
+      "number": "19",
+      "group": "Room type B",
+      "computer": "No",
+      "items": "Green, Red",
+      "text": "Flip a Life Support token in Section B.\nOR\nLook at both Anti-Aircraft tokens and place them in any order.\n\nWith this Room's top effect you can activate or deactivate the Life Support System in the \"B\" Section.\nRemember that the top Anti-Aircraft token indicates the current status of the Anti-Aircraft system.\nYou are not required to share how tokens are placed, nor if you have swapped them or not.",
+      "notes": [
+        {
+          "source": "Rulebook · pages 12, 19 and 37",
+          "text": "Changing Anti-Aircraft token order is secret; you may discuss or lie about it but cannot show the tokens. When the Lander attempts to land, check the top token: Active destroys the Lander, Inactive lands it safely. After successful landing, remove the Anti-Aircraft tokens."
+        },
+        {
+          "source": "Rooms Help Sheet · Reactor",
+          "text": "After Reactor shutdown, the removed Life Support and Anti-Aircraft tokens cannot be restored. The Anti-Aircraft system counts as Inactive."
+        }
+      ],
+      "commonRules": [
+        {
+          "source": "Rulebook · pages 12, 13 and 20",
+          "text": "The Basic Action Use the Room costs 2 Action cards. Follow the cost of a specific card or Item if it provides another way to use a room. Choose one effect separated by OR and resolve it entirely; you cannot choose an effect you cannot fully perform."
+        },
+        {
+          "source": "Rulebook · page 23; FAQ v1.2 · General rules 2",
+          "text": "A room with a Malfunction marker cannot be used unless a specific effect overrides this. Its Item icons remain available, and its Computer icon remains available unless a specific effect says otherwise."
+        },
+        {
+          "source": "Rulebook · pages 23 and 29",
+          "text": "Fire does not disable a Room Action, but ending your turn in a burning room costs 1 HP. Keep the room’s limits on Secure tokens and Malfunctions."
+        }
+      ],
+      "sources": [
+        "Official Rooms Help Sheet · room 19",
+        "Rulebook · pages 12–13, 19–20 and 23"
+      ]
+    },
+    {
+      "title": "Life Support Control \"C\"",
+      "number": "22",
+      "group": "Room type C",
+      "computer": "No",
+      "items": "Green, Red",
+      "text": "Flip a Life Support token in Section C.\nOR\nFlip a Hibernatorium token to its active side.\n\nWith this Room's top effect you can activate or deactivate the Life Support System in the \"C\" Section.\nWith this Room's lower effect you can only activate the Hibernatorium (but you cannot deactivate it this way).",
+      "notes": [
+        {
+          "source": "Rooms Help Sheet · Life Support Control C and Reactor",
+          "text": "The Hibernatorium option activates it; it cannot deactivate it. Reactor shutdown removes the Life Support tokens but not the Hibernatorium token. You cannot restore a removed Life Support token."
+        }
+      ],
+      "commonRules": [
+        {
+          "source": "Rulebook · pages 12, 13 and 20",
+          "text": "The Basic Action Use the Room costs 2 Action cards. Follow the cost of a specific card or Item if it provides another way to use a room. Choose one effect separated by OR and resolve it entirely; you cannot choose an effect you cannot fully perform."
+        },
+        {
+          "source": "Rulebook · page 23; FAQ v1.2 · General rules 2",
+          "text": "A room with a Malfunction marker cannot be used unless a specific effect overrides this. Its Item icons remain available, and its Computer icon remains available unless a specific effect says otherwise."
+        },
+        {
+          "source": "Rulebook · pages 23 and 29",
+          "text": "Fire does not disable a Room Action, but ending your turn in a burning room costs 1 HP. Keep the room’s limits on Secure tokens and Malfunctions."
+        }
+      ],
+      "sources": [
+        "Official Rooms Help Sheet · room 22",
+        "Rulebook · pages 12–13, 19–20 and 23"
+      ]
+    },
+    {
+      "title": "Nest",
+      "number": "25",
+      "group": "Room type C",
+      "computer": "No",
+      "items": "—",
+      "text": "No Secure tokens allowed. No Malfunction markers allowed.\nTake/Destroy 1 Intruder Egg and make a Noise roll.\n\nTake/destroy an Intruder Egg from the Nest space on the Section \"C\" border piece.\nRemember: Eggs are considered Heavy Items!",
+      "notes": [
+        {
+          "source": "Rulebook · pages 20 and 23",
+          "text": "The Eggs space on the Section C border is an extension of this room. It starts with 5 Eggs. After Characters take or destroy all Eggs there, place a Universal marker on the Eggs space to record that the Nest is destroyed. It stays destroyed even if Eggs are later added."
+        },
+        {
+          "source": "Rulebook · pages 20, 23 and 29",
+          "text": "Eggs are Heavy Items and require a Hand slot when carried. Fire in the Nest removes 1 Egg during the Intruders Burning step. Taking or destroying an Egg with the Room Action requires a Noise roll."
+        },
+        {
+          "source": "FAQ v1.2 · Rooms 4",
+          "text": "A Fire marker in the Nest at the end of the game does not make the Nest destroyed while Eggs remain."
+        },
+        {
+          "source": "Objectives Help Sheet · Game terms",
+          "text": "Destruction of the Facility also destroys the Nest."
+        }
+      ],
+      "commonRules": [
+        {
+          "source": "Rulebook · pages 12, 13 and 20",
+          "text": "The Basic Action Use the Room costs 2 Action cards. Follow the cost of a specific card or Item if it provides another way to use a room. Choose one effect separated by OR and resolve it entirely; you cannot choose an effect you cannot fully perform."
+        },
+        {
+          "source": "Rulebook · page 23; FAQ v1.2 · General rules 2",
+          "text": "A room with a Malfunction marker cannot be used unless a specific effect overrides this. Its Item icons remain available, and its Computer icon remains available unless a specific effect says otherwise."
+        },
+        {
+          "source": "Rulebook · pages 23 and 29",
+          "text": "Fire does not disable a Room Action, but ending your turn in a burning room costs 1 HP. Keep the room’s limits on Secure tokens and Malfunctions."
+        }
+      ],
+      "sources": [
+        "Official Rooms Help Sheet · room 25",
+        "Rulebook · pages 12–13, 19–20 and 23"
+      ]
+    },
+    {
+      "title": "Pressure Control",
+      "number": "9",
+      "group": "Room type ?",
+      "computer": "Yes",
+      "items": "Yellow ×3",
+      "text": "Move 1 Intruder anywhere in the Facility.\n\nThe Intruder may be moved in any direction (from a Room to a Corridor or from a Corridor to a Room).",
+      "notes": [
+        {
+          "source": "Rulebook · pages 30–32; FAQ v1.2 · General rules 8",
+          "text": "A moved Intruder entering an occupied room attempts an attack as normal. If your effect caused it to enter, it attacks your Character if possible; otherwise it attacks the Character first in turn order. Secure tokens can prevent this incoming attack. Closed Doors block effects that move objects through them."
+        }
+      ],
+      "commonRules": [
+        {
+          "source": "Rulebook · pages 12, 13 and 20",
+          "text": "The Basic Action Use the Room costs 2 Action cards. Follow the cost of a specific card or Item if it provides another way to use a room. Choose one effect separated by OR and resolve it entirely; you cannot choose an effect you cannot fully perform."
+        },
+        {
+          "source": "Rulebook · page 23; FAQ v1.2 · General rules 2",
+          "text": "A room with a Malfunction marker cannot be used unless a specific effect overrides this. Its Item icons remain available, and its Computer icon remains available unless a specific effect says otherwise."
+        },
+        {
+          "source": "Rulebook · pages 23 and 29",
+          "text": "Fire does not disable a Room Action, but ending your turn in a burning room costs 1 HP. Keep the room’s limits on Secure tokens and Malfunctions."
+        }
+      ],
+      "sources": [
+        "Official Rooms Help Sheet · room 9",
+        "Rulebook · pages 12–13, 19–20 and 23"
+      ]
+    },
+    {
+      "title": "Reactor",
+      "number": "23",
+      "group": "Room type C",
+      "computer": "No",
+      "items": "Red, Yellow",
+      "text": "Remove all Life Support tokens, Autodestruction token, and both Anti-Aircraft tokens from the game.\n\nAfter removing these tokens: treat all Sections as having an Inactive Life Support System token. Treat the Anti-Aircraft System as Inactive. Remove the Autodestruction token even if it is already on the Round track. Life Support Systems, Anti-Aircraft and Autodestruction cannot be turned on again.",
+      "notes": [
+        {
+          "source": "Rulebook · pages 19 and 38",
+          "text": "Shutting down the Reactor prevents future Autodestruction and makes all Life Support Systems permanently Inactive. It is not the destruction of the Facility. An already active Hibernatorium is not turned off by this effect."
+        },
+        {
+          "source": "Objectives Help Sheet · Facility Restart",
+          "text": "To check the Reactor shutdown requirement at game end, check whether the Autodestruction token has been removed from the game."
+        }
+      ],
+      "commonRules": [
+        {
+          "source": "Rulebook · pages 12, 13 and 20",
+          "text": "The Basic Action Use the Room costs 2 Action cards. Follow the cost of a specific card or Item if it provides another way to use a room. Choose one effect separated by OR and resolve it entirely; you cannot choose an effect you cannot fully perform."
+        },
+        {
+          "source": "Rulebook · page 23; FAQ v1.2 · General rules 2",
+          "text": "A room with a Malfunction marker cannot be used unless a specific effect overrides this. Its Item icons remain available, and its Computer icon remains available unless a specific effect says otherwise."
+        },
+        {
+          "source": "Rulebook · pages 23 and 29",
+          "text": "Fire does not disable a Room Action, but ending your turn in a burning room costs 1 HP. Keep the room’s limits on Secure tokens and Malfunctions."
+        }
+      ],
+      "sources": [
+        "Official Rooms Help Sheet · room 23",
+        "Rulebook · pages 12–13, 19–20 and 23"
+      ]
+    },
+    {
+      "title": "Security Robot Room",
+      "number": "7",
+      "group": "Room type ?",
+      "computer": "Yes",
+      "items": "Red, Yellow",
+      "text": "Place 1 Secure token in the Room with the Robot.\nOR\nReinforce an empty Corridor adjacent to the Room with the Robot.",
+      "notes": [
+        {
+          "source": "Rulebook · pages 23 and 37",
+          "text": "A malfunctioning Robot cannot be used by Rooms that interact with it. You cannot Secure a room with an Intruder; the normal limit is 3 Secure tokens. Reinforcement requires an empty corridor and cannot be done through a closed Door. Noise alone does not make a corridor occupied."
+        }
+      ],
+      "commonRules": [
+        {
+          "source": "Rulebook · pages 12, 13 and 20",
+          "text": "The Basic Action Use the Room costs 2 Action cards. Follow the cost of a specific card or Item if it provides another way to use a room. Choose one effect separated by OR and resolve it entirely; you cannot choose an effect you cannot fully perform."
+        },
+        {
+          "source": "Rulebook · page 23; FAQ v1.2 · General rules 2",
+          "text": "A room with a Malfunction marker cannot be used unless a specific effect overrides this. Its Item icons remain available, and its Computer icon remains available unless a specific effect says otherwise."
+        },
+        {
+          "source": "Rulebook · pages 23 and 29",
+          "text": "Fire does not disable a Room Action, but ending your turn in a burning room costs 1 HP. Keep the room’s limits on Secure tokens and Malfunctions."
+        }
+      ],
+      "sources": [
+        "Official Rooms Help Sheet · room 7",
+        "Rulebook · pages 12–13, 19–20 and 23"
+      ]
+    },
+    {
+      "title": "Server Room",
+      "number": "20",
+      "group": "Room type B",
+      "computer": "Yes",
+      "items": "Red, Yellow",
+      "text": "Use any Discovered Computer Room in the Facility.\nOR\nGain a Data token (if you don't have one).\n\nPlease note that you may not use a Room with a Malfunction marker in this way.",
+      "notes": [
+        {
+          "source": "Rulebook · page 37; Objectives Help Sheet · Data token",
+          "text": "A Data token cannot be lost or traded. A Character with Data can activate the Robot remotely without discarding the additional Action card normally required for remote activation."
+        },
+        {
+          "source": "FAQ v1.2 · General rules 2",
+          "text": "A Malfunction does not erase a Computer icon. However, the Server Room’s remote-use effect explicitly forbids using a malfunctioning target room. The Server Room itself must also be usable unless a specific effect overrides that restriction."
+        }
+      ],
+      "commonRules": [
+        {
+          "source": "Rulebook · pages 12, 13 and 20",
+          "text": "The Basic Action Use the Room costs 2 Action cards. Follow the cost of a specific card or Item if it provides another way to use a room. Choose one effect separated by OR and resolve it entirely; you cannot choose an effect you cannot fully perform."
+        },
+        {
+          "source": "Rulebook · page 23; FAQ v1.2 · General rules 2",
+          "text": "A room with a Malfunction marker cannot be used unless a specific effect overrides this. Its Item icons remain available, and its Computer icon remains available unless a specific effect says otherwise."
+        },
+        {
+          "source": "Rulebook · pages 23 and 29",
+          "text": "Fire does not disable a Room Action, but ending your turn in a burning room costs 1 HP. Keep the room’s limits on Secure tokens and Malfunctions."
+        }
+      ],
+      "sources": [
+        "Official Rooms Help Sheet · room 20",
+        "Rulebook · pages 12–13, 19–20 and 23"
+      ]
+    },
+    {
+      "title": "Shelter",
+      "number": "2",
+      "group": "Room type ?",
+      "computer": "No",
+      "items": "Green, Red",
+      "text": "Always Secured. Only if you are not infected with a Larva: Take all Contaminations from your hand and remove them from the game without scanning.",
+      "notes": [
+        {
+          "source": "FAQ v1.2 · Rooms 2",
+          "text": "Always Secured is permanent room protection against incoming attacks. It is not a Secure token: you cannot discard it for an Item or count it for Hold Position. You may place up to 3 real Secure tokens here; those are discarded first. It does not prevent attacks by Intruders already in the room."
+        }
+      ],
+      "commonRules": [
+        {
+          "source": "Rulebook · pages 12, 13 and 20",
+          "text": "The Basic Action Use the Room costs 2 Action cards. Follow the cost of a specific card or Item if it provides another way to use a room. Choose one effect separated by OR and resolve it entirely; you cannot choose an effect you cannot fully perform."
+        },
+        {
+          "source": "Rulebook · page 23; FAQ v1.2 · General rules 2",
+          "text": "A room with a Malfunction marker cannot be used unless a specific effect overrides this. Its Item icons remain available, and its Computer icon remains available unless a specific effect says otherwise."
+        },
+        {
+          "source": "Rulebook · pages 23 and 29",
+          "text": "Fire does not disable a Room Action, but ending your turn in a burning room costs 1 HP. Keep the room’s limits on Secure tokens and Malfunctions."
+        }
+      ],
+      "sources": [
+        "Official Rooms Help Sheet · room 2",
+        "Rulebook · pages 12–13, 19–20 and 23"
+      ]
+    },
+    {
+      "title": "Sprinklers Control",
+      "number": "1",
+      "group": "Room type ?",
+      "computer": "Yes",
+      "items": "Green, Yellow",
+      "text": "Discard all Fire markers from a chosen Section.",
+      "notes": [],
+      "commonRules": [
+        {
+          "source": "Rulebook · pages 12, 13 and 20",
+          "text": "The Basic Action Use the Room costs 2 Action cards. Follow the cost of a specific card or Item if it provides another way to use a room. Choose one effect separated by OR and resolve it entirely; you cannot choose an effect you cannot fully perform."
+        },
+        {
+          "source": "Rulebook · page 23; FAQ v1.2 · General rules 2",
+          "text": "A room with a Malfunction marker cannot be used unless a specific effect overrides this. Its Item icons remain available, and its Computer icon remains available unless a specific effect says otherwise."
+        },
+        {
+          "source": "Rulebook · pages 23 and 29",
+          "text": "Fire does not disable a Room Action, but ending your turn in a burning room costs 1 HP. Keep the room’s limits on Secure tokens and Malfunctions."
+        }
+      ],
+      "sources": [
+        "Official Rooms Help Sheet · room 1",
+        "Rulebook · pages 12–13, 19–20 and 23"
+      ]
+    },
+    {
+      "title": "Supply Room",
+      "number": "4",
+      "group": "Room type ?",
+      "computer": "No",
+      "items": "Green, Red, Yellow",
+      "text": "No Secure tokens allowed. Draw 1 Green, 1 Red, and 1 Yellow Item. You may keep 2 of them and discard the rest.",
+      "notes": [],
+      "commonRules": [
+        {
+          "source": "Rulebook · pages 12, 13 and 20",
+          "text": "The Basic Action Use the Room costs 2 Action cards. Follow the cost of a specific card or Item if it provides another way to use a room. Choose one effect separated by OR and resolve it entirely; you cannot choose an effect you cannot fully perform."
+        },
+        {
+          "source": "Rulebook · page 23; FAQ v1.2 · General rules 2",
+          "text": "A room with a Malfunction marker cannot be used unless a specific effect overrides this. Its Item icons remain available, and its Computer icon remains available unless a specific effect says otherwise."
+        },
+        {
+          "source": "Rulebook · pages 23 and 29",
+          "text": "Fire does not disable a Room Action, but ending your turn in a burning room costs 1 HP. Keep the room’s limits on Secure tokens and Malfunctions."
+        }
+      ],
+      "sources": [
+        "Official Rooms Help Sheet · room 4",
+        "Rulebook · pages 12–13, 19–20 and 23"
+      ]
+    },
+    {
+      "title": "Surgery Room",
+      "number": "16",
+      "group": "Room type A",
+      "computer": "No",
+      "items": "Green ×3",
+      "text": "Discard all Action cards to remove a Larva from your Character board and scan all Contaminations in your deck and discard pile. Remove the infected ones from the game.\nOR\nDiscard 1 Serious Wound.\n\nYou can't perform this Room's top effect if you don't have a Larva on your Character board. However, you don't need to have any Contamination cards to perform it. After performing the Action, place the remaining scanned Contaminations back in your deck and then reshuffle the whole deck.",
+      "notes": [
+        {
+          "source": "Rooms Help Sheet · Surgery Room",
+          "text": "Discard all Action cards before scanning the Contaminations in your deck and discard pile. Remove only the Infected ones, return the others to the Action deck and reshuffle. This is the Room’s specific effect, not the normal Infection Procedure."
+        },
+        {
+          "source": "FAQ v1.2 · Items and Tactical Gear 8; Rulebook · page 29",
+          "text": "With their consent, the separate Discard 1 Serious Wound option may help another Character in the same room. Removing a Larva is not one of the listed Interplay effects."
+        }
+      ],
+      "commonRules": [
+        {
+          "source": "Rulebook · pages 12, 13 and 20",
+          "text": "The Basic Action Use the Room costs 2 Action cards. Follow the cost of a specific card or Item if it provides another way to use a room. Choose one effect separated by OR and resolve it entirely; you cannot choose an effect you cannot fully perform."
+        },
+        {
+          "source": "Rulebook · page 23; FAQ v1.2 · General rules 2",
+          "text": "A room with a Malfunction marker cannot be used unless a specific effect overrides this. Its Item icons remain available, and its Computer icon remains available unless a specific effect says otherwise."
+        },
+        {
+          "source": "Rulebook · pages 23 and 29",
+          "text": "Fire does not disable a Room Action, but ending your turn in a burning room costs 1 HP. Keep the room’s limits on Secure tokens and Malfunctions."
+        }
+      ],
+      "sources": [
+        "Official Rooms Help Sheet · room 16",
+        "Rulebook · pages 12–13, 19–20 and 23"
+      ]
+    },
+    {
+      "title": "Technical Corridor Entrance",
+      "number": "12",
+      "group": "Room type ?",
+      "computer": "No",
+      "items": "Yellow ×3",
+      "text": "No Secure tokens allowed. Move to any Room in the Facility. Resolve an Intruder Attack (treat it as an Adult Attack).\n\nResolve an Adult Intruder Attack – draw a card from the Intruder Attack deck and resolve the effect assigned to the Adult Intruder. Don't place an Intruder on the map. Secure tokens are not taken into account because no Intruders entered the Room at the moment of this Attack. After that, make a Noise roll as normal.",
+      "notes": [
+        {
+          "source": "FAQ v1.2 · Rooms 3",
+          "text": "The Adult attack can be prevented by applicable effects that prevent Intruder attacks. Secure tokens do not prevent it, because no Intruder enters the room."
+        },
+        {
+          "source": "Rulebook · pages 24–25 and 32",
+          "text": "After that attack or its prevention, resolve the movement’s Noise roll. A Hazard attack from this roll is a separate attack; movement-only prevention does not protect against it. Use the app’s attack and Noise actions; do not place an Adult model for the room’s attack."
+        }
+      ],
+      "commonRules": [
+        {
+          "source": "Rulebook · pages 12, 13 and 20",
+          "text": "The Basic Action Use the Room costs 2 Action cards. Follow the cost of a specific card or Item if it provides another way to use a room. Choose one effect separated by OR and resolve it entirely; you cannot choose an effect you cannot fully perform."
+        },
+        {
+          "source": "Rulebook · page 23; FAQ v1.2 · General rules 2",
+          "text": "A room with a Malfunction marker cannot be used unless a specific effect overrides this. Its Item icons remain available, and its Computer icon remains available unless a specific effect says otherwise."
+        },
+        {
+          "source": "Rulebook · pages 23 and 29",
+          "text": "Fire does not disable a Room Action, but ending your turn in a burning room costs 1 HP. Keep the room’s limits on Secure tokens and Malfunctions."
+        }
+      ],
+      "sources": [
+        "Official Rooms Help Sheet · room 12",
+        "Rulebook · pages 12–13, 19–20 and 23"
+      ]
+    },
+    {
+      "title": "Undiscovered Hibernatorium tile",
+      "number": "18",
+      "group": "Room type B",
+      "computer": "No",
+      "items": "—",
+      "text": "The Robot in this Room cannot be Activated. Never place Noise markers on Corridors to the Hibernatorium.\nWhen any Room is connected to the Hibernatorium: reveal the Robot card (Robot can now be Activated) and discard this token.",
+      "notes": [
+        {
+          "source": "Rulebook · pages 8 and 37",
+          "text": "This is an overlay on room 18, not an additional room. When a room first connects to the Hibernatorium, reveal the Robot and discard this overlay. Revealing the Robot does not automatically activate the Hibernatorium; Life Support Control C activates it."
+        }
+      ],
+      "commonRules": [
+        {
+          "source": "Rulebook · pages 12, 13 and 20",
+          "text": "The Basic Action Use the Room costs 2 Action cards. Follow the cost of a specific card or Item if it provides another way to use a room. Choose one effect separated by OR and resolve it entirely; you cannot choose an effect you cannot fully perform."
+        },
+        {
+          "source": "Rulebook · page 23; FAQ v1.2 · General rules 2",
+          "text": "A room with a Malfunction marker cannot be used unless a specific effect overrides this. Its Item icons remain available, and its Computer icon remains available unless a specific effect says otherwise."
+        },
+        {
+          "source": "Rulebook · pages 23 and 29",
+          "text": "Fire does not disable a Room Action, but ending your turn in a burning room costs 1 HP. Keep the room’s limits on Secure tokens and Malfunctions."
+        }
+      ],
+      "sources": [
+        "Official Rooms Help Sheet · room 18",
+        "Rulebook · pages 12–13, 19–20 and 23"
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "title": "An Old Feud",
+      "group": "Private Objective",
+      "players": "3+",
+      "text": "The Character number 3 must NOT Survive (unavailable if you are the Character number 3).\nOR\nYou must be the only Survivor.",
+      "notes": []
+    },
+    {
+      "title": "Clean-Up",
+      "group": "Solo/Coop Objective",
+      "players": "",
+      "text": "The Nest (Section C) must be destroyed.",
+      "notes": []
+    },
+    {
+      "title": "Closedown",
+      "group": "Solo/Coop Objective",
+      "players": "",
+      "text": "All Life Support tokens must be active.",
+      "notes": [
+        {
+          "source": "FAQ v1.2 · Errata 1",
+          "text": "Closedown and Shutdown cannot be in the same game. If both are drawn, discard the one drawn last and draw a replacement."
+        }
+      ]
+    },
+    {
+      "title": "Corporate Contract",
+      "group": "Private Objective",
+      "players": "5+",
+      "text": "The Character number 5 must NOT Survive (unavailable if you are the Character number 5).\nOR\nYou must be the only Survivor.",
+      "notes": []
+    },
+    {
+      "title": "Crew's Favorite",
+      "group": "Private Objective",
+      "players": "2+",
+      "text": "The lowest ranking Character must Survive (unavailable if you are the lowest ranking Character).\nOR\nThe highest ranking Character must NOT Survive (unavailable if you are the highest ranking Character).",
+      "notes": []
+    },
+    {
+      "title": "Crucial Intelligence",
+      "group": "Solo/Coop Objective",
+      "players": "",
+      "text": "At least 1 Character with a Data token must Escape from the facility using the Lander.",
+      "notes": []
+    },
+    {
+      "title": "Culinary Sample",
+      "group": "Solo/Coop Objective",
+      "players": "",
+      "text": "A Character must Escape from the Facility carrying an Egg from the Nest (Section C).",
+      "notes": []
+    },
+    {
+      "title": "Deep Search",
+      "group": "Solo/Coop Objective",
+      "players": "",
+      "text": "All Rooms of the C type must be Discovered.",
+      "notes": []
+    },
+    {
+      "title": "Entrance Inspection",
+      "group": "Solo/Coop Objective",
+      "players": "",
+      "text": "There must be no Unexplored Corridors in Section A.",
+      "notes": []
+    },
+    {
+      "title": "Eradication",
+      "group": "Mission Task",
+      "players": "3+",
+      "text": "The Queen must be dead.\nAND\nThe Facility must NOT be destroyed.",
+      "notes": []
+    },
+    {
+      "title": "Escort Mission",
+      "group": "Mission Task",
+      "players": "2+",
+      "text": "The Robot must reach the Reactor (Section C) at least once during this game (mark the box).\nAND\nAt least 1 Character with a Data token (from the Server Room in Section B) must Escape from the Facility.",
+      "notes": []
+    },
+    {
+      "title": "Essential Data",
+      "group": "Mission Task",
+      "players": "2+",
+      "text": "At least 1 Character with a Data token (from the Server Room in Section B) must Escape using the Lander (Section A).\nAND\nThere must be no Unexplored Corridors in Section A.",
+      "notes": [
+        {
+          "source": "Official Objectives Help Sheet",
+          "text": "All existing corridors in Section A, including those on the A/B border, must connect two rooms."
+        }
+      ]
+    },
+    {
+      "title": "Experimental Subjects",
+      "group": "Private Objective",
+      "players": "3+",
+      "text": "All Characters who Escape from the Facility must have at least 3 Contaminations in total among them (no matter if they Survive after Escaping).",
+      "notes": [
+        {
+          "source": "Official Objectives Help Sheet",
+          "text": "Count Contaminations in the decks of all Characters who Escaped, including yours if you Escaped. It does not matter whether they die during the final Eclosion check."
+        }
+      ]
+    },
+    {
+      "title": "Faceoff",
+      "group": "Solo/Coop Objective",
+      "players": "",
+      "text": "The Queen must be dead.",
+      "notes": []
+    },
+    {
+      "title": "Facility Restart",
+      "group": "Mission Task",
+      "players": "2+",
+      "text": "The Hibernatorium must be activated (by using the Life Support C).\nAND\nThe Reactor (Section C) must be shut down (by using the Room).",
+      "notes": [
+        {
+          "source": "Official Objectives Help Sheet",
+          "text": "Check whether Autodestruction has been removed from the game to confirm Reactor shutdown."
+        }
+      ]
+    },
+    {
+      "title": "Greener Pastures",
+      "group": "Private Objective",
+      "players": "2+",
+      "text": "The Character number 2 must NOT Survive (unavailable if you are the Character number 2).\nOR\nYou must be the only Survivor.",
+      "notes": []
+    },
+    {
+      "title": "Hostile Takeover",
+      "group": "Private Objective",
+      "players": "4+",
+      "text": "The Character number 4 must NOT Survive (unavailable if you are the Character number 4).\nOR\nYou must be the only Survivor.",
+      "notes": []
+    },
+    {
+      "title": "Insider Information",
+      "group": "Private Objective",
+      "players": "3+",
+      "text": "Out of Surviving Characters you must be the only one with a Data token (from the Server Room in Section B).",
+      "notes": []
+    },
+    {
+      "title": "Luxurious Offer",
+      "group": "Private Objective",
+      "players": "2+",
+      "text": "You must Survive carrying an Egg from the Nest (Section C).",
+      "notes": []
+    },
+    {
+      "title": "No Corner Uncovered",
+      "group": "Solo/Coop Objective",
+      "players": "",
+      "text": "All Rooms of the B type must be Discovered.",
+      "notes": []
+    },
+    {
+      "title": "Official Order",
+      "group": "Mission Objective",
+      "players": "2+",
+      "text": "The Mission Task must be fulfilled.",
+      "notes": []
+    },
+    {
+      "title": "Perimeter Clearing",
+      "group": "Mission Task",
+      "players": "2+",
+      "text": "The Reactor (Section C) must be shut down (by using the Room).\nAND\nAll 3 Rooms of the A type must be Discovered.",
+      "notes": [
+        {
+          "source": "Official Objectives Help Sheet",
+          "text": "All 3 A-type rooms must be Discovered; the undiscovered A-room pool must be empty."
+        }
+      ]
+    },
+    {
+      "title": "Primary Samples",
+      "group": "Mission Task",
+      "players": "2+",
+      "text": "All Characters who Escape from the Facility must be carrying at least 2 Eggs in total among them (no matter if they Survive after Escaping).",
+      "notes": [
+        {
+          "source": "Official Objectives Help Sheet",
+          "text": "The 2 Eggs are a combined total among Characters who Escaped, not 2 Eggs per Character. Hibernated Characters do not count as Escaped."
+        }
+      ]
+    },
+    {
+      "title": "Quarantine",
+      "group": "Private Objective",
+      "players": "3+",
+      "text": "No Character can Escape from the Facility using the Lander (Section A).",
+      "notes": [
+        {
+          "source": "Official Objectives Help Sheet",
+          "text": "This includes your own Character. Hibernation and the Escape Shuttle are still permitted."
+        }
+      ]
+    },
+    {
+      "title": "Reconnaissance",
+      "group": "Mission Task",
+      "players": "3+",
+      "text": "All Rooms of the A, B, and C type must be Discovered.",
+      "notes": [
+        {
+          "source": "Official Objectives Help Sheet",
+          "text": "The A, B and C undiscovered room pools must be empty. In Section B, the Hibernatorium must also connect by a corridor to at least 1 room."
+        }
+      ]
+    },
+    {
+      "title": "Safety Procedure",
+      "group": "Solo/Coop Objective",
+      "players": "",
+      "text": "The Hibernatorium must be activated (by using the Life Support Control C).",
+      "notes": []
+    },
+    {
+      "title": "Scientific Sample",
+      "group": "Solo/Coop Objective",
+      "players": "",
+      "text": "A Character must Escape from the Facility carrying an Egg from the Nest (Section C).",
+      "notes": []
+    },
+    {
+      "title": "Self-Serving",
+      "group": "Mission Objective",
+      "players": "2+",
+      "text": "You must be the only Survivor.",
+      "notes": []
+    },
+    {
+      "title": "Shutdown",
+      "group": "Private Objective",
+      "players": "2+",
+      "text": "All Life Support tokens must be inactive or removed from the game.\nAND\nYou must have a Data token (from the Server Room in Section B).",
+      "notes": [
+        {
+          "source": "Official Objectives Help Sheet",
+          "text": "Deactivate Life Support through the A, B and C control rooms, or remove all Life Support tokens by shutting down the Reactor."
+        }
+      ]
+    },
+    {
+      "title": "Shutdown",
+      "group": "Solo/Coop Objective",
+      "players": "",
+      "text": "The Reactor (Section C) must be shut down (by using the Room).",
+      "notes": [
+        {
+          "source": "Official Objectives Help Sheet",
+          "text": "Deactivate Life Support through the A, B and C control rooms, or remove all Life Support tokens by shutting down the Reactor."
+        },
+        {
+          "source": "FAQ v1.2 · Errata 1",
+          "text": "Closedown and Shutdown cannot be in the same game. If both are drawn, discard the one drawn last and draw a replacement."
+        }
+      ]
+    },
+    {
+      "title": "State's Evidence",
+      "group": "Private Objective",
+      "players": "3+",
+      "text": "Out of Surviving Characters you must be the only one with a Data token (from the Server Room in Section B).",
+      "notes": []
+    },
+    {
+      "title": "Systems Backups",
+      "group": "Solo/Coop Objective",
+      "players": "",
+      "text": "The Robot must be in the Reactor Room (Section C).",
+      "notes": []
+    },
+    {
+      "title": "The Great Hunt",
+      "group": "Private Objective",
+      "players": "2+",
+      "text": "The Queen must be dead.",
+      "notes": []
+    },
+    {
+      "title": "The Right Moment To Strike",
+      "group": "Private Objective",
+      "players": "2+",
+      "text": "The Character number 1 must NOT Survive (unavailable if you are the Character number 1).\nOR\nYou must be the only Survivor.",
+      "notes": []
+    },
+    {
+      "title": "The Supply Route",
+      "group": "Mission Task",
+      "players": "3+",
+      "text": "There must be a continuous path of Reinforced Corridors from the Landing Zone (Section A) to the Life Support Control C.\nAND\nThe Facility must NOT be destroyed.",
+      "notes": [
+        {
+          "source": "Official Objectives Help Sheet",
+          "text": "Ignore closed Doors and Intruders when checking the route. Only corridor Reinforcement counts."
+        }
+      ]
+    },
+    {
+      "title": "Ulterior Motive",
+      "group": "Mission Objective",
+      "players": "2+",
+      "text": "Mission Task must remain UNFULFILLED.",
+      "notes": []
+    },
+    {
+      "title": "Veni, Vidi, Vici",
+      "group": "Private Objective",
+      "players": "2+",
+      "text": "The Nest (Section C) must be destroyed.",
+      "notes": []
+    },
+    {
+      "title": "We've Got History",
+      "group": "Private Objective",
+      "players": "4+",
+      "text": "The lowest ranking Character must Survive (unavailable if you are the lowest ranking Character).\nOR\nThe highest ranking Character must NOT Survive (unavailable if you are the highest ranking Character).",
+      "notes": []
+    }
+  ]
+}

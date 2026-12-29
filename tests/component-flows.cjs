@@ -1,0 +1,187 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const html = fs.readFileSync('dist/index.html', 'utf8');
+const script = html.split('<script>')[1].split('</script>')[0];
+let memory = null;const preferences = new Map();
+function boot(){
+  const nodes = new Map(), handlers = {};
+  const document = {querySelector(id){if(!nodes.has(id))nodes.set(id,{open:false,innerHTML:'',textContent:'',addEventListener(){},showModal(){this.open=true},close(){this.open=false}});return nodes.get(id)},addEventListener(name,fn){handlers[name]=fn}};
+  const context=vm.createContext({document,localStorage:{getItem(key){return key==='retaliation-prototype-v1'?memory:preferences.get(key)||null},setItem(key,value){if(key==='retaliation-prototype-v1')memory=value;else preferences.set(key,value)}},Blob,URL,setTimeout,clearTimeout,console});
+  vm.runInContext(script,context);
+  return {run:code=>vm.runInContext(code,context),fire:(name,event)=>handlers[name]?.(event),click:a=>handlers.click({target:{closest(){return{dataset:{a}}}}})};
+}
+let app=boot(),run=app.run;
+// Check full variant frequencies against the pinned source, not just deck totals.
+const source=fs.readFileSync('data/nemesis-retaliation-data/README.md','utf8');
+function rows(heading){return source.split(heading)[1].split('\n#')[0].split('\n').filter(l=>l.startsWith('|')).slice(2).map(l=>l.slice(1,-1).split('|').map(c=>c.trim()))}
+function frequencies(values){const counts={};for(const value of values)counts[value]=(counts[value]||0)+1;return counts}
+const actual=JSON.parse(run('JSON.stringify(CATALOG)'));
+const expectedAttacks=[];
+for(const [title,effect,count] of rows('### 20 Primeblood Attack cards')){
+ const effects={};for(const line of effect.replaceAll('**','').split('<br>')){if(line.includes(': ')){const [types,text]=line.split(': ');for(const type of types.split(', '))effects[type]=text}else for(const type of ['Adult','Drone','Queen'])effects[type]=line}
+ const key=JSON.stringify([title,...['Adult','Drone','Queen'].map(k=>effects[k])]);for(let i=0;i<Number(count);i++)expectedAttacks.push(key);
+}
+assert.deepEqual(frequencies(actual.attack.map(c=>JSON.stringify([c.title,...['Adult','Drone','Queen'].map(k=>c.effects[k])]))),frequencies(expectedAttacks));
+const expectedQueen=[];for(const [extra,effect,count] of rows('### 12 Primeblood Queen Health cards'))for(let i=0;i<Number(count);i++)expectedQueen.push(JSON.stringify([Number(extra),effect]));
+assert.deepEqual(frequencies(actual.queen.map(c=>JSON.stringify([c.extra,c.text]))),frequencies(expectedQueen));
+assert.equal(run('MANUAL_EXAMPLES.filter(c=>c.cardId||c.id).length'),64,'Complete component reference');
+run(`
+if(!valid(s))throw Error('Invalid starting state');
+if(CATALOG.event.length!==20||CATALOG.attack.length!==20||CATALOG.explore.length!==12||CATALOG.queen.length!==12)throw Error('Deck counts');
+if(CATALOG.event.find(c=>c.title==='Damage').roomMovement)throw Error('Damage room movement');
+if(CATALOG.event.find(c=>c.title==='Rise of the Machine').main.includes('Fire'))throw Error('Old Robot effect');
+if(CATALOG.queen.find(c=>c.effect==='malfunction').text.includes('Corridor'))throw Error('Old Queen effect');
+if(CATALOG.attack.filter(c=>c.title==='Deadly Claws').some(c=>!c.effects.Drone.includes('Otherwise, gain 2 Serious Wounds')))throw Error('Old Claws effect');
+if(CATALOG.attack.filter(c=>c.title==='Fury').some(c=>!c.effects.Queen.includes('in your Room')))throw Error('Fury scope');
+if(CATALOG.event.filter(c=>c.reshuffle).length!==2||CATALOG.attack.filter(c=>c.reshuffle).length!==1||CATALOG.explore.filter(c=>c.remove).length!==3)throw Error('Special counts');
+function first(kind,id){s.decks[kind]=[id,...s.decks[kind].filter(x=>x!==id)]}
+function reset(){s=fresh();undoStack=[]}
+reset();first('explore','explore-real-0');draw('explore');s.result.ignoreHazard=true;const beforeBag=JSON.stringify(s.bag);resolveExplorationEntrance();if(s.result.kind!=='explore'||JSON.stringify(s.bag)!==beforeBag)throw Error('Ignored entrance consumed bag');
+reset();first('explore','explore-real-4');draw('explore');s.result.ignoreHazard=true;Math.random=()=>.99;resolveExplorationEntrance();if(s.result.kind!=='noise'||!s.result.text.includes('ignored'))throw Error('Nested Hazard not ignored');finishResult();if(s.result.kind!=='explore'||s.noiseDialog)throw Error('Did not return to Exploration');
+reset();openComponent('scanner');Math.random=()=>.99;const scannerBag=JSON.stringify(s.bag);scannerRoll(4);if(s.result.kind!=='scanner'||JSON.stringify(s.bag)!==scannerBag||s.result.matched)throw Error('Scanner Hazard consumed token');finishResult();finishResult();if(s.noiseDialog)throw Error('Scanner modal left open');
+reset();openComponent('scanner');Math.random=()=>0;scannerRoll(1);if(s.result.kind!=='token'||s.result.type!=='Noise marker')throw Error('Scanner match not corridor token');finishResult();if(s.result.kind!=='scanner'||!s.result.matched)throw Error('Scanner parent lost');finishResult();finishResult();if(!valid(s))throw Error('Invalid scanner state');
+reset();first('attack','attack-real-17');openComponent('technical');technicalAttack();if(!s.result.followNoise||s.decks.attack.length!==20||s.discards.attack.length!==0)throw Error('Miss reshuffle/technical follow-up');Math.random=()=>0;finishResult();if(s.result.kind!=='noise')throw Error('Technical did not roll Noise');finishResult();if(s.result.mode!=='technical')throw Error('Technical parent lost');finishResult();if(s.noiseDialog)throw Error('Technical dialog not closed');
+reset();openAttack();const attackOrder=JSON.stringify(s.decks.attack);cancelAttack();if(JSON.stringify(s.decks.attack)!==attackOrder)throw Error('Prevention consumed card');
+reset();first('explore','explore-real-8');draw('explore');
+`);
+run(`const explorationView=explorationReveal(s.result,s);if(!explorationView.includes('Perimeter Security Device:')||!explorationView.includes('Exploring Drone or Exploration Robot:')||/data-a="(?:perimeter|skipentrance)/.test(explorationView))throw Error('Exploration exceptions must be text only');`);
+app.click('done');
+run(`if(!s.removed.includes('explore-real-8')||s.result)throw Error('Skipped entrance must retain permanent removal');`);
+const before=run('JSON.stringify({decks:s.decks,discards:s.discards,removed:s.removed,bag:s.bag,result:s.result})');
+app=boot();run=app.run;
+assert.equal(run('JSON.stringify({decks:s.decks,discards:s.discards,removed:s.removed,bag:s.bag,result:s.result})'),before,'Reload preserves progress and options');
+run(`
+s=fresh();undoStack=[];openComponent('technical');
+`);
+app.click('technicalprevent');
+run(`if(s.decks.attack.length!==20||!['noise','token'].includes(s.result.kind))throw Error('Prevented Technical attack consumed a card');if(!valid(s))throw Error('Invalid persisted state');`);
+console.log('Passed: deck counts and changed effects; scanner match/Hazard; discovery Hazard suppression; exploration removal; interruption return; reshuffle; prevention; saved-game reload.');
+run(`
+Math.random=()=>.999;
+s=fresh();undoStack=[];
+if(s.bag[1]!=='larva-5'||s.bag[3]!=='adult-15')throw Error('Setup not selecting across entire reserves');
+if(TOKEN_CATALOG.filter(t=>t.type==='Drone'&&t.back==='1+1').length!==2||TOKEN_CATALOG.filter(t=>t.type==='Drone'&&t.back==='2+1').length!==4||TOKEN_CATALOG.filter(t=>t.type==='Drone'&&t.back==='3+1').length!==2)throw Error('Drone distribution differs from source');
+const originalShuffle=shuffle;
+shuffle=()=>{throw Error('Redundant shuffle during pool selection')};
+const beforeDrone=[...s.reserve.Drone],beforeBag=[...s.bag];
+addFromReserve('Drone',2);
+if(JSON.stringify(s.bag.slice(-2))!==JSON.stringify([beforeDrone.at(-1),beforeDrone.at(-2)]))throw Error('Reserve additions not randomly selected without replacement');
+if(s.reserve.Drone.length!==beforeDrone.length-2||new Set(s.bag).size!==s.bag.length)throw Error('Duplicate/lost token');
+const chosen=s.bag.at(-1);resolveToken('Noise marker');
+if(s.result.tokenId!==chosen||s.bag.includes(chosen)||!s.reserve.Drone.includes(chosen))throw Error('Bag draw not randomly selected or returned');
+if(!valid(s))throw Error('Token conservation after random selection');
+finishResult();
+const baseline=copy(s),size=s.bag.length;
+for(let i=0;i<size;i++){
+ s=copy(baseline);const wanted=s.bag[i];Math.random=()=>(i+.5)/size;resolveToken('Noise marker');
+ if(s.result.tokenId!==wanted)throw Error('Bag position not eligible: '+i);
+ if(!valid(s))throw Error('Draw changed inventory');
+}
+const shortPool=['a','b'];const picked=takeRandomTokens(shortPool,5);
+if(picked.length!==2||new Set(picked).size!==2||shortPool.length)throw Error('Reserve exhaustion not safe');
+shuffle=originalShuffle;
+`);
+console.log('Passed: source Drone counts, random setup/reserve selection without replacement, every bag position eligible, no redundant shuffles, inventory conservation.');
+run(`
+const displayState={resolutionStack:[]};
+const adultView=noiseTokenReveal({kind:'token',type:'Noise marker',tokenId:'adult-0',back:'3',text:'Place 3 Adults in the corridor. Token back: 3. Token returned to its reserve pile.'},displayState);
+if(!adultView.includes('Place 3 Adults in the corridor.')||adultView.includes('Token back:')||adultView.includes('returned to its reserve')||adultView.includes('data-a="attack"'))throw Error('Corridor placement clutter or inappropriate attack action');
+const queenView=noiseTokenReveal({kind:'token',type:'Noise marker',tokenId:'queen-0',queenActivated:true,text:'Activate the Queen:'},displayState);
+if(!queenView.includes('data-a="typedhazard:Queen"'))throw Error('Queen activation missing attack action');
+const placedQueen=noiseTokenReveal({kind:'token',type:'Noise marker',tokenId:'queen-0',queenActivated:false,text:'Place the Queen in the corridor.'},displayState);
+if(placedQueen.includes('data-a="attack"')||!placedQueen.includes('Place the Queen in the corridor.'))throw Error('Placed Queen treated as activation');
+`);
+console.log('Passed: corridor placement emphasis, hidden token metadata, attack action only for Queen activation.');
+run(`
+s=fresh();undoStack=[];s.result={kind:'token',type:'Hazard',tokenId:'adult-0',title:'Adult token',back:'2',text:'Place 1 Adult in the room.'};s.page='result';
+if(!hazardTokenReveal(s.result,s).includes('typedhazard:Adult'))throw Error('Missing typed Adult attack');
+typedHazardAttack('Adult');if(s.result.kind!=='attack'||s.result.type!=='Adult')throw Error('Typed attack did not draw Adult effect');finishResult();if(s.result.kind!=='token')throw Error('Typed attack parent lost');
+const larva=hazardTokenReveal({kind:'token',type:'Hazard',tokenId:'larva-0',title:'Larva token',text:'Place 1 Larva in the room.'},s);if(!larva.includes('No Attack card is drawn.')||larva.includes('typedhazard:Larva'))throw Error('Larva must use special instructions');
+const queen=hazardTokenReveal({kind:'token',type:'Hazard',tokenId:'queen-0',title:'Queen token',queenActivated:false,text:'Place the Queen in the room.'},s);if(!queen.includes('typedhazard:Queen'))throw Error('Placed Queen attack missing');
+`);
+run(`s=fresh();undoStack=[];s.phase=2;s.page='flow';draw('event');const eventDeckAfter=JSON.stringify(s.decks.event),eventDiscardAfter=JSON.stringify(s.discards.event);s.result=null;s.page='flow';draw('event');if(JSON.stringify(s.decks.event)!==eventDeckAfter||JSON.stringify(s.discards.event)!==eventDiscardAfter)throw Error('Second Event drawn in same round');if(!screenHTML(s).includes('<button disabled>Event drawn</button>'))throw Error('Event drawn status missing');`);
+run(`s=fresh();undoStack=[];const recoveryDecks=JSON.stringify(s.decks);manualBagDraw();if(!valid(s)||s.result.kind!=='manualtoken'||JSON.stringify(s.decks)!==recoveryDecks)throw Error('Recovery draw changed decks or invalidated inventory');if(inventoryHTML().includes('data-a="manualbag"'))throw Error('Removed manual draw control still visible');finishResult();if(s.result)throw Error('Recovery draw did not return');`);
+run(`
+s=fresh();undoStack=[];s.phase=2;s.page='flow';draw('event');const parentEvent=s.result.cardId;Math.random=()=>.99;noise();s.result.inlineNoise=true;s.result.flowSteps=[];if(s.result.value!=='Hazard'||s.result.flowSteps.length)throw Error('Hazard must wait for token button');const depth=s.resolutionStack.length;
+const adult=s.bag.find(id=>TOKENS[id].type==='Adult');s.bag=[adult,...s.bag.filter(id=>id!==adult)];Math.random=()=>0;inlineNoiseToken('Hazard');if(s.result.flowSteps.length!==1||s.result.flowSteps[0].tokenId!==adult||s.resolutionStack.length!==depth)throw Error('Token did not stay inline');inlineNoiseToken('Hazard');if(s.result.flowSteps.length!==1)throw Error('Repeated Hazard draw');const attacksBefore=s.decks.attack.length;inlineNoiseAttack('Adult',0);if(!s.result.flowSteps[0].inlineAttack||s.resolutionStack.length!==depth)throw Error('Attack did not stay inline');const cardsAfter=JSON.stringify(s.decks.attack);inlineNoiseAttack('Adult',0);if(JSON.stringify(s.decks.attack)!==cardsAfter)throw Error('Repeated inline attack');if(!valid(s))throw Error('Inline flow invalid save');persist();finishResult();if(s.result.cardId!==parentEvent)throw Error('Event not restored');
+`);
+console.log('Passed: button-triggered inline Hazard/token/attack, repeat guards, constant interruption depth, saved-state validation and Event return.');
+run(`s=fresh();undoStack=[];s.decks.attack=['attack-real-0',...s.decks.attack.filter(id=>id!=='attack-real-0')];openAttack();`);
+const selectionDeckBefore=run('JSON.stringify(s.decks.attack)');
+app.click('selectattacker:Adult');app.click('selectattacker:Drone');
+assert.equal(run('JSON.stringify(s.decks.attack)'),selectionDeckBefore,'Changing type must not draw');
+app.click('confirmattack');
+run(`if(s.result.kind!=='attack'||s.result.type!=='Drone')throw Error('Explicit draw did not use selected type');finishResult();s=fresh();undoStack=[];Math.random=()=>0;noise();s.result.inlineNoise=true;s.result.flowSteps=[];openAttack();`);
+const inlineDeckBefore=run('JSON.stringify(s.decks.attack)');
+app.click('selectinline:Queen');
+assert.equal(run('JSON.stringify(s.decks.attack)'),inlineDeckBefore,'Inline selection must not draw');
+app.click('confirminline');
+run(`if(s.result.flowSteps.length!==1||s.result.flowSteps[0].type!=='Queen')throw Error('Inline draw did not use selection');`);
+const inlineAfter=run('JSON.stringify(s.decks.attack)');app.click('confirminline');assert.equal(run('JSON.stringify(s.decks.attack)'),inlineAfter,'Double confirmation must not draw again');
+console.log('Passed: standalone and inline selection do not draw; confirmation uses selection and blocks double draw.');
+run(`s=fresh();undoStack=[];s.phase=2;s.page='flow';draw('event');const separateEvent=s.result.cardId;Math.random=()=>.99;noise();if(s.result.inlineNoise||s.result.kind!=='noise')throw Error('Noise still inline');const separateAdult=s.bag.find(id=>TOKENS[id].type==='Adult');s.bag=[separateAdult,...s.bag.filter(id=>id!==separateAdult)];Math.random=()=>0;hazard();if(s.result.kind!=='token')throw Error('No separate token result');typedHazardAttack('Adult');if(s.result.kind!=='attack')throw Error('No separate attack result');finishResult();if(s.result.kind!=='token')throw Error('Attack did not return to token');finishResult();if(s.result.kind!=='noise'||!s.result.hazardTokenDrawn)throw Error('Token did not return to noise');finishResult();if(s.result.cardId!==separateEvent)throw Error('Noise did not return to Event');`);
+run(`
+s=fresh();undoStack=[];s.phase=2;s.page='flow';draw('event');const recoveryEvent=s.result.cardId;Math.random=()=>0;noise();openAttack();chooseAttacker('Adult');confirmAttackSelection();const pausedCard=s.result.cardId;const pausedDecks=JSON.stringify(s.decks),pausedBag=JSON.stringify(s.bag),pausedDepth=s.resolutionStack.length;
+let modalReopens=0;const modal=document.querySelector('#noise-dialog'),originalShow=modal.showModal;modal.showModal=function(){modalReopens++;originalShow.call(this)};render();render();if(!modal.open||modalReopens!==2)throw Error('Existing dialog not resynchronized');closeResolutionDialog();if(modal.open||s.noiseDialog||s.result.cardId!==pausedCard||JSON.stringify(s.decks)!==pausedDecks||JSON.stringify(s.bag)!==pausedBag||s.resolutionStack.length!==pausedDepth)throw Error('Closing modal changed game progress');if(!valid(s))throw Error('Paused dialog state invalid');finishResult();if(s.result.kind!=='noise')throw Error('Paused attack lost noise parent');finishResult();if(s.result.cardId!==recoveryEvent)throw Error('Paused dialog lost Event parent');
+`);
+console.log('Passed: stale-dialog reinitialization and safe close preserve cards, bag, result and return path.');
+
+// Physical noise die uses the existing room/corridor resolutions without rolling in-app.
+run(`
+s=fresh();undoStack=[];let manualRandomCalls=0;Math.random=()=>{manualRandomCalls++;return 0};
+manualHazard();if(manualRandomCalls||s.result.value!=='Hazard'||!s.result.physicalDie||!s.noiseDialog)throw Error('Manual Hazard rolled or drew automatically');
+if(!screenHTML(s).includes('Draw Hazard token'))throw Error('Manual Hazard missing draw action');
+const adultId=Object.keys(TOKENS).find(id=>TOKENS[id].type==='Adult');
+s.bag=[adultId];hazard();if(s.result.type!=='Hazard'||!screenHTML(s).includes('Resolve attack for Adult'))throw Error('Manual Hazard attacker');
+typedHazardAttack('Adult');if(s.result.kind!=='attack'||s.result.type!=='Adult')throw Error('Wrong manual Hazard attack');
+finishResult();finishResult();finishResult();if(s.page!=='home'||s.noiseDialog)throw Error('Manual Hazard did not return');
+s=fresh();undoStack=[];Math.random=()=>0;s.bag=[adultId];token();if(s.result.type!=='Noise marker'||!screenHTML(s).includes('in the corridor.'))throw Error('Manual corridor spawn');
+`);
+console.log('Passed: physical die Hazard waits for draw, typed attack and return; manual corridor spawn.');
+
+// New-game setup is a valid saved screen, with player-count-specific bag guidance.
+run(`s=fresh(4);s.page='setup';if(!valid(s))throw Error('Setup save invalid');if(!screenHTML(s).includes('7 random Adult tokens'))throw Error('Setup bag count');if(!screenHTML(s).includes('Setup complete'))throw Error('Setup completion missing');persist();`);
+app=boot();run=app.run;
+assert.equal(run('s.page'),'setup');
+assert(!html.includes("['⬡','Draw spawning Intruders'"));
+assert(html.includes('id="side-menu"'));
+assert(html.indexOf('id="stats"')>html.indexOf('id="side-menu"'));
+console.log('Passed: setup screen saved/reloaded, correct bag count, duplicate spawn removed, inventory moved into menu.');
+
+assert.equal(run('ROOM_REFERENCE.length'),26);
+assert.equal(run("OBJECTIVE_REFERENCE.filter(x=>x.group===\'Mission Task\').length"),8);
+assert.equal(run("OBJECTIVE_REFERENCE.filter(x=>x.group===\'Solo/Coop Objective\').length"),12);
+assert(run("referenceHTML('rooms')").includes('Technical Corridor Entrance'));
+assert(run("referenceHTML('objectives')").includes('Official Order'));
+console.log('Passed: room and Objective references include border rooms, room overlay, Mission Tasks and Solo/Coop.');
+assert(run("referenceHTML('rooms')").includes('Always Secured is permanent'));
+assert(run("referenceHTML('rooms')").includes('General room rules'));
+assert(run("referenceHTML('rooms')").includes('You cannot use the Drilling Station'));
+assert(run("referenceHTML('objectives')").includes('Ignore closed Doors and Intruders'));
+assert(run("referenceHTML('objectives')").includes('Closedown and Shutdown cannot'));
+console.log('Passed: official-sheet clarifications and FAQ room notes are rendered with source labels.');
+
+run(`
+const rotationGame=JSON.stringify(s);diagramAngle=0;gyroEnabled=false;
+rotateDiagram(90);if(diagramAngle!==90||gyroEnabled)throw Error('Manual right rotation');
+rotateDiagram(-180);if(diagramAngle!==270)throw Error('Manual left wrap');
+if(JSON.stringify(s)!==rotationGame)throw Error('Display rotation changed game');
+if(headingFromEvent({webkitCompassHeading:30},90)!==120||headingFromEvent({alpha:30})!==330||headingFromEvent({})!==null)throw Error('Sensor heading conversion');
+gyroEnabled=true;gyroHeading=350;calibrateDiagramNorth();if(gyroNorth!==350||diagramAngle!==0)throw Error('North calibration');
+onDiagramOrientation({webkitCompassHeading:10});if(diagramAngle!==355)throw Error('Short path through North');
+lockDiagram();if(gyroEnabled||gyroWanted||gyroNorth!==350)throw Error('Gyro lock lost calibration');
+if(JSON.stringify(s)!==rotationGame)throw Error('Gyro changed game');
+persist();
+`);
+console.log('Passed: manual rotation, angle wrap, compass/relative headings, calibration, smoothing and lock preserve game state.');
+
+run(`s=fresh();gyroEnabled=true;gyroWanted=true;gyroHeading=123;calibrateDiagramNorth();saveGyroPreferences();const priorNorth=gyroNorth;draw('explore');finishResult();draw('explore');if(!gyroEnabled||gyroNorth!==priorNorth)throw Error('Gyro reset across cards');document.hidden=true;`);
+app.fire('visibilitychange',{});
+assert.equal(run('gyroWanted && gyroEnabled && gyroNorth===123'),true);
+app=boot();run=app.run;
+assert.equal(run('gyroWanted && gyroNorth===123'),true,'Gyro preference and North survive reload');
+assert(run('targetingReminder()').includes('lowest ID'));
+assert(run('targetingReminder()').includes('Starting Player'));
+run('gyroWanted=false;saveGyroPreferences();');
+console.log('Passed: gyro persists across cards, backgrounding and reload; target and route reminders are visible.');
