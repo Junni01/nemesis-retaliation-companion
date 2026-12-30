@@ -1,4 +1,4 @@
-import type { DrawMode, GameState, ReserveType } from './types';
+import type { DrawMode, GameState, ReserveType, Result } from './types';
 import { TOKENS, takeRandomTokens } from '../data/tokens';
 import { inlineNoiseToken } from './attacks';
 import { ensureNoiseDialog, explorationContext, restoreParent, suspendResult } from './resolution';
@@ -22,7 +22,7 @@ export function addFromReserve(type: ReserveType, count: number) {
 
 export function resolveToken(mode: DrawMode) {
   if (!s.bag.length) throw Error('No tokens in bag');
-  setRevealCue('token');
+  setRevealCue(mode === 'Bag development' ? 'development' : 'token');
   suspendResult();
   let i = Math.floor(Math.random() * s.bag.length),
     id = s.bag.splice(i, 1)[0],
@@ -31,16 +31,21 @@ export function resolveToken(mode: DrawMode) {
     alive = s.decks.queen.length > 0,
     development = mode === 'Bag development',
     text = '',
-    pending: DrawMode | null = null;
+    pending: DrawMode | null = null,
+    added: Result['added'];
+  const grow = (kind: ReserveType) => {
+    const before = s.bag.length,
+      message = addFromReserve(kind, 2);
+    added = { type: kind, count: s.bag.length - before };
+    return message;
+  };
   if (type === 'Blank') {
     s.bag.push(id);
-    text = addFromReserve('Adult', 2) + ' Blank returned to the bag.';
+    text = grow('Adult') + ' Blank returned to the bag.';
   } else {
     if (type === 'Queen' && !alive) {
       s.removedTokens.push(id);
-      text = development
-        ? addFromReserve('Drone', 2)
-        : 'Place 1 Drone in the ' + (mode === 'Hazard' ? 'room' : 'corridor') + '.';
+      text = development ? grow('Drone') : 'Place 1 Drone in the ' + (mode === 'Hazard' ? 'room' : 'corridor') + '.';
       text += ' Remove this Queen token from the game; it does not return to the reserve.';
     } else {
       s.reserve[type].push(id);
@@ -51,8 +56,7 @@ export function resolveToken(mode: DrawMode) {
           (development
             ? 'add 2 Larva tokens to the bag.'
             : 'place her in the ' + (mode === 'Hazard' ? 'room' : 'corridor') + '.');
-      } else if (development)
-        text = type === 'Larva' ? addFromReserve('Drone', 2) : addFromReserve(alive ? 'Queen' : 'Larva', 2);
+      } else if (development) text = type === 'Larva' ? grow('Drone') : grow(alive ? 'Queen' : 'Larva');
       else if (mode === 'Hazard') text = 'Place 1 ' + type + ' in the room.';
       else if (type === 'Larva') text = 'Place 1 Larva in the corridor.';
       else {
@@ -78,6 +82,7 @@ export function resolveToken(mode: DrawMode) {
     pending,
     tokenId: id,
     back: drawn.back,
+    added,
     manual: true,
     source: 'Provided Intruder board · Queen ' + (alive ? 'alive' : 'dead'),
   };

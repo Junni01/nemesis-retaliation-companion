@@ -1,11 +1,13 @@
 import type { GameState } from '../game/types';
 import { TOKENS } from '../data/tokens';
 import { CATALOG } from '../data/catalog';
-import { explorationReadout, type ReadoutLine } from './exploration-readout';
+import { explorationReadout } from './exploration-readout';
 import { escapeHtml } from './html';
+import { drawNest, nestFor, nestHTML, type Nest } from './nest';
+import type { TypedLine } from './typing';
 
 /** What just happened, for the build-up before its result is shown. */
-export type Cue = 'noise' | 'token' | 'explore' | 'attack' | 'event' | 'queen' | 'alarm' | 'round';
+export type Cue = 'noise' | 'token' | 'development' | 'explore' | 'attack' | 'event' | 'queen' | 'alarm' | 'round';
 
 export interface Scene {
   label: string;
@@ -18,7 +20,9 @@ export interface Scene {
   wait: number;
   hold: number;
   /** A report typed line by line, used in place of the picture and the answer. */
-  readout?: ReadoutLine[];
+  readout?: TypedLine[];
+  /** The eggs shown above the report during bag development. */
+  nest?: Nest;
 }
 
 const RADAR =
@@ -101,7 +105,6 @@ export function sceneFor(cue: Cue, s: GameState): Scene | null {
     const place: Record<string, string> = {
       'Noise marker': 'Noise in the corridor',
       Hazard: 'Hazard in your room',
-      'Bag development': 'Bag development',
     };
     return scene(
       place[shown.type!] || 'Intruder bag',
@@ -111,6 +114,10 @@ export function sceneFor(cue: Cue, s: GameState): Scene | null {
       type === 'Blank' ? 'calm' : type === 'Queen' ? 'danger' : '',
       2100 + uneven,
     );
+  }
+  if (cue === 'development') {
+    const nest = nestFor(shown, s);
+    return { ...scene('Bag development', [], '', '', '', nest.lines.at(-1)!.end), readout: nest.lines, nest };
   }
   if (cue === 'explore') {
     const card = CATALOG.explore.find((c) => c.id === shown.cardId);
@@ -144,7 +151,10 @@ export function sceneHTML(scene: Scene) {
     return (
       '<div class="stage-terminal"><p class="stage-label">' +
       escapeHtml(scene.label) +
-      '</p><ol class="stage-readout">' +
+      (scene.nest ? '<span data-count></span>' : '') +
+      '</p>' +
+      (scene.nest ? nestHTML(scene.nest) + '<p class="nest-found" data-found></p>' : '') +
+      '<ol class="stage-readout">' +
       scene.readout.map((line) => '<li class="' + line.tone + '"><span data-row></span></li>').join('') +
       '</ol></div><p class="stage-skip">Tap to skip</p>'
     );
@@ -160,7 +170,7 @@ export function sceneHTML(scene: Scene) {
 }
 
 /** Types the report up to this moment. Without movement, whole lines appear instead of letters. */
-function drawReadout(stage: HTMLElement, readout: ReadoutLine[], time: number, still: boolean) {
+function drawReadout(stage: HTMLElement, readout: TypedLine[], time: number, still: boolean) {
   const current = readout.findLastIndex((line) => time >= line.from);
   stage.querySelectorAll<HTMLElement>('[data-row]').forEach((row, i) => {
     const { text, from, start, end } = readout[i];
@@ -177,7 +187,9 @@ function drawReadout(stage: HTMLElement, readout: ReadoutLine[], time: number, s
 /** The parts that change while waiting. `progress` runs from 0 to 1. */
 export function drawTick(stage: HTMLElement, scene: Scene, progress: number, still: boolean) {
   if (scene.readout) {
-    drawReadout(stage, scene.readout, progress * scene.wait, still);
+    const time = progress * scene.wait;
+    drawReadout(stage, scene.readout, time, still);
+    if (scene.nest) drawNest(stage, scene.nest, time, still);
     return;
   }
   const set = (name: string, text: string) => {

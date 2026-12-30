@@ -1,24 +1,9 @@
 import type { ExplorationCard } from '../game/types';
-
-export interface ReadoutLine {
-  text: string;
-  tone: 'warning' | 'danger' | '';
-  /** Milliseconds from the start: when the cursor reaches the line, and when typing starts and ends. */
-  from: number;
-  start: number;
-  end: number;
-}
-
-// The cursor waits before a line, and waits longer the worse the news is.
-const PACE = {
-  '': { pause: 120, letter: 22 },
-  warning: { pause: 400, letter: 28 },
-  danger: { pause: 500, letter: 32 },
-};
+import { timeLines, type Tone, type TypedLine } from './typing';
 
 /** What the terminal reports about a newly drawn room. Every line comes from the card itself. */
-export function explorationReadout(card: ExplorationCard): ReadoutLine[] {
-  const lines: [string, ReadoutLine['tone']][] = [
+export function explorationReadout(card: ExplorationCard): TypedLine[] {
+  const lines: [string, Tone][] = [
     ['Scanning room...', ''],
     ['Room type: ' + (card.roomType === 'ABC' ? 'A/B/C' : 'unknown'), ''],
     ['Corridors found: ' + card.corridors.length, ''],
@@ -33,12 +18,5 @@ export function explorationReadout(card: ExplorationCard): ReadoutLine[] {
   if (adults) lines.push(['Movement behind you: ' + adults[1] + ' Adults', 'danger']);
   if (card.entrance.includes('Hazard')) lines.push(['Warning: Hazard', 'danger']);
   if (card.entrance.includes('Noise roll')) lines.push(['Listening...', 'warning']);
-
-  let time = 0;
-  return lines.map(([text, tone]) => {
-    const from = time;
-    const start = from + PACE[tone].pause;
-    time = start + text.length * PACE[tone].letter;
-    return { text, tone, from, start, end: time };
-  });
+  return timeLines(lines);
 }

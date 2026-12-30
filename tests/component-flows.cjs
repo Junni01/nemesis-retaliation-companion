@@ -288,9 +288,22 @@ const reports={
 10:'Room type: unknown|Corridors found: 3|Noise in 1 corridor|Warning: Hazard',
 11:'Room type: unknown|Corridors found: 4|Noise in 4 corridors|Systems offline|Lockdown: close all doors'};
 for(const [n,report] of Object.entries(reports)){run(`s=fresh(3);undoStack=[];s.decks.explore=['explore-real-${n}',...s.decks.explore.filter(x=>x!=='explore-real-${n}')];draw('explore')`);scene=JSON.parse(run("JSON.stringify(sceneFor('explore',s))"));assert.equal(scene.readout.map(l=>l.text).join('|'),'Scanning room...|'+report);assert(scene.wait+scene.hold<=7500&&scene.wait===scene.readout.at(-1).end,'Readout time '+(scene.wait+scene.hold))}
+for(const [type,alive,reserve,report,growth] of [
+['Blank',true,9,'No life signs|2 Adults join the hive|Hive size: N',2],
+['Larva',true,9,'Larva maturing|2 Drones join the hive|Hive size: N',1],
+['Adult',true,9,'Adult detected|2 Queen signals added|Hive size: N',1],
+['Drone',true,9,'Drone detected|2 Queen signals added|Hive size: N',1],
+['Adult',false,9,'Adult detected|2 Larvae join the hive|Hive size: N',1],
+['Queen',true,9,'Queen signal|Is she on the map?',-1],
+['Queen',false,9,'Queen signal lost|2 Drones join the hive|Hive size: N',1],
+['Blank',true,1,'No life signs|1 Adult joins the hive|Reserve empty: only 1 added|Hive size: N',1],
+['Larva',true,0,'Larva maturing|Reserve empty: none added|Hive size: N',-1]]){
+run(`s=fresh(3);undoStack=[];if(!${alive}){s.discards.queen.push(...s.decks.queen);s.decks.queen=[]}{const id=Object.keys(TOKENS).find(id=>TOKENS[id].type==='${type}');for(const k in s.reserve)s.reserve[k]=s.reserve[k].filter(x=>x!==id);s.bag=[id,...s.bag.filter(x=>x!==id)];for(const k of ['Adult','Drone'])if(${reserve}<2)s.reserve[k].length=${reserve}}Math.random=()=>0;globalThis.sizeBefore=s.bag.length;resolveToken('Bag development')`);
+scene=JSON.parse(run("JSON.stringify(sceneFor('development',s))"));const size=run('s.bag.length'),before=run('sizeBefore');
+assert.equal(scene.readout.map(l=>l.text).join('|'),'Scanning the nest...|'+report.replace(/size: N$/,'size: '+size));assert.equal(size-before,growth,type);assert.equal(scene.nest.eggs,before);assert.equal(scene.nest.eggs+scene.nest.added-(scene.nest.returns?0:1),size);assert(scene.nest.drawn<before&&scene.wait+scene.hold<=6500,'Nest time '+(scene.wait+scene.hold))}
 run(`s=fresh(3);resolveToken('Hazard')`);scene=JSON.parse(run("JSON.stringify(sceneFor('token',s))"));assert.equal(scene.answer,run('TOKENS[s.result.tokenId].type'));
 app.click('settings');app.click('suspense:off');assert.equal(run('suspense'),false);app=boot();run=app.run;assert.equal(run('suspense'),false,'Suspense setting is remembered');app.click('suspense:on');
-console.log('Passed: no popups; attack choice survives other screens; suspense names the real result; every exploration card has its own readout; setting remembered.');
+console.log('Passed: no popups; attack choice survives other screens; suspense names the real result; every exploration card and bag development has its own readout; setting remembered.');
 
 // Home readouts show the real game, and flatline when the Queen dies.
 run("s=fresh(3);s.log=[{text:'<b>x</b>',time:''}]");

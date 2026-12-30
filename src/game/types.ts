@@ -96,6 +96,8 @@ export interface Result {
   ignoreHazard?: boolean;
   // Tokens
   tokenId?: string;
+  /** What bag development, or a Blank, put into the bag. */
+  added?: { type: ReserveType; count: number };
   back?: string;
   pending?: DrawMode | 'back' | null;
   queenActivated?: boolean;
