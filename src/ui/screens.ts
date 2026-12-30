@@ -50,15 +50,15 @@ export function screenHTML(s: GameState) {
     if (s.result) html += button('Resume unresolved draw', 'result', 'primary');
     html += '<div class="grid">';
     const queenDead = !s.decks.queen.length;
-    // The small line says what each button does.
+    // Most used first. The small line says what each button does.
     for (const [index, [name, title, desc, action]] of (
       [
-        ['explore', 'Exploration', 'Resolve an exploration card', 'draw:explore'],
-        ['attack', 'Intruder attack', 'Resolve attack', 'attack'],
-        ['marker', 'Noise marker', 'Resolve a noise marker', 'token:Noise marker'],
-        ['hazard', 'Hazard symbol', 'Resolve a hazard symbol', 'manualhazard'],
-        ['queen', 'Queen health', queenDead ? 'The Queen is dead' : 'Resolve a queen health card', 'draw:queen'],
         ['die', 'Noise roll', 'Roll for noise', 'noise'],
+        ['marker', 'Noise marker', 'Resolve a noise marker', 'token:Noise marker'],
+        ['attack', 'Intruder attack', 'Resolve attack', 'attack'],
+        ['explore', 'Exploration', 'Resolve an exploration card', 'draw:explore'],
+        ['queen', 'Queen health', queenDead ? 'The Queen is dead' : 'Resolve a queen health card', 'draw:queen'],
+        ['hazard', 'Hazard symbol', 'Resolve a hazard symbol', 'manualhazard'],
       ] as const
     ).entries())
       html +=
