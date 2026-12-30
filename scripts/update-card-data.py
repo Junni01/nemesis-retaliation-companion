@@ -1,13 +1,11 @@
-"""Import the pinned community dataset while retaining saved-game card identities."""
+"""Import the pinned community dataset into src/data while retaining saved-game card identities."""
 import html
 import json
-import re
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
-file = root / 'dist/index.html'
-page = file.read_text()
-source = (root / 'data/nemesis-retaliation-data/README.md').read_text()
+cards = root / 'src/data'
+source = (root / 'data/nemesis-retaliation-data/README.md').read_text(encoding='utf8')
 revision = 'c7600e0026175343d513c140389839ad2cb7ab9f'
 label = 'Nemesis Retaliation Data · ' + revision[:7]
 
@@ -19,13 +17,13 @@ def clean(text):
     return html.unescape(text.replace('<br>', '\n').replace('**', '')).strip()
 
 def current(name):
-    return json.loads(re.search(r'const ' + name + r'=(.*?);\n', page)[1])
+    return json.loads((cards / (name + '.json')).read_text(encoding='utf8'))
 
 def replace(name, data):
-    global page
-    page = re.sub(r'const ' + name + r'=.*?;\n', lambda _: 'const ' + name + '=' + json.dumps(data, ensure_ascii=False) + ';\n', page, count=1)
+    text = json.dumps(data, ensure_ascii=False, indent=2) + '\n'
+    (cards / (name + '.json')).write_text(text, encoding='utf8', newline='\n')
 
-events = current('EVENT_CARDS')
+events = current('event-cards')
 rows = {r[0].casefold():r for r in table('### 20 Primeblood Event cards')}
 for c in events:
     r = rows[c['title'].casefold()]
@@ -39,11 +37,11 @@ for c in events:
     c['text'] = 'MOVEMENT\n'+c['movement']+'\n\nMAIN EFFECT\n'+c['main']+'\n\nSECONDARY EFFECT\n'+c['secondary']
     c.pop('image', None)
     c.update(source=label, manual=False)
-replace('EVENT_CARDS', events)
+replace('event-cards', events)
 
 attack_rows = table('### 20 Primeblood Attack cards')
 indices = [0,0,0,0,10,0,0,1,2,11,3,4,5,6,9,12,7,8,14,13]
-attacks = current('ATTACK_CARDS')
+attacks = current('attack-cards')
 for c, index in zip(attacks, indices):
     row = attack_rows[index]
     assert row[0] == c['title'], (c['id'], row)
@@ -55,18 +53,18 @@ for c, index in zip(attacks, indices):
         else: effects = dict.fromkeys(['Adult','Drone','Queen'], line)
     c.update(effects=effects, text='\n'.join(k+': '+v for k,v in effects.items()), source=label, manual=False)
     c.pop('image', None)
-replace('ATTACK_CARDS', attacks)
+replace('attack-cards', attacks)
 
-queens = current('QUEEN_CARDS')
+queens = current('queen-cards')
 queen_rows = table('### 12 Primeblood Queen Health cards')
 for c,index in zip(queens,[1,0,3,3,4,5,7,6,9,8,8,2]):
     row = queen_rows[index]
     assert int(row[0]) == c['extra']
     c.update(text=clean(row[1]), source=label, manual=False)
     c.pop('image', None)
-replace('QUEEN_CARDS', queens)
+replace('queen-cards', queens)
 
-exploration = current('EXPLORATION_CARDS')
+exploration = current('exploration-cards')
 explore_rows = table('### 12 Primeblood Exploration cards')
 arrows = {'⇖':'NW','⇗':'NE','⇙':'SW','⇘':'SE','⇐':'W','⇒':'E'}
 for c,index in zip(exploration,[7,8,9,4,3,5,10,6,1,11,2,0]):
@@ -78,14 +76,6 @@ for c,index in zip(exploration,[7,8,9,4,3,5,10,6,1,11,2,0]):
     assert set(markers) == set(c['roomMarkers'])
     c.update(entrance=clean(row[4]).replace('Make a Noise roll','Make a Noise roll'), source=label, manual=False)
     c.pop('image',None)
-replace('EXPLORATION_CARDS', exploration)
+replace('exploration-cards', exploration)
 
-# Remove superseded sample catalogs and card scans; current references are text/vector.
-page = re.sub(r'const CATALOG=.*?;\n', "const CATALOG={event:[],explore:[],attack:[],queen:[]};\n", page, count=1)
-page = re.sub(r'const MANUAL_EXAMPLES=.*?;\n', 'const MANUAL_EXAMPLES=[];\n', page, count=1)
-page = page.replace('// Replace this catalog with verified component data. Sample counts are NOT official.', '// Card text from the pinned Nemesis Retaliation Data snapshot. See data attribution.')
-start = page.index('// Human-readable icon translations')
-end = page.index('for(const c of CATALOG.explore)', start)
-page = page[:start] + page[end:]
-file.write_text(page)
 print('Imported Event 20, Attack 20, Queen Health 12, Exploration 12; stable IDs retained.')

@@ -1,0 +1,282 @@
+[
+  {
+    "id": "attack-real-0",
+    "kind": "attack",
+    "title": "Bite",
+    "effects": {
+      "Adult": "If you are Heavily Injured, you die. Otherwise, gain 1 Serious Wound and 1 Contamination.",
+      "Drone": "If you are Heavily Injured, you die. Otherwise, gain 1 Serious Wound and 1 Contamination.",
+      "Queen": "If you are Heavily Injured, you die. Otherwise, gain 1 Serious Wound and 1 Contamination."
+    },
+    "text": "Adult: If you are Heavily Injured, you die. Otherwise, gain 1 Serious Wound and 1 Contamination.\nDrone: If you are Heavily Injured, you die. Otherwise, gain 1 Serious Wound and 1 Contamination.\nQueen: If you are Heavily Injured, you die. Otherwise, gain 1 Serious Wound and 1 Contamination.",
+    "manual": false,
+    "reshuffle": false,
+    "source": "Nemesis Retaliation Data · c7600e0"
+  },
+  {
+    "id": "attack-real-1",
+    "kind": "attack",
+    "title": "Bite",
+    "effects": {
+      "Adult": "If you are Heavily Injured, you die. Otherwise, gain 1 Serious Wound and 1 Contamination.",
+      "Drone": "If you are Heavily Injured, you die. Otherwise, gain 1 Serious Wound and 1 Contamination.",
+      "Queen": "If you are Heavily Injured, you die. Otherwise, gain 1 Serious Wound and 1 Contamination."
+    },
+    "text": "Adult: If you are Heavily Injured, you die. Otherwise, gain 1 Serious Wound and 1 Contamination.\nDrone: If you are Heavily Injured, you die. Otherwise, gain 1 Serious Wound and 1 Contamination.\nQueen: If you are Heavily Injured, you die. Otherwise, gain 1 Serious Wound and 1 Contamination.",
+    "manual": false,
+    "reshuffle": false,
+    "source": "Nemesis Retaliation Data · c7600e0"
+  },
+  {
+    "id": "attack-real-2",
+    "kind": "attack",
+    "title": "Bite",
+    "effects": {
+      "Adult": "If you are Heavily Injured, you die. Otherwise, gain 1 Serious Wound and 1 Contamination.",
+      "Drone": "If you are Heavily Injured, you die. Otherwise, gain 1 Serious Wound and 1 Contamination.",
+      "Queen": "If you are Heavily Injured, you die. Otherwise, gain 1 Serious Wound and 1 Contamination."
+    },
+    "text": "Adult: If you are Heavily Injured, you die. Otherwise, gain 1 Serious Wound and 1 Contamination.\nDrone: If you are Heavily Injured, you die. Otherwise, gain 1 Serious Wound and 1 Contamination.\nQueen: If you are Heavily Injured, you die. Otherwise, gain 1 Serious Wound and 1 Contamination.",
+    "manual": false,
+    "reshuffle": false,
+    "source": "Nemesis Retaliation Data · c7600e0"
+  },
+  {
+    "id": "attack-real-3",
+    "kind": "attack",
+    "title": "Bite",
+    "effects": {
+      "Adult": "If you are Heavily Injured, you die. Otherwise, gain 1 Serious Wound and 1 Contamination.",
+      "Drone": "If you are Heavily Injured, you die. Otherwise, gain 1 Serious Wound and 1 Contamination.",
+      "Queen": "If you are Heavily Injured, you die. Otherwise, gain 1 Serious Wound and 1 Contamination."
+    },
+    "text": "Adult: If you are Heavily Injured, you die. Otherwise, gain 1 Serious Wound and 1 Contamination.\nDrone: If you are Heavily Injured, you die. Otherwise, gain 1 Serious Wound and 1 Contamination.\nQueen: If you are Heavily Injured, you die. Otherwise, gain 1 Serious Wound and 1 Contamination.",
+    "manual": false,
+    "reshuffle": false,
+    "source": "Nemesis Retaliation Data · c7600e0"
+  },
+  {
+    "id": "attack-real-4",
+    "kind": "attack",
+    "title": "Scratch",
+    "effects": {
+      "Adult": "Lose 1 HP. Gain 1 Contamination.",
+      "Drone": "Lose 1 HP. Gain 1 Contamination.",
+      "Queen": "Lose 1 HP. Gain 1 Contamination."
+    },
+    "text": "Adult: Lose 1 HP. Gain 1 Contamination.\nDrone: Lose 1 HP. Gain 1 Contamination.\nQueen: Lose 1 HP. Gain 1 Contamination.",
+    "manual": false,
+    "reshuffle": false,
+    "source": "Nemesis Retaliation Data · c7600e0"
+  },
+  {
+    "id": "attack-real-5",
+    "kind": "attack",
+    "title": "Bite",
+    "effects": {
+      "Adult": "If you are Heavily Injured, you die. Otherwise, gain 1 Serious Wound and 1 Contamination.",
+      "Drone": "If you are Heavily Injured, you die. Otherwise, gain 1 Serious Wound and 1 Contamination.",
+      "Queen": "If you are Heavily Injured, you die. Otherwise, gain 1 Serious Wound and 1 Contamination."
+    },
+    "text": "Adult: If you are Heavily Injured, you die. Otherwise, gain 1 Serious Wound and 1 Contamination.\nDrone: If you are Heavily Injured, you die. Otherwise, gain 1 Serious Wound and 1 Contamination.\nQueen: If you are Heavily Injured, you die. Otherwise, gain 1 Serious Wound and 1 Contamination.",
+    "manual": false,
+    "reshuffle": false,
+    "source": "Nemesis Retaliation Data · c7600e0"
+  },
+  {
+    "id": "attack-real-6",
+    "kind": "attack",
+    "title": "Bite",
+    "effects": {
+      "Adult": "If you are Heavily Injured, you die. Otherwise, gain 1 Serious Wound and 1 Contamination.",
+      "Drone": "If you are Heavily Injured, you die. Otherwise, gain 1 Serious Wound and 1 Contamination.",
+      "Queen": "If you are Heavily Injured, you die. Otherwise, gain 1 Serious Wound and 1 Contamination."
+    },
+    "text": "Adult: If you are Heavily Injured, you die. Otherwise, gain 1 Serious Wound and 1 Contamination.\nDrone: If you are Heavily Injured, you die. Otherwise, gain 1 Serious Wound and 1 Contamination.\nQueen: If you are Heavily Injured, you die. Otherwise, gain 1 Serious Wound and 1 Contamination.",
+    "manual": false,
+    "reshuffle": false,
+    "source": "Nemesis Retaliation Data · c7600e0"
+  },
+  {
+    "id": "attack-real-7",
+    "kind": "attack",
+    "title": "Blood Sense",
+    "effects": {
+      "Adult": "Lose 2 HP.",
+      "Drone": "Lose 2 HP. If you are Moving, place the Attacking Intruder in the Room where your Movement ends (it does not attack again).",
+      "Queen": "Lose 2 HP. If you are Moving, place the Attacking Intruder in the Room where your Movement ends (it does not attack again)."
+    },
+    "text": "Adult: Lose 2 HP.\nDrone: Lose 2 HP. If you are Moving, place the Attacking Intruder in the Room where your Movement ends (it does not attack again).\nQueen: Lose 2 HP. If you are Moving, place the Attacking Intruder in the Room where your Movement ends (it does not attack again).",
+    "manual": false,
+    "reshuffle": false,
+    "source": "Nemesis Retaliation Data · c7600e0"
+  },
+  {
+    "id": "attack-real-8",
+    "kind": "attack",
+    "title": "Deadly Claws",
+    "effects": {
+      "Adult": "Lose 1 HP.",
+      "Drone": "If you are Heavily Injured, you die. If you are Injured, gain 1 Serious Wound. Otherwise, gain 2 Serious Wounds.",
+      "Queen": "Lose 1 HP."
+    },
+    "text": "Adult: Lose 1 HP.\nDrone: If you are Heavily Injured, you die. If you are Injured, gain 1 Serious Wound. Otherwise, gain 2 Serious Wounds.\nQueen: Lose 1 HP.",
+    "manual": false,
+    "reshuffle": false,
+    "source": "Nemesis Retaliation Data · c7600e0"
+  },
+  {
+    "id": "attack-real-9",
+    "kind": "attack",
+    "title": "Scratch",
+    "effects": {
+      "Adult": "Lose 1 HP.",
+      "Drone": "Lose 1 HP.",
+      "Queen": "Lose 1 HP."
+    },
+    "text": "Adult: Lose 1 HP.\nDrone: Lose 1 HP.\nQueen: Lose 1 HP.",
+    "manual": false,
+    "reshuffle": false,
+    "source": "Nemesis Retaliation Data · c7600e0"
+  },
+  {
+    "id": "attack-real-10",
+    "kind": "attack",
+    "title": "Deadly Claws",
+    "effects": {
+      "Adult": "Lose 2 HP. Gain 1 Contamination.",
+      "Drone": "If you are Heavily Injured, you die. If you are Injured, gain 1 Serious Wound. Otherwise, gain 2 Serious Wounds.",
+      "Queen": "Lose 2 HP. Gain 1 Contamination."
+    },
+    "text": "Adult: Lose 2 HP. Gain 1 Contamination.\nDrone: If you are Heavily Injured, you die. If you are Injured, gain 1 Serious Wound. Otherwise, gain 2 Serious Wounds.\nQueen: Lose 2 HP. Gain 1 Contamination.",
+    "manual": false,
+    "reshuffle": false,
+    "source": "Nemesis Retaliation Data · c7600e0"
+  },
+  {
+    "id": "attack-real-11",
+    "kind": "attack",
+    "title": "Deadly Claws",
+    "effects": {
+      "Adult": "Lose 3 HP.",
+      "Drone": "If you are Heavily Injured, you die. If you are Injured, gain 1 Serious Wound. Otherwise, gain 2 Serious Wounds.",
+      "Queen": "Lose 3 HP."
+    },
+    "text": "Adult: Lose 3 HP.\nDrone: If you are Heavily Injured, you die. If you are Injured, gain 1 Serious Wound. Otherwise, gain 2 Serious Wounds.\nQueen: Lose 3 HP.",
+    "manual": false,
+    "reshuffle": false,
+    "source": "Nemesis Retaliation Data · c7600e0"
+  },
+  {
+    "id": "attack-real-12",
+    "kind": "attack",
+    "title": "Fury",
+    "effects": {
+      "Adult": "Lose 1 HP. Gain 1 Contamination.",
+      "Drone": "All Heavily Injured Characters in your Room die. Each other Character in the Room gains 1 Serious Wound and 1 Contamination.",
+      "Queen": "All Heavily Injured Characters in your Room die. Each other Character in the Room gains 1 Serious Wound and 1 Contamination."
+    },
+    "text": "Adult: Lose 1 HP. Gain 1 Contamination.\nDrone: All Heavily Injured Characters in your Room die. Each other Character in the Room gains 1 Serious Wound and 1 Contamination.\nQueen: All Heavily Injured Characters in your Room die. Each other Character in the Room gains 1 Serious Wound and 1 Contamination.",
+    "manual": false,
+    "reshuffle": false,
+    "source": "Nemesis Retaliation Data · c7600e0"
+  },
+  {
+    "id": "attack-real-13",
+    "kind": "attack",
+    "title": "Fury",
+    "effects": {
+      "Adult": "Lose 2 HP. Gain 1 Contamination.",
+      "Drone": "All Heavily Injured Characters in your Room die. Each other Character in the Room gains 1 Serious Wound and 1 Contamination.",
+      "Queen": "All Heavily Injured Characters in your Room die. Each other Character in the Room gains 1 Serious Wound and 1 Contamination."
+    },
+    "text": "Adult: Lose 2 HP. Gain 1 Contamination.\nDrone: All Heavily Injured Characters in your Room die. Each other Character in the Room gains 1 Serious Wound and 1 Contamination.\nQueen: All Heavily Injured Characters in your Room die. Each other Character in the Room gains 1 Serious Wound and 1 Contamination.",
+    "manual": false,
+    "reshuffle": false,
+    "source": "Nemesis Retaliation Data · c7600e0"
+  },
+  {
+    "id": "attack-real-14",
+    "kind": "attack",
+    "title": "Scratch",
+    "effects": {
+      "Adult": "Gain 1 Contamination.",
+      "Drone": "Gain 1 Contamination.",
+      "Queen": "Gain 1 Contamination."
+    },
+    "text": "Adult: Gain 1 Contamination.\nDrone: Gain 1 Contamination.\nQueen: Gain 1 Contamination.",
+    "manual": false,
+    "reshuffle": false,
+    "source": "Nemesis Retaliation Data · c7600e0"
+  },
+  {
+    "id": "attack-real-15",
+    "kind": "attack",
+    "title": "Scratch",
+    "effects": {
+      "Adult": "Lose 2 HP.",
+      "Drone": "Lose 2 HP.",
+      "Queen": "Lose 2 HP."
+    },
+    "text": "Adult: Lose 2 HP.\nDrone: Lose 2 HP.\nQueen: Lose 2 HP.",
+    "manual": false,
+    "reshuffle": false,
+    "source": "Nemesis Retaliation Data · c7600e0"
+  },
+  {
+    "id": "attack-real-16",
+    "kind": "attack",
+    "title": "Infecting",
+    "effects": {
+      "Adult": "Lose 2 HP.",
+      "Drone": "Lose 2 HP.",
+      "Queen": "Gain 1 Contamination. If you are not infected with a Larva, place 1 Larva on your character board."
+    },
+    "text": "Adult: Lose 2 HP.\nDrone: Lose 2 HP.\nQueen: Gain 1 Contamination. If you are not infected with a Larva, place 1 Larva on your character board.",
+    "manual": false,
+    "reshuffle": false,
+    "source": "Nemesis Retaliation Data · c7600e0"
+  },
+  {
+    "id": "attack-real-17",
+    "kind": "attack",
+    "title": "Miss",
+    "effects": {
+      "Adult": "Nothing happens. Reshuffle the Intruder Attack deck.",
+      "Drone": "Nothing happens. Reshuffle the Intruder Attack deck.",
+      "Queen": "Nothing happens. Reshuffle the Intruder Attack deck."
+    },
+    "text": "Adult: Nothing happens. Reshuffle the Intruder Attack deck.\nDrone: Nothing happens. Reshuffle the Intruder Attack deck.\nQueen: Nothing happens. Reshuffle the Intruder Attack deck.",
+    "manual": false,
+    "reshuffle": true,
+    "source": "Nemesis Retaliation Data · c7600e0"
+  },
+  {
+    "id": "attack-real-18",
+    "kind": "attack",
+    "title": "Tail Attack",
+    "effects": {
+      "Adult": "Lose 1 HP. Gain 1 Contamination.",
+      "Drone": "Lose 1 HP. Gain 1 Contamination.",
+      "Queen": "If you are Injured or Heavily Injured, you die. Otherwise, gain 1 Serious Wound and 1 Contamination."
+    },
+    "text": "Adult: Lose 1 HP. Gain 1 Contamination.\nDrone: Lose 1 HP. Gain 1 Contamination.\nQueen: If you are Injured or Heavily Injured, you die. Otherwise, gain 1 Serious Wound and 1 Contamination.",
+    "manual": false,
+    "reshuffle": false,
+    "source": "Nemesis Retaliation Data · c7600e0"
+  },
+  {
+    "id": "attack-real-19",
+    "kind": "attack",
+    "title": "Tail Attack",
+    "effects": {
+      "Adult": "Gain 1 Contamination.",
+      "Drone": "Gain 1 Contamination.",
+      "Queen": "If you are Injured or Heavily Injured, you die. Otherwise, gain 1 Serious Wound and 1 Contamination."
+    },
+    "text": "Adult: Gain 1 Contamination.\nDrone: Gain 1 Contamination.\nQueen: If you are Injured or Heavily Injured, you die. Otherwise, gain 1 Serious Wound and 1 Contamination.",
+    "manual": false,
+    "reshuffle": false,
+    "source": "Nemesis Retaliation Data · c7600e0"
+  }
+]

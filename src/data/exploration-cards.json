@@ -1,0 +1,251 @@
+[
+  {
+    "id": "explore-real-0",
+    "kind": "explore",
+    "title": "Section room · doors and Hazard",
+    "roomType": "ABC",
+    "corridors": [
+      "W",
+      "E"
+    ],
+    "noiseMarkers": [],
+    "roomMarkers": [],
+    "remove": false,
+    "entrance": "Close all Doors around this Room. Resolve Hazard.",
+    "text": "Place an A/B/C room matching your section.\n\nLAYOUT — keep the pictured orientation aligned with the map.\nCorridors: W, E.\nNoise markers: none shown.\nRoom markers: none.\n\nDo not add corridors outside the facility or leading into existing rooms. Do not duplicate existing Noise markers. Place corridor door slots toward the new room.\nIf moving cautiously, place 1 Secure token in the room.\n\nENTRANCE EFFECT\nClose all doors touching this room. Resolve a Hazard result.\n\nSkip entrance effects only when an effect explicitly tells you to. The Insider icon is ignored in the base game.",
+    "manual": false,
+    "source": "Nemesis Retaliation Data · c7600e0"
+  },
+  {
+    "id": "explore-real-1",
+    "kind": "explore",
+    "title": "Section room · three corridors",
+    "roomType": "ABC",
+    "corridors": [
+      "NE",
+      "E",
+      "SE"
+    ],
+    "noiseMarkers": [
+      "E"
+    ],
+    "roomMarkers": [],
+    "remove": false,
+    "entrance": "Resolve Hazard.",
+    "text": "Place an A/B/C room matching your section.\n\nLAYOUT — keep the pictured orientation aligned with the map.\nCorridors: NE, E, SE.\nNoise markers: E.\nRoom markers: none.\n\nDo not add corridors outside the facility or leading into existing rooms. Do not duplicate existing Noise markers. Place corridor door slots toward the new room.\nIf moving cautiously, place 1 Secure token in the room.\n\nENTRANCE EFFECT\nResolve a Hazard result.\n\nSkip entrance effects only when an effect explicitly tells you to. The Insider icon is ignored in the base game.",
+    "manual": false,
+    "source": "Nemesis Retaliation Data · c7600e0"
+  },
+  {
+    "id": "explore-real-2",
+    "kind": "explore",
+    "title": "Section room · 2 Adults",
+    "roomType": "ABC",
+    "corridors": [
+      "NW",
+      "E",
+      "SE"
+    ],
+    "noiseMarkers": [
+      "NW",
+      "SE"
+    ],
+    "roomMarkers": [],
+    "remove": false,
+    "entrance": "Place 2 Adults in the Corridor you have just passed through. Then, make a Noise roll.",
+    "text": "Place an A/B/C room matching your section.\n\nLAYOUT — keep the pictured orientation aligned with the map.\nCorridors: NW, E, SE.\nNoise markers: NW, SE.\nRoom markers: none.\n\nDo not add corridors outside the facility or leading into existing rooms. Do not duplicate existing Noise markers. Place corridor door slots toward the new room.\nIf moving cautiously, place 1 Secure token in the room.\n\nENTRANCE EFFECT\nPlace 2 Adults in the corridor you have just passed through. Then make a Noise roll.\n\nSkip entrance effects only when an effect explicitly tells you to. The Insider icon is ignored in the base game.",
+    "manual": false,
+    "source": "Nemesis Retaliation Data · c7600e0"
+  },
+  {
+    "id": "explore-real-3",
+    "kind": "explore",
+    "title": "Section room · malfunction and doors",
+    "roomType": "ABC",
+    "corridors": [
+      "NE",
+      "E"
+    ],
+    "noiseMarkers": [
+      "E"
+    ],
+    "roomMarkers": [
+      "Malfunction"
+    ],
+    "remove": false,
+    "entrance": "Close all Doors around this Room. Make a Noise roll.",
+    "text": "Place an A/B/C room matching your section.\n\nLAYOUT — keep the pictured orientation aligned with the map.\nCorridors: NE, E.\nNoise markers: E.\nRoom markers: Malfunction.\n\nDo not add corridors outside the facility or leading into existing rooms. Do not duplicate existing Noise markers. Place corridor door slots toward the new room.\nIf moving cautiously, place 1 Secure token in the room.\n\nENTRANCE EFFECT\nClose all doors touching this room. Make a Noise roll.\n\nSkip entrance effects only when an effect explicitly tells you to. The Insider icon is ignored in the base game.",
+    "manual": false,
+    "source": "Nemesis Retaliation Data · c7600e0"
+  },
+  {
+    "id": "explore-real-4",
+    "kind": "explore",
+    "title": "Section room · malfunction",
+    "roomType": "ABC",
+    "corridors": [
+      "NE",
+      "E",
+      "SE"
+    ],
+    "noiseMarkers": [
+      "NE"
+    ],
+    "roomMarkers": [
+      "Malfunction"
+    ],
+    "remove": false,
+    "entrance": "Make a Noise roll.",
+    "text": "Place an A/B/C room matching your section.\n\nLAYOUT — keep the pictured orientation aligned with the map.\nCorridors: NE, E, SE.\nNoise markers: NE.\nRoom markers: Malfunction.\n\nDo not add corridors outside the facility or leading into existing rooms. Do not duplicate existing Noise markers. Place corridor door slots toward the new room.\nIf moving cautiously, place 1 Secure token in the room.\n\nENTRANCE EFFECT\nMake a Noise roll.\n\nSkip entrance effects only when an effect explicitly tells you to. The Insider icon is ignored in the base game.",
+    "manual": false,
+    "source": "Nemesis Retaliation Data · c7600e0"
+  },
+  {
+    "id": "explore-real-5",
+    "kind": "explore",
+    "title": "Section room · fire",
+    "roomType": "ABC",
+    "corridors": [
+      "NE",
+      "SE"
+    ],
+    "noiseMarkers": [
+      "SE"
+    ],
+    "roomMarkers": [
+      "Fire"
+    ],
+    "remove": false,
+    "entrance": "Make a Noise roll.",
+    "text": "Place an A/B/C room matching your section.\n\nLAYOUT — keep the pictured orientation aligned with the map.\nCorridors: NE, SE.\nNoise markers: SE.\nRoom markers: Fire.\n\nDo not add corridors outside the facility or leading into existing rooms. Do not duplicate existing Noise markers. Place corridor door slots toward the new room.\nIf moving cautiously, place 1 Secure token in the room.\n\nENTRANCE EFFECT\nMake a Noise roll.\n\nSkip entrance effects only when an effect explicitly tells you to. The Insider icon is ignored in the base game.",
+    "manual": false,
+    "source": "Nemesis Retaliation Data · c7600e0"
+  },
+  {
+    "id": "explore-real-6",
+    "kind": "explore",
+    "title": "Section room · 3 Adults",
+    "roomType": "ABC",
+    "corridors": [
+      "W",
+      "E"
+    ],
+    "noiseMarkers": [
+      "E"
+    ],
+    "roomMarkers": [],
+    "remove": false,
+    "entrance": "Place 3 Adults in the Corridor you have just passed through. Then, make a Noise roll.",
+    "text": "Place an A/B/C room matching your section.\n\nLAYOUT — keep the pictured orientation aligned with the map.\nCorridors: W, E.\nNoise markers: E.\nRoom markers: none.\n\nDo not add corridors outside the facility or leading into existing rooms. Do not duplicate existing Noise markers. Place corridor door slots toward the new room.\nIf moving cautiously, place 1 Secure token in the room.\n\nENTRANCE EFFECT\nPlace 3 Adults in the corridor you have just passed through. Then make a Noise roll.\n\nSkip entrance effects only when an effect explicitly tells you to. The Insider icon is ignored in the base game.",
+    "manual": false,
+    "source": "Nemesis Retaliation Data · c7600e0"
+  },
+  {
+    "id": "explore-real-7",
+    "kind": "explore",
+    "title": "Section room · fire and doors",
+    "roomType": "ABC",
+    "corridors": [
+      "E",
+      "SE"
+    ],
+    "noiseMarkers": [],
+    "roomMarkers": [
+      "Fire"
+    ],
+    "remove": false,
+    "entrance": "Close all Doors around this Room. Make a Noise roll.",
+    "text": "Place an A/B/C room matching your section.\n\nLAYOUT — keep the pictured orientation aligned with the map.\nCorridors: E, SE.\nNoise markers: none shown.\nRoom markers: Fire.\n\nDo not add corridors outside the facility or leading into existing rooms. Do not duplicate existing Noise markers. Place corridor door slots toward the new room.\nIf moving cautiously, place 1 Secure token in the room.\n\nENTRANCE EFFECT\nClose all doors touching this room. Make a Noise roll.\n\nSkip entrance effects only when an effect explicitly tells you to. The Insider icon is ignored in the base game.",
+    "manual": false,
+    "source": "Nemesis Retaliation Data · c7600e0"
+  },
+  {
+    "id": "explore-real-8",
+    "kind": "explore",
+    "title": "? room · fire and malfunction",
+    "roomType": "?",
+    "corridors": [
+      "NW",
+      "NE",
+      "SE"
+    ],
+    "noiseMarkers": [
+      "NE"
+    ],
+    "roomMarkers": [
+      "Malfunction",
+      "Fire"
+    ],
+    "remove": true,
+    "entrance": "Close all Doors around this Room. Make a Noise roll. Remove this card from the game.",
+    "text": "Place a “?” room tile.\n\nLAYOUT — keep the pictured orientation aligned with the map.\nCorridors: NW, NE, SE.\nNoise markers: NE.\nRoom markers: Malfunction, Fire.\n\nDo not add corridors outside the facility or leading into existing rooms. Do not duplicate existing Noise markers. Place corridor door slots toward the new room.\nIf moving cautiously, place 1 Secure token in the room.\n\nENTRANCE EFFECT\nClose all doors touching this room. Make a Noise roll.\n\nSkip entrance effects only when an effect explicitly tells you to. The Insider icon is ignored in the base game.",
+    "manual": false,
+    "source": "Nemesis Retaliation Data · c7600e0"
+  },
+  {
+    "id": "explore-real-9",
+    "kind": "explore",
+    "title": "Section room · 4 Adults",
+    "roomType": "ABC",
+    "corridors": [
+      "NE",
+      "E",
+      "SW"
+    ],
+    "noiseMarkers": [
+      "NE"
+    ],
+    "roomMarkers": [],
+    "remove": false,
+    "entrance": "Place 4 Adults in the Corridor you have just passed through. Then, make a Noise roll.",
+    "text": "Place an A/B/C room matching your section.\n\nLAYOUT — keep the pictured orientation aligned with the map.\nCorridors: NE, E, SW.\nNoise markers: NE.\nRoom markers: none.\n\nDo not add corridors outside the facility or leading into existing rooms. Do not duplicate existing Noise markers. Place corridor door slots toward the new room.\nIf moving cautiously, place 1 Secure token in the room.\n\nENTRANCE EFFECT\nPlace 4 Adults in the corridor you have just passed through. Then make a Noise roll as normal.\n\nSkip entrance effects only when an effect explicitly tells you to. The Insider icon is ignored in the base game.",
+    "manual": false,
+    "source": "Nemesis Retaliation Data · c7600e0"
+  },
+  {
+    "id": "explore-real-10",
+    "kind": "explore",
+    "title": "? room · Hazard",
+    "roomType": "?",
+    "corridors": [
+      "NE",
+      "SE",
+      "SW"
+    ],
+    "noiseMarkers": [
+      "NE"
+    ],
+    "roomMarkers": [],
+    "remove": true,
+    "entrance": "Resolve Hazard. Remove this card from the game.",
+    "text": "Place a “?” room tile.\n\nLAYOUT — keep the pictured orientation aligned with the map.\nCorridors: NE, SE, SW.\nNoise markers: NE.\nRoom markers: none.\n\nDo not add corridors outside the facility or leading into existing rooms. Do not duplicate existing Noise markers. Place corridor door slots toward the new room.\nIf moving cautiously, place 1 Secure token in the room.\n\nENTRANCE EFFECT\nResolve a Hazard result.\n\nSkip entrance effects only when an effect explicitly tells you to. The Insider icon is ignored in the base game.",
+    "manual": false,
+    "source": "Nemesis Retaliation Data · c7600e0"
+  },
+  {
+    "id": "explore-real-11",
+    "kind": "explore",
+    "title": "? room · four noisy corridors",
+    "roomType": "?",
+    "corridors": [
+      "NW",
+      "NE",
+      "SW",
+      "SE"
+    ],
+    "noiseMarkers": [
+      "NW",
+      "NE",
+      "SW",
+      "SE"
+    ],
+    "roomMarkers": [
+      "Malfunction"
+    ],
+    "remove": true,
+    "entrance": "Close all Doors around this Room. Remove this card from the game.",
+    "text": "Place a “?” room tile.\n\nLAYOUT — keep the pictured orientation aligned with the map.\nCorridors: NW, NE, SW, SE.\nNoise markers: NW, NE, SW, SE.\nRoom markers: Malfunction.\n\nDo not add corridors outside the facility or leading into existing rooms. Do not duplicate existing Noise markers. Place corridor door slots toward the new room.\nIf moving cautiously, place 1 Secure token in the room.\n\nENTRANCE EFFECT\nClose all doors touching this room.\n\nSkip entrance effects only when an effect explicitly tells you to. The Insider icon is ignored in the base game.",
+    "manual": false,
+    "source": "Nemesis Retaliation Data · c7600e0"
+  }
+]

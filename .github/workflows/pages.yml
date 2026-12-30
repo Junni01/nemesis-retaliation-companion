@@ -20,10 +20,10 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
-      - run: node tests/component-flows.cjs
-      - run: node tests/offline.cjs
-      # A new cache name on each release lets installed apps see the update.
-      - run: python3 scripts/update-offline-version.py
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist

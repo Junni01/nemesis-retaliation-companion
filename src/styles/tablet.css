@@ -1,0 +1,144 @@
+/* iPad Pro: 11-inch and 13-inch, portrait first, then landscape. Narrow Split View keeps the phone layout. */
+.panel + .panel {
+  margin-top: 16px;
+}
+.round-track {
+  margin-top: 16px;
+}
+.round-track h2 {
+  margin: 0 0 6px;
+  font-size: 19px;
+}
+.round-track .row div {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.round-track .row button {
+  padding: 8px 16px;
+  min-height: 44px;
+}
+.round-track .row b {
+  color: #f2eee5;
+}
+.round-track .exploration-rules {
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 0;
+}
+@media (min-width: 800px) {
+  main {
+    max-width: 1290px;
+    padding: 24px 32px 48px;
+  }
+  .bar {
+    max-width: 1290px;
+    padding: 14px 32px;
+  }
+  .home-actions .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .home-actions .tile {
+    min-height: 168px;
+  }
+  .home-actions .tile em {
+    font-size: 32px;
+  }
+  .home-actions .tile b {
+    font-size: 21px;
+  }
+  .home-round {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    gap: 16px;
+    margin-top: 20px;
+    align-items: stretch;
+  }
+  .home-round .hero,
+  .home-round .round-track {
+    margin: 0;
+  }
+  .round-tasks,
+  .steps ~ .note,
+  .attack-effects p {
+    max-width: 75ch;
+  }
+  .event-effects {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .event-effects > * {
+    grid-column: 1/-1;
+    margin: 0;
+  }
+  .event-effects > .event-effect {
+    grid-column: auto;
+  }
+  .exploration-content {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .noise-dialog {
+    width: min(900px, calc(100vw - 64px));
+    max-width: 900px;
+  }
+  #noise-dialog-view .noise-corridor-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+  }
+  #noise-dialog-view .noise-corridor-step {
+    display: flex;
+    flex-direction: column;
+  }
+  #noise-dialog-view .noise-corridor-step .actions {
+    margin-top: auto;
+    padding-top: 10px;
+  }
+  #noise-dialog-view .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  #noise-dialog-view .grid button {
+    min-height: 64px;
+    font-size: 19px;
+  }
+  #procedure-dialog {
+    width: min(900px, 90vw);
+    max-width: 900px;
+  }
+}
+@media (min-width: 800px) and (min-height: 1100px) and (orientation: portrait) {
+  .home-actions .tile {
+    min-height: clamp(190px, 20vh, 270px);
+  }
+  .home-round .hero {
+    padding: 30px;
+  }
+}
+@media (min-width: 1100px) and (orientation: landscape) {
+  .home-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 370px;
+    gap: 28px;
+    align-items: start;
+  }
+  .home-round {
+    grid-template-columns: 1fr;
+    margin-top: 12px;
+  }
+  .home-actions h1 {
+    margin-top: 4px;
+  }
+  .event-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 400px;
+    gap: 24px;
+    align-items: start;
+  }
+  .event-effects {
+    grid-template-columns: 1fr;
+  }
+  .event-layout .targeting-reminder {
+    margin-top: 0;
+  }
+}

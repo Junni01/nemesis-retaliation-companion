@@ -2,12 +2,13 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const html = fs.readFileSync('dist/index.html', 'utf8');
-const script = html.split('<script>')[1].split('</script>')[0];
+// The published script itself: run `npm run build` first.
+const script = html.split('<script type="module">')[1].split('</script>')[0];
 let memory = null;const preferences = new Map();
 function boot(){
   const nodes = new Map(), handlers = {};
-  const document = {querySelector(id){if(!nodes.has(id))nodes.set(id,{open:false,innerHTML:'',textContent:'',addEventListener(){},showModal(){this.open=true},close(){this.open=false}});return nodes.get(id)},addEventListener(name,fn){handlers[name]=fn}};
-  const context=vm.createContext({document,localStorage:{getItem(key){return key==='retaliation-prototype-v1'?memory:preferences.get(key)||null},setItem(key,value){if(key==='retaliation-prototype-v1')memory=value;else preferences.set(key,value)}},Blob,URL,setTimeout,clearTimeout,console});
+  const document = {getElementById(){return null},querySelector(id){if(!nodes.has(id))nodes.set(id,{open:false,innerHTML:'',textContent:'',addEventListener(){},showModal(){this.open=true},close(){this.open=false}});return nodes.get(id)},addEventListener(name,fn){handlers[name]=fn}};
+  const context=vm.createContext({document,navigator:{},window:{},MutationObserver:class{observe(){}},localStorage:{getItem(key){return key==='retaliation-prototype-v1'?memory:preferences.get(key)||null},setItem(key,value){if(key==='retaliation-prototype-v1')memory=value;else preferences.set(key,value)}},Blob,URL,setTimeout,clearTimeout,console});
   vm.runInContext(script,context);
   return {run:code=>vm.runInContext(code,context),fire:(name,event)=>handlers[name]?.(event),click:a=>handlers.click({target:{closest(){return{dataset:{a}}}}})};
 }

@@ -6,32 +6,39 @@ A table companion for Nemesis: Retaliation, including offline play.
 
 https://junni01.github.io/nemesis-retaliation-companion/
 
-Every push to `main` runs the tests and publishes `dist/` to GitHub Pages.
+Every push to `main` builds the app, runs the tests and publishes `dist/` to GitHub Pages.
 
 ## Run locally
 
-The app is static and requires no build step. From the repository root, start a local HTTP server:
+Needs Node.js 22.12 or newer.
 
 ```bash
-python3 -m http.server 8000 --directory dist
+npm install
+npm run dev
 ```
 
-Open http://localhost:8000. Offline support uses a service worker; production deployment should use HTTPS.
+`npm run dev` reloads as you edit, without offline support. To try the published version, offline included, run `npm run build` and then `npm run preview`.
 
 ## Project structure
 
-- `dist/`: app, assets, offline service worker and manifest.
-- `data/`: reference data and source/audit files.
-- `scripts/`: data and offline-version maintenance scripts.
-- `tests/`: component-flow and offline tests.
+- `index.html`: page frame, menu and dialogs.
+- `src/data/`: cards, tokens and reference text (JSON).
+- `src/game/`: rules, decks, the Intruder bag, saves and their types.
+- `src/ui/`: screens, diagrams and screen effects.
+- `src/styles/`: styles, in the order they apply.
+- `src/actions.ts`: what each button does.
+- `src/service-worker.ts`, `src/offline.ts`: offline play and updates.
+- `public/`: icons, manifest and data credits, copied as they are.
+- `data/`, `scripts/`: source card data, and `python scripts/update-card-data.py` to import it into `src/data/`.
+- `dist/`: build output, not in Git. The app is one HTML file, so a downloaded copy works by itself.
 
 ## Tests
 
-Run from the repository root with Node.js:
+The tests run the built app, so build first. The build also checks the types.
 
 ```bash
-node tests/component-flows.cjs
-node tests/offline.cjs
+npm run build
+npm test
 ```
 
 ## Source import

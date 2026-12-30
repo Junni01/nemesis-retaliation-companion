@@ -1,0 +1,61 @@
+[
+  [
+    "Prepared by the app",
+    [
+      "Choose the correct player count when starting the game. The app shuffles all 20 Events, 12 Exploration cards, 20 Intruder Attacks and 12 Queen Health cards.",
+      "The app prepares the Intruder bag with 1 Blank, 2 Larva and {ADULTS} random Adult tokens. It also prepares all token reserves. Leave the physical Intruder tokens, bag and these four decks in the box.",
+      "Keep the physical Queen Hits track: place its marker at 0. The Queen Health card count is always visible in the app. The Intruder Help sheet is optional; the app shows its instructions.",
+      "You may use the physical Noise die or the app’s Noise roll. Keep the other dice and Scanner nearby. Physical movement, board markers, health, Oxygen and Character cards remain on the table."
+    ]
+  ],
+  [
+    "Facility and tracks",
+    [
+      "Assemble the 3 Section borders and 3 Round-track borders. Cover the Hibernatorium with its Undiscovered tile. Place the physical Round marker at 1; the app also starts at Round 1.",
+      "Place the Lander token on Round 10, the Autodestruction token in its holding slot above the track, and a Universal marker at the top of the Objective Choice track.",
+      "Place all 3 Life Support tokens and the Hibernatorium token Inactive side up in their slots.",
+      "Shuffle the Robot cards. Place 1 unseen, face down, in Section A; return the others unseen to the box. Place 1 full Ammo and 1 Oxygen token beside it. Place the Robot model in the Hibernatorium. With the Terrain Expansion, place only its base until the Robot is revealed.",
+      "Shuffle the 2 Anti-Aircraft tokens face down into a stack in Section B. Place 5 Eggs in the Section C Eggs space.",
+      "Place 4 full Ammo, 4 Grenade, 4 Oxygen and 4 Medpack tokens in their Landing Zone supply slots."
+    ]
+  ],
+  [
+    "Rooms, corridors and physical supplies",
+    [
+      "Shuffle the Corridor tiles and place them in their insert so fronts cannot be seen before drawing. Draw 3 corridors and connect them to the Landing Zone, non-zero side up. Any Door slot faces the Landing Zone.",
+      "Sort Room tiles by A, B, C and ? backs. Shuffle each stack separately and place them face down nearby. Rooms and corridors are still drawn physically.",
+      "Shuffle the red, green and yellow Item decks, Contamination deck and Serious Wound deck separately. Place them nearby with room for discard piles.",
+      "Keep Intruder models, Noise, Fire and Malfunction markers, Doors and bases, Secure tokens, Tactical Gear and Universal markers within reach."
+    ]
+  ],
+  [
+    "Objectives and Character draft",
+    [
+      "Use Help cards numbered 1 through the player count. Shuffle and deal 1 to each player, face up.",
+      "Separate Private Objectives, Mission Objectives and Mission Tasks. Remove cards requiring more Characters than are playing. Shuffle each deck separately.",
+      "Deal each player 1 Private and 1 Mission Objective face down. Return unused Objectives unseen to the box. Keep both secret until choosing one during play.",
+      "Reveal 1 Mission Task in its slot; return the rest to the box.",
+      "In ascending player-number order, deal a player 2 secret Character Draft cards. They choose and reveal 1 Character; shuffle the other back unseen before the next player chooses."
+    ]
+  ],
+  [
+    "Each Character",
+    [
+      "Take a Character board and the chosen Character tile. Put a Universal marker at the left-most Health space and set Oxygen to 7.",
+      "Place the Character miniature, with its matching colored ring, in the Landing Zone. Place the Backpack holder with the player’s number above the board.",
+      "Shuffle that Character’s Action deck and place it face down to the left, leaving space for discards. In the base game, ignore the Contractor / Contractor: Consultant distinction.",
+      "Take the Character Item: Heavy Items go in a Hand slot; Armor goes on the Heavily Injured part of the Health track. Fill Ammo slots with full Ammo tokens. The Contractor starts with 2 Character Items.",
+      "Return all Character Draft cards to the box."
+    ]
+  ],
+  [
+    "Support Equipment and start",
+    [
+      "The Contractor skips the Support Equipment draft. Shuffle the Support Equipment deck and reveal 7 cards.",
+      "Other players each choose 1 revealed card, in descending player-number order. Place Heavy Items in an empty Hand slot or Armor on the Heavily Injured part of the Health track. Fill empty Tactical Gear slots with matching tokens; gray slots accept any type.",
+      "Remove unchosen revealed Support Equipment from the game. Keep the remaining deck near the Item decks for later use.",
+      "Each player chooses 4 Tactical Gear tokens in any combination for their Tactical Belt. Use full-side-up Ammo. If needed, choose in descending player-number order.",
+      "Each player draws 5 Action cards. Give Player 1 the Starting Player token. Begin the first round with that player."
+    ]
+  ]
+]

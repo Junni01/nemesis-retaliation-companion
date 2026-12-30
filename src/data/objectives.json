@@ -1,0 +1,327 @@
+[
+  {
+    "title": "An Old Feud",
+    "group": "Private Objective",
+    "players": "3+",
+    "text": "The Character number 3 must NOT Survive (unavailable if you are the Character number 3).\nOR\nYou must be the only Survivor.",
+    "notes": []
+  },
+  {
+    "title": "Clean-Up",
+    "group": "Solo/Coop Objective",
+    "players": "",
+    "text": "The Nest (Section C) must be destroyed.",
+    "notes": []
+  },
+  {
+    "title": "Closedown",
+    "group": "Solo/Coop Objective",
+    "players": "",
+    "text": "All Life Support tokens must be active.",
+    "notes": [
+      {
+        "source": "FAQ v1.2 · Errata 1",
+        "text": "Closedown and Shutdown cannot be in the same game. If both are drawn, discard the one drawn last and draw a replacement."
+      }
+    ]
+  },
+  {
+    "title": "Corporate Contract",
+    "group": "Private Objective",
+    "players": "5+",
+    "text": "The Character number 5 must NOT Survive (unavailable if you are the Character number 5).\nOR\nYou must be the only Survivor.",
+    "notes": []
+  },
+  {
+    "title": "Crew's Favorite",
+    "group": "Private Objective",
+    "players": "2+",
+    "text": "The lowest ranking Character must Survive (unavailable if you are the lowest ranking Character).\nOR\nThe highest ranking Character must NOT Survive (unavailable if you are the highest ranking Character).",
+    "notes": []
+  },
+  {
+    "title": "Crucial Intelligence",
+    "group": "Solo/Coop Objective",
+    "players": "",
+    "text": "At least 1 Character with a Data token must Escape from the facility using the Lander.",
+    "notes": []
+  },
+  {
+    "title": "Culinary Sample",
+    "group": "Solo/Coop Objective",
+    "players": "",
+    "text": "A Character must Escape from the Facility carrying an Egg from the Nest (Section C).",
+    "notes": []
+  },
+  {
+    "title": "Deep Search",
+    "group": "Solo/Coop Objective",
+    "players": "",
+    "text": "All Rooms of the C type must be Discovered.",
+    "notes": []
+  },
+  {
+    "title": "Entrance Inspection",
+    "group": "Solo/Coop Objective",
+    "players": "",
+    "text": "There must be no Unexplored Corridors in Section A.",
+    "notes": []
+  },
+  {
+    "title": "Eradication",
+    "group": "Mission Task",
+    "players": "3+",
+    "text": "The Queen must be dead.\nAND\nThe Facility must NOT be destroyed.",
+    "notes": []
+  },
+  {
+    "title": "Escort Mission",
+    "group": "Mission Task",
+    "players": "2+",
+    "text": "The Robot must reach the Reactor (Section C) at least once during this game (mark the box).\nAND\nAt least 1 Character with a Data token (from the Server Room in Section B) must Escape from the Facility.",
+    "notes": []
+  },
+  {
+    "title": "Essential Data",
+    "group": "Mission Task",
+    "players": "2+",
+    "text": "At least 1 Character with a Data token (from the Server Room in Section B) must Escape using the Lander (Section A).\nAND\nThere must be no Unexplored Corridors in Section A.",
+    "notes": [
+      {
+        "source": "Official Objectives Help Sheet",
+        "text": "All existing corridors in Section A, including those on the A/B border, must connect two rooms."
+      }
+    ]
+  },
+  {
+    "title": "Experimental Subjects",
+    "group": "Private Objective",
+    "players": "3+",
+    "text": "All Characters who Escape from the Facility must have at least 3 Contaminations in total among them (no matter if they Survive after Escaping).",
+    "notes": [
+      {
+        "source": "Official Objectives Help Sheet",
+        "text": "Count Contaminations in the decks of all Characters who Escaped, including yours if you Escaped. It does not matter whether they die during the final Eclosion check."
+      }
+    ]
+  },
+  {
+    "title": "Faceoff",
+    "group": "Solo/Coop Objective",
+    "players": "",
+    "text": "The Queen must be dead.",
+    "notes": []
+  },
+  {
+    "title": "Facility Restart",
+    "group": "Mission Task",
+    "players": "2+",
+    "text": "The Hibernatorium must be activated (by using the Life Support C).\nAND\nThe Reactor (Section C) must be shut down (by using the Room).",
+    "notes": [
+      {
+        "source": "Official Objectives Help Sheet",
+        "text": "Check whether Autodestruction has been removed from the game to confirm Reactor shutdown."
+      }
+    ]
+  },
+  {
+    "title": "Greener Pastures",
+    "group": "Private Objective",
+    "players": "2+",
+    "text": "The Character number 2 must NOT Survive (unavailable if you are the Character number 2).\nOR\nYou must be the only Survivor.",
+    "notes": []
+  },
+  {
+    "title": "Hostile Takeover",
+    "group": "Private Objective",
+    "players": "4+",
+    "text": "The Character number 4 must NOT Survive (unavailable if you are the Character number 4).\nOR\nYou must be the only Survivor.",
+    "notes": []
+  },
+  {
+    "title": "Insider Information",
+    "group": "Private Objective",
+    "players": "3+",
+    "text": "Out of Surviving Characters you must be the only one with a Data token (from the Server Room in Section B).",
+    "notes": []
+  },
+  {
+    "title": "Luxurious Offer",
+    "group": "Private Objective",
+    "players": "2+",
+    "text": "You must Survive carrying an Egg from the Nest (Section C).",
+    "notes": []
+  },
+  {
+    "title": "No Corner Uncovered",
+    "group": "Solo/Coop Objective",
+    "players": "",
+    "text": "All Rooms of the B type must be Discovered.",
+    "notes": []
+  },
+  {
+    "title": "Official Order",
+    "group": "Mission Objective",
+    "players": "2+",
+    "text": "The Mission Task must be fulfilled.",
+    "notes": []
+  },
+  {
+    "title": "Perimeter Clearing",
+    "group": "Mission Task",
+    "players": "2+",
+    "text": "The Reactor (Section C) must be shut down (by using the Room).\nAND\nAll 3 Rooms of the A type must be Discovered.",
+    "notes": [
+      {
+        "source": "Official Objectives Help Sheet",
+        "text": "All 3 A-type rooms must be Discovered; the undiscovered A-room pool must be empty."
+      }
+    ]
+  },
+  {
+    "title": "Primary Samples",
+    "group": "Mission Task",
+    "players": "2+",
+    "text": "All Characters who Escape from the Facility must be carrying at least 2 Eggs in total among them (no matter if they Survive after Escaping).",
+    "notes": [
+      {
+        "source": "Official Objectives Help Sheet",
+        "text": "The 2 Eggs are a combined total among Characters who Escaped, not 2 Eggs per Character. Hibernated Characters do not count as Escaped."
+      }
+    ]
+  },
+  {
+    "title": "Quarantine",
+    "group": "Private Objective",
+    "players": "3+",
+    "text": "No Character can Escape from the Facility using the Lander (Section A).",
+    "notes": [
+      {
+        "source": "Official Objectives Help Sheet",
+        "text": "This includes your own Character. Hibernation and the Escape Shuttle are still permitted."
+      }
+    ]
+  },
+  {
+    "title": "Reconnaissance",
+    "group": "Mission Task",
+    "players": "3+",
+    "text": "All Rooms of the A, B, and C type must be Discovered.",
+    "notes": [
+      {
+        "source": "Official Objectives Help Sheet",
+        "text": "The A, B and C undiscovered room pools must be empty. In Section B, the Hibernatorium must also connect by a corridor to at least 1 room."
+      }
+    ]
+  },
+  {
+    "title": "Safety Procedure",
+    "group": "Solo/Coop Objective",
+    "players": "",
+    "text": "The Hibernatorium must be activated (by using the Life Support Control C).",
+    "notes": []
+  },
+  {
+    "title": "Scientific Sample",
+    "group": "Solo/Coop Objective",
+    "players": "",
+    "text": "A Character must Escape from the Facility carrying an Egg from the Nest (Section C).",
+    "notes": []
+  },
+  {
+    "title": "Self-Serving",
+    "group": "Mission Objective",
+    "players": "2+",
+    "text": "You must be the only Survivor.",
+    "notes": []
+  },
+  {
+    "title": "Shutdown",
+    "group": "Private Objective",
+    "players": "2+",
+    "text": "All Life Support tokens must be inactive or removed from the game.\nAND\nYou must have a Data token (from the Server Room in Section B).",
+    "notes": [
+      {
+        "source": "Official Objectives Help Sheet",
+        "text": "Deactivate Life Support through the A, B and C control rooms, or remove all Life Support tokens by shutting down the Reactor."
+      }
+    ]
+  },
+  {
+    "title": "Shutdown",
+    "group": "Solo/Coop Objective",
+    "players": "",
+    "text": "The Reactor (Section C) must be shut down (by using the Room).",
+    "notes": [
+      {
+        "source": "Official Objectives Help Sheet",
+        "text": "Deactivate Life Support through the A, B and C control rooms, or remove all Life Support tokens by shutting down the Reactor."
+      },
+      {
+        "source": "FAQ v1.2 · Errata 1",
+        "text": "Closedown and Shutdown cannot be in the same game. If both are drawn, discard the one drawn last and draw a replacement."
+      }
+    ]
+  },
+  {
+    "title": "State's Evidence",
+    "group": "Private Objective",
+    "players": "3+",
+    "text": "Out of Surviving Characters you must be the only one with a Data token (from the Server Room in Section B).",
+    "notes": []
+  },
+  {
+    "title": "Systems Backups",
+    "group": "Solo/Coop Objective",
+    "players": "",
+    "text": "The Robot must be in the Reactor Room (Section C).",
+    "notes": []
+  },
+  {
+    "title": "The Great Hunt",
+    "group": "Private Objective",
+    "players": "2+",
+    "text": "The Queen must be dead.",
+    "notes": []
+  },
+  {
+    "title": "The Right Moment To Strike",
+    "group": "Private Objective",
+    "players": "2+",
+    "text": "The Character number 1 must NOT Survive (unavailable if you are the Character number 1).\nOR\nYou must be the only Survivor.",
+    "notes": []
+  },
+  {
+    "title": "The Supply Route",
+    "group": "Mission Task",
+    "players": "3+",
+    "text": "There must be a continuous path of Reinforced Corridors from the Landing Zone (Section A) to the Life Support Control C.\nAND\nThe Facility must NOT be destroyed.",
+    "notes": [
+      {
+        "source": "Official Objectives Help Sheet",
+        "text": "Ignore closed Doors and Intruders when checking the route. Only corridor Reinforcement counts."
+      }
+    ]
+  },
+  {
+    "title": "Ulterior Motive",
+    "group": "Mission Objective",
+    "players": "2+",
+    "text": "Mission Task must remain UNFULFILLED.",
+    "notes": []
+  },
+  {
+    "title": "Veni, Vidi, Vici",
+    "group": "Private Objective",
+    "players": "2+",
+    "text": "The Nest (Section C) must be destroyed.",
+    "notes": []
+  },
+  {
+    "title": "We've Got History",
+    "group": "Private Objective",
+    "players": "4+",
+    "text": "The lowest ranking Character must Survive (unavailable if you are the lowest ranking Character).\nOR\nThe highest ranking Character must NOT Survive (unavailable if you are the highest ranking Character).",
+    "notes": []
+  }
+]

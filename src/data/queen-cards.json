@@ -1,0 +1,122 @@
+[
+  {
+    "id": "queen-real-0",
+    "kind": "queen",
+    "title": "Queen Health · Return to pool",
+    "extra": 0,
+    "effect": "pool",
+    "text": "Place the Queen back in the pool.",
+    "manual": false,
+    "source": "Nemesis Retaliation Data · c7600e0"
+  },
+  {
+    "id": "queen-real-1",
+    "kind": "queen",
+    "title": "Queen Health · Activate",
+    "extra": 0,
+    "effect": "activate",
+    "text": "Activate the Queen.",
+    "manual": false,
+    "source": "Nemesis Retaliation Data · c7600e0"
+  },
+  {
+    "id": "queen-real-2",
+    "kind": "queen",
+    "title": "Queen Health · Repel",
+    "extra": 1,
+    "effect": "repel",
+    "text": "Repel the Queen.",
+    "manual": false,
+    "source": "Nemesis Retaliation Data · c7600e0"
+  },
+  {
+    "id": "queen-real-3",
+    "kind": "queen",
+    "title": "Queen Health · Repel",
+    "extra": 1,
+    "effect": "repel",
+    "text": "Repel the Queen.",
+    "manual": false,
+    "source": "Nemesis Retaliation Data · c7600e0"
+  },
+  {
+    "id": "queen-real-4",
+    "kind": "queen",
+    "title": "Queen Health · Queen tokens",
+    "extra": 1,
+    "effect": "tokens",
+    "text": "Add all Queen tokens to the bag.",
+    "manual": false,
+    "source": "Nemesis Retaliation Data · c7600e0"
+  },
+  {
+    "id": "queen-real-5",
+    "kind": "queen",
+    "title": "Queen Health · Draw Action cards",
+    "extra": 1,
+    "effect": "draw",
+    "text": "Each Character in the Room with the Queen draws 2 Action cards.",
+    "manual": false,
+    "source": "Nemesis Retaliation Data · c7600e0"
+  },
+  {
+    "id": "queen-real-6",
+    "kind": "queen",
+    "title": "Queen Health · Noise rolls",
+    "extra": 2,
+    "effect": "noise",
+    "text": "Each Character in the Room with the Queen makes a Noise roll.",
+    "manual": false,
+    "source": "Nemesis Retaliation Data · c7600e0"
+  },
+  {
+    "id": "queen-real-7",
+    "kind": "queen",
+    "title": "Queen Health · Repel",
+    "extra": 2,
+    "effect": "repel",
+    "text": "Repel the Queen.",
+    "manual": false,
+    "source": "Nemesis Retaliation Data · c7600e0"
+  },
+  {
+    "id": "queen-real-8",
+    "kind": "queen",
+    "title": "Queen Health · Malfunction / unreinforce",
+    "extra": 3,
+    "effect": "malfunction",
+    "text": "Place a Malfunction marker in the Room with the Queen.",
+    "manual": false,
+    "source": "Nemesis Retaliation Data · c7600e0"
+  },
+  {
+    "id": "queen-real-9",
+    "kind": "queen",
+    "title": "Queen Health · Activate",
+    "extra": 3,
+    "effect": "activate",
+    "text": "Activate the Queen.",
+    "manual": false,
+    "source": "Nemesis Retaliation Data · c7600e0"
+  },
+  {
+    "id": "queen-real-10",
+    "kind": "queen",
+    "title": "Queen Health · Activate",
+    "extra": 3,
+    "effect": "activate",
+    "text": "Activate the Queen.",
+    "manual": false,
+    "source": "Nemesis Retaliation Data · c7600e0"
+  },
+  {
+    "id": "queen-real-11",
+    "kind": "queen",
+    "title": "Queen Health · Repel",
+    "extra": 0,
+    "effect": "repel",
+    "text": "Repel the Queen.",
+    "manual": false,
+    "source": "Nemesis Retaliation Data · c7600e0"
+  }
+]

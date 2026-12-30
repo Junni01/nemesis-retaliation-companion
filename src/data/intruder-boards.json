@@ -1,0 +1,14 @@
+[
+  {
+    "kind": "tokens",
+    "title": "Intruder board · Queen alive",
+    "source": "Provided component · front",
+    "text": "Corridor: Queen activates; if impossible, place her in that corridor. Adults and Drones use the token back. Larva places 1 Larva.\nRoom: Queen activates; if impossible, place her in that room. Other Intruders place 1 of their type.\nDevelopment: Queen activates; if impossible, add 2 Larvae. Adult or Drone adds 2 Queens. Larva adds 2 random Drones.\nBlank in every mode: add 2 random Adults and return Blank to the bag."
+  },
+  {
+    "kind": "tokens",
+    "title": "Intruder board · Queen dead",
+    "source": "Provided component · back",
+    "text": "Corridor or room: Queen token places 1 Drone there, then is removed from the game. Other tokens resolve as on the alive side.\nDevelopment: Queen adds 2 random Drones, then its token is removed from the game. Adult or Drone adds 2 Larvae. Larva adds 2 random Drones.\nBlank in every mode: add 2 random Adults and return Blank to the bag."
+  }
+]

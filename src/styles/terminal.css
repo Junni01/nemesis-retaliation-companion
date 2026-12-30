@@ -1,0 +1,328 @@
+/* Ship's terminal: square panels, terminal type for titles, controls and numbers; rules text stays in plain type. */
+:root {
+  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, 'Roboto Mono', monospace;
+  --line: #46565e;
+  --red: #ff7a62;
+  --edge: var(--line);
+}
+* {
+  border-radius: 0 !important;
+}
+body {
+  background: #0d1215;
+}
+header {
+  background: #0d1215;
+  border-color: var(--edge);
+}
+body.fx dialog {
+  background-image: repeating-linear-gradient(0deg, #0000002e 0 1px, #0000 1px 3px);
+}
+h1,
+h2,
+h3,
+button,
+.brand,
+.micro,
+.stat b,
+.step,
+summary,
+.row,
+.value,
+.tile small,
+.hero small,
+.step-number,
+.noise-main,
+#alert,
+#save {
+  font-family: var(--mono);
+}
+h1,
+h2,
+h3,
+button,
+.brand,
+.micro,
+.step,
+.value,
+#alert,
+.targeting-reminder summary strong {
+  text-transform: uppercase;
+}
+h1 {
+  color: var(--amber);
+  font-weight: 650;
+  letter-spacing: -0.5px;
+}
+h2,
+h3 {
+  letter-spacing: 0;
+}
+.micro {
+  font-family: var(--mono);
+}
+.tile small,
+.hero small {
+  text-transform: none;
+}
+button {
+  font-weight: 600;
+  background: #141d22;
+}
+.primary,
+.hero {
+  background: var(--amber);
+  color: #0d1215;
+  border-color: var(--amber);
+}
+button:active {
+  background: #f2eee5;
+  color: #0d1215;
+}
+button:active * {
+  color: #0d1215;
+}
+@media (hover: hover) {
+  button:not(:disabled):hover {
+    background: var(--amber);
+    color: #0d1215;
+    border-color: var(--amber);
+  }
+  button:not(:disabled):hover * {
+    color: #0d1215;
+  }
+  button.primary:not(:disabled):hover,
+  .hero:not(:disabled):hover {
+    background: #f6c56f;
+  }
+}
+:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+}
+.panel,
+.tile,
+.movement-step,
+.exploration-vector {
+  border-color: var(--edge);
+  background-color: #121a1f;
+}
+.actions + .panel {
+  margin-top: 22px;
+}
+.stat b {
+  word-spacing: -0.45em;
+}
+.targeting-reminder summary {
+  font-family: inherit;
+}
+.round-track .row b {
+  display: block;
+}
+.round-track .row span {
+  font-size: 14px;
+}
+.sr {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.tile-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 100%;
+}
+.tile-number {
+  font-size: 15px;
+  color: var(--amber);
+  line-height: 1;
+}
+.hero b::before {
+  content: '> ';
+}
+.step {
+  border-color: var(--line);
+}
+.track-cells {
+  display: grid;
+  grid-template-columns: repeat(14, minmax(0, 1fr));
+  gap: 3px;
+  margin: 12px 0 8px;
+  font: 11px/1 var(--mono);
+  color: var(--muted);
+  text-align: center;
+}
+.track-cells b {
+  display: grid;
+  place-items: center;
+  height: 26px;
+  margin-bottom: 5px;
+  border: 1px solid var(--line);
+  font-size: 13px;
+  color: #f2eee5;
+}
+.track-cells .past b {
+  background: #6b5530;
+  border-color: #6b5530;
+}
+.track-cells .now {
+  color: var(--amber);
+  font-weight: 750;
+}
+.track-cells .now b {
+  background: var(--amber);
+  border-color: var(--amber);
+  color: #0d1215;
+}
+.track-cells .lander b {
+  border: 2px solid #f2eee5;
+}
+.track-cells .boom b {
+  background: var(--red);
+  border-color: var(--red);
+  color: #0d1215;
+}
+.home-round .round-track .track-cells {
+  grid-column: 1/-1;
+}
+#alert {
+  background: var(--red);
+  color: #0d1215;
+  font-size: 14px;
+  font-weight: 750;
+  text-align: center;
+  padding: 7px 12px;
+}
+#alert[hidden] {
+  display: none;
+}
+body.alert {
+  --edge: var(--red);
+}
+.noise-roll-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+}
+.noise-roll-heading .tracker {
+  margin-left: auto;
+  width: 150px;
+  flex-shrink: 0;
+}
+.tracker {
+  fill: none;
+  stroke-width: 1.5;
+}
+.tracker-grid {
+  stroke: var(--line);
+}
+.tracker-ping {
+  stroke: var(--amber);
+  stroke-width: 3;
+  opacity: 0;
+  transform-origin: 100px 102px;
+}
+.tracker-contact rect {
+  fill: var(--amber);
+}
+.tracker-contact text {
+  fill: #0d1215;
+  font: 700 24px var(--mono);
+}
+.reveal .tracker-ping {
+  animation: ping 0.55s ease-out;
+}
+.reveal .tracker-contact,
+.reveal .noise-roll-heading .value {
+  animation: appear 0.2s steps(2) 0.5s backwards;
+}
+.reveal .noise-roll-heading ~ * {
+  animation: appear 0.15s steps(2) 0.7s backwards;
+}
+.reveal h1 {
+  animation: typed 0.4s steps(16) backwards;
+}
+.reveal .noise-roll-heading h1 {
+  animation: none;
+}
+.reveal .event-moves > * {
+  animation: drawn 0.3s steps(8) 0.35s backwards;
+}
+.reveal .event-effects > * {
+  animation: drawn 0.3s steps(8) 0.65s backwards;
+}
+.reveal .event-effects > :nth-child(n + 2) {
+  animation-delay: 0.9s;
+}
+@keyframes ping {
+  from {
+    transform: scale(0.05);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1);
+    opacity: 0.2;
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes typed {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes drawn {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@media (max-width: 799px) {
+  h1 {
+    font-size: 25px;
+  }
+  h2 {
+    font-size: 18px;
+  }
+  button {
+    font-size: 14px;
+  }
+  .tile b {
+    font-size: 15px;
+  }
+  .tile small {
+    font-size: 12px;
+  }
+  .step {
+    font-size: 11px;
+  }
+  .diagram-buttons button {
+    font-size: 11px;
+    padding: 8px 2px;
+  }
+  .noise-roll-heading .tracker {
+    width: 112px;
+  }
+}
+@media (min-width: 1100px) and (orientation: landscape) {
+  .home-actions .tile b {
+    font-size: 18px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal * {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,362 @@
+[
+  {
+    "id": "event-real-0",
+    "kind": "event",
+    "title": "Overwhelming Enemies",
+    "movement": "All Intruders in each northeast–southwest corridors move. Then, all Intruders in every Room move.",
+    "main": "Place 1 Drone in each Corridor with a Noise marker adjacent to a Character.",
+    "secondary": "Each Character in a Room without a Secure token resolves Hazard.",
+    "text": "MOVEMENT\nAll Intruders in each northeast–southwest corridors move. Then, all Intruders in every Room move.\n\nMAIN EFFECT\nPlace 1 Drone in each Corridor with a Noise marker adjacent to a Character.\n\nSECONDARY EFFECT\nEach Character in a Room without a Secure token resolves Hazard.",
+    "reshuffle": false,
+    "bagEffect": null,
+    "manual": false,
+    "source": "Nemesis Retaliation Data · c7600e0",
+    "movementDirections": [
+      "northeast–southwest"
+    ],
+    "roomMovement": true,
+    "noMovement": false
+  },
+  {
+    "id": "event-real-1",
+    "kind": "event",
+    "title": "Hatching",
+    "movement": "All Intruders in each northeast–southwest corridors move.",
+    "main": "Place a Larva in the Nest – it immediately Attacks if any Character is there. Place 1 Larva in each Unexplored Corridor adjacent to a Character.",
+    "secondary": "Resolve a Noise marker in each Unexplored Corridor.",
+    "text": "MOVEMENT\nAll Intruders in each northeast–southwest corridors move.\n\nMAIN EFFECT\nPlace a Larva in the Nest – it immediately Attacks if any Character is there. Place 1 Larva in each Unexplored Corridor adjacent to a Character.\n\nSECONDARY EFFECT\nResolve a Noise marker in each Unexplored Corridor.",
+    "reshuffle": false,
+    "bagEffect": null,
+    "manual": false,
+    "source": "Nemesis Retaliation Data · c7600e0",
+    "movementDirections": [
+      "northeast–southwest"
+    ],
+    "roomMovement": false,
+    "noMovement": false
+  },
+  {
+    "id": "event-real-2",
+    "kind": "event",
+    "title": "The Queen Awakens",
+    "movement": "All Intruders in each northeast–southwest corridors move. Then, all Intruders in every Room move.",
+    "main": "If the Queen is alive, add all Queen tokens to the bag.",
+    "secondary": "Place a Noise marker in each Unexplored Corridor without a Noise marker.",
+    "text": "MOVEMENT\nAll Intruders in each northeast–southwest corridors move. Then, all Intruders in every Room move.\n\nMAIN EFFECT\nIf the Queen is alive, add all Queen tokens to the bag.\n\nSECONDARY EFFECT\nPlace a Noise marker in each Unexplored Corridor without a Noise marker.",
+    "reshuffle": false,
+    "bagEffect": "queens",
+    "manual": false,
+    "source": "Nemesis Retaliation Data · c7600e0",
+    "movementDirections": [
+      "northeast–southwest"
+    ],
+    "roomMovement": true,
+    "noMovement": false
+  },
+  {
+    "id": "event-real-3",
+    "kind": "event",
+    "title": "Scent of Prey",
+    "movement": "All Intruders in each northwest–southeast corridors move. Then, all Intruders in every Room move.",
+    "main": "Resolve each Noise marker adjacent to a Character.",
+    "secondary": "Each Character makes a Noise roll.",
+    "text": "MOVEMENT\nAll Intruders in each northwest–southeast corridors move. Then, all Intruders in every Room move.\n\nMAIN EFFECT\nResolve each Noise marker adjacent to a Character.\n\nSECONDARY EFFECT\nEach Character makes a Noise roll.",
+    "reshuffle": false,
+    "bagEffect": null,
+    "manual": false,
+    "source": "Nemesis Retaliation Data · c7600e0",
+    "movementDirections": [
+      "northwest–southeast"
+    ],
+    "roomMovement": true,
+    "noMovement": false
+  },
+  {
+    "id": "event-real-4",
+    "kind": "event",
+    "title": "Panic",
+    "movement": "All Intruders in each horizontal corridors move. Then, all Intruders in every Room move.",
+    "main": "Each Character in a Room with an Intruder or adjacent to a Corridor with an Intruder: Loses 1 Oxygen or spends 1 Ammo tactical gear token.",
+    "secondary": "Resolve a Noise marker in each Unexplored Corridor.",
+    "text": "MOVEMENT\nAll Intruders in each horizontal corridors move. Then, all Intruders in every Room move.\n\nMAIN EFFECT\nEach Character in a Room with an Intruder or adjacent to a Corridor with an Intruder: Loses 1 Oxygen or spends 1 Ammo tactical gear token.\n\nSECONDARY EFFECT\nResolve a Noise marker in each Unexplored Corridor.",
+    "reshuffle": false,
+    "bagEffect": null,
+    "manual": false,
+    "source": "Nemesis Retaliation Data · c7600e0",
+    "movementDirections": [
+      "horizontal"
+    ],
+    "roomMovement": true,
+    "noMovement": false
+  },
+  {
+    "id": "event-real-5",
+    "kind": "event",
+    "title": "Leaving the Shell",
+    "movement": "No Intruder moves.",
+    "main": "Each Character infected with a Larva: Gains 1 Contamination, discards all Action cards, and reshuffles their deck. Then, resolve the Eclosion Procedure.\nEach other Character: Draw 4 Action cards and resolve the Infection Procedure. Then, discard all Action cards.",
+    "secondary": "Reshuffle the Event deck.",
+    "text": "MOVEMENT\nNo Intruder moves.\n\nMAIN EFFECT\nEach Character infected with a Larva: Gains 1 Contamination, discards all Action cards, and reshuffles their deck. Then, resolve the Eclosion Procedure.\nEach other Character: Draw 4 Action cards and resolve the Infection Procedure. Then, discard all Action cards.\n\nSECONDARY EFFECT\nReshuffle the Event deck.",
+    "reshuffle": true,
+    "bagEffect": null,
+    "manual": false,
+    "source": "Nemesis Retaliation Data · c7600e0",
+    "movementDirections": [],
+    "roomMovement": false,
+    "noMovement": true
+  },
+  {
+    "id": "event-real-6",
+    "kind": "event",
+    "title": "Breaking In",
+    "movement": "All Intruders in each northwest–southeast corridors move. Then, all Intruders in every Room move.",
+    "main": "Discard 1 Secure token from each Room.",
+    "secondary": "Resolve a Noise marker in each Unexplored Corridor.",
+    "text": "MOVEMENT\nAll Intruders in each northwest–southeast corridors move. Then, all Intruders in every Room move.\n\nMAIN EFFECT\nDiscard 1 Secure token from each Room.\n\nSECONDARY EFFECT\nResolve a Noise marker in each Unexplored Corridor.",
+    "reshuffle": false,
+    "bagEffect": null,
+    "manual": false,
+    "source": "Nemesis Retaliation Data · c7600e0",
+    "movementDirections": [
+      "northwest–southeast"
+    ],
+    "roomMovement": true,
+    "noMovement": false
+  },
+  {
+    "id": "event-real-7",
+    "kind": "event",
+    "title": "Egg Protection",
+    "movement": "All Intruders in each northwest–southeast corridors move.",
+    "main": "Place 2 Drones in the Nest – they immediately Attack if any Character is there. Place 1 Drone in each Unexplored Corridor in Section C.",
+    "secondary": "Each Character makes a Noise roll.",
+    "text": "MOVEMENT\nAll Intruders in each northwest–southeast corridors move.\n\nMAIN EFFECT\nPlace 2 Drones in the Nest – they immediately Attack if any Character is there. Place 1 Drone in each Unexplored Corridor in Section C.\n\nSECONDARY EFFECT\nEach Character makes a Noise roll.",
+    "reshuffle": false,
+    "bagEffect": null,
+    "manual": false,
+    "source": "Nemesis Retaliation Data · c7600e0",
+    "movementDirections": [
+      "northwest–southeast"
+    ],
+    "roomMovement": false,
+    "noMovement": false
+  },
+  {
+    "id": "event-real-8",
+    "kind": "event",
+    "title": "Landing Zone Explodes",
+    "movement": "All Intruders in each horizontal corridors move. Then, all Intruders in every Room move.",
+    "main": "Place a Fire marker and a Malfunction marker in the Landing Zone.",
+    "secondary": "Place a Noise marker in each Unexplored Corridor without a Noise marker.",
+    "text": "MOVEMENT\nAll Intruders in each horizontal corridors move. Then, all Intruders in every Room move.\n\nMAIN EFFECT\nPlace a Fire marker and a Malfunction marker in the Landing Zone.\n\nSECONDARY EFFECT\nPlace a Noise marker in each Unexplored Corridor without a Noise marker.",
+    "reshuffle": false,
+    "bagEffect": null,
+    "manual": false,
+    "source": "Nemesis Retaliation Data · c7600e0",
+    "movementDirections": [
+      "horizontal"
+    ],
+    "roomMovement": true,
+    "noMovement": false
+  },
+  {
+    "id": "event-real-9",
+    "kind": "event",
+    "title": "Life Support Failure",
+    "movement": "All Intruders in each northeast–southwest corridors move. Then, all Intruders in every Room move.",
+    "main": "Flip all active Life Support System tokens to inactive. Place a Malfunction marker in each Life Support Control Room.",
+    "secondary": "Place a Noise marker in each Unexplored Corridor without a Noise marker.",
+    "text": "MOVEMENT\nAll Intruders in each northeast–southwest corridors move. Then, all Intruders in every Room move.\n\nMAIN EFFECT\nFlip all active Life Support System tokens to inactive. Place a Malfunction marker in each Life Support Control Room.\n\nSECONDARY EFFECT\nPlace a Noise marker in each Unexplored Corridor without a Noise marker.",
+    "reshuffle": false,
+    "bagEffect": null,
+    "manual": false,
+    "source": "Nemesis Retaliation Data · c7600e0",
+    "movementDirections": [
+      "northeast–southwest"
+    ],
+    "roomMovement": true,
+    "noMovement": false
+  },
+  {
+    "id": "event-real-10",
+    "kind": "event",
+    "title": "Damaging Fire",
+    "movement": "All Intruders in each northeast–southwest corridors move. Then, all Intruders in every Room move.",
+    "main": "Place a Malfunction marker in each Room with a Fire marker. In each Room with a Fire marker, spread Fire marker through Corridors with the lowest Noise value.",
+    "secondary": "Each Character in a Room without a Secure token resolves Hazard.",
+    "text": "MOVEMENT\nAll Intruders in each northeast–southwest corridors move. Then, all Intruders in every Room move.\n\nMAIN EFFECT\nPlace a Malfunction marker in each Room with a Fire marker. In each Room with a Fire marker, spread Fire marker through Corridors with the lowest Noise value.\n\nSECONDARY EFFECT\nEach Character in a Room without a Secure token resolves Hazard.",
+    "reshuffle": false,
+    "bagEffect": null,
+    "manual": false,
+    "source": "Nemesis Retaliation Data · c7600e0",
+    "movementDirections": [
+      "northeast–southwest"
+    ],
+    "roomMovement": true,
+    "noMovement": false
+  },
+  {
+    "id": "event-real-11",
+    "kind": "event",
+    "title": "Generators Overheat",
+    "movement": "All Intruders in each northwest–southeast corridors move. Then, all Intruders in every Room move.",
+    "main": "In Sections with an active Life Support System token: Place a Fire marker in each Life Support Control Room. In Sections with an inactive Life Support System token: Place a Malfunction marker in each Life Support Control Room.",
+    "secondary": "Each Character makes a Noise roll.",
+    "text": "MOVEMENT\nAll Intruders in each northwest–southeast corridors move. Then, all Intruders in every Room move.\n\nMAIN EFFECT\nIn Sections with an active Life Support System token: Place a Fire marker in each Life Support Control Room. In Sections with an inactive Life Support System token: Place a Malfunction marker in each Life Support Control Room.\n\nSECONDARY EFFECT\nEach Character makes a Noise roll.",
+    "reshuffle": false,
+    "bagEffect": null,
+    "manual": false,
+    "source": "Nemesis Retaliation Data · c7600e0",
+    "movementDirections": [
+      "northwest–southeast"
+    ],
+    "roomMovement": true,
+    "noMovement": false
+  },
+  {
+    "id": "event-real-12",
+    "kind": "event",
+    "title": "Protect & Serve",
+    "movement": "All Intruders in each horizontal corridors move. Then, all Intruders in every Room move.",
+    "main": "Place 2 Drones in the Room/Corridor with the Queen – they do not Attack. If there is no Queen on the map, add 2 random Drone tokens to the bag.",
+    "secondary": "Each Character in a Room without a Secure token resolves Hazard.",
+    "text": "MOVEMENT\nAll Intruders in each horizontal corridors move. Then, all Intruders in every Room move.\n\nMAIN EFFECT\nPlace 2 Drones in the Room/Corridor with the Queen – they do not Attack. If there is no Queen on the map, add 2 random Drone tokens to the bag.\n\nSECONDARY EFFECT\nEach Character in a Room without a Secure token resolves Hazard.",
+    "reshuffle": false,
+    "bagEffect": "drones",
+    "manual": false,
+    "source": "Nemesis Retaliation Data · c7600e0",
+    "movementDirections": [
+      "horizontal"
+    ],
+    "roomMovement": true,
+    "noMovement": false
+  },
+  {
+    "id": "event-real-13",
+    "kind": "event",
+    "title": "Rise of the Machine",
+    "movement": "All Intruders in each northwest–southeast corridors move. Then, all Intruders in every Room move.",
+    "main": "Place a Malfunction marker on the Robot. Place a Malfunction marker in a Room with the Robot. Each Character in that Room loses 2 HP.",
+    "secondary": "Place a Noise marker in each Unexplored Corridor without a Noise marker.",
+    "text": "MOVEMENT\nAll Intruders in each northwest–southeast corridors move. Then, all Intruders in every Room move.\n\nMAIN EFFECT\nPlace a Malfunction marker on the Robot. Place a Malfunction marker in a Room with the Robot. Each Character in that Room loses 2 HP.\n\nSECONDARY EFFECT\nPlace a Noise marker in each Unexplored Corridor without a Noise marker.",
+    "reshuffle": false,
+    "bagEffect": null,
+    "manual": false,
+    "source": "Nemesis Retaliation Data · c7600e0",
+    "movementDirections": [
+      "northwest–southeast"
+    ],
+    "roomMovement": true,
+    "noMovement": false
+  },
+  {
+    "id": "event-real-14",
+    "kind": "event",
+    "title": "System Failure",
+    "movement": "All Intruders in each horizontal corridors move. Then, all Intruders in every Room move.",
+    "main": "Place a Malfunction marker in each Computer Room.",
+    "secondary": "Resolve a Noise marker in each Unexplored Corridor.",
+    "text": "MOVEMENT\nAll Intruders in each horizontal corridors move. Then, all Intruders in every Room move.\n\nMAIN EFFECT\nPlace a Malfunction marker in each Computer Room.\n\nSECONDARY EFFECT\nResolve a Noise marker in each Unexplored Corridor.",
+    "reshuffle": false,
+    "bagEffect": null,
+    "manual": false,
+    "source": "Nemesis Retaliation Data · c7600e0",
+    "movementDirections": [
+      "horizontal"
+    ],
+    "roomMovement": true,
+    "noMovement": false
+  },
+  {
+    "id": "event-real-15",
+    "kind": "event",
+    "title": "Reactor Overheating",
+    "movement": "All Intruders in each northwest–southeast corridors, horizontal corridors, and northeast–southwest corridors move. Then, all Intruders in every Room move.",
+    "main": "If a Malfunction marker is in the Cooling System Room or the Reactor Room, Activate the Autodestruction Procedure.\nThen, place a Malfunction marker in each of these Rooms.",
+    "secondary": "Reshuffle the Event deck.",
+    "text": "MOVEMENT\nAll Intruders in each northwest–southeast corridors, horizontal corridors, and northeast–southwest corridors move. Then, all Intruders in every Room move.\n\nMAIN EFFECT\nIf a Malfunction marker is in the Cooling System Room or the Reactor Room, Activate the Autodestruction Procedure.\nThen, place a Malfunction marker in each of these Rooms.\n\nSECONDARY EFFECT\nReshuffle the Event deck.",
+    "reshuffle": true,
+    "bagEffect": null,
+    "manual": false,
+    "source": "Nemesis Retaliation Data · c7600e0",
+    "movementDirections": [
+      "northwest–southeast",
+      "horizontal",
+      "northeast–southwest"
+    ],
+    "roomMovement": true,
+    "noMovement": false
+  },
+  {
+    "id": "event-real-16",
+    "kind": "event",
+    "title": "Fire Breath",
+    "movement": "All Intruders in each horizontal corridors move. Then, all Intruders in every Room move.",
+    "main": "In each Room with a Fire marker, spread Fire marker to all neighboring Rooms in Sections with an active Life Support System token.",
+    "secondary": "Each Character makes a Noise roll.",
+    "text": "MOVEMENT\nAll Intruders in each horizontal corridors move. Then, all Intruders in every Room move.\n\nMAIN EFFECT\nIn each Room with a Fire marker, spread Fire marker to all neighboring Rooms in Sections with an active Life Support System token.\n\nSECONDARY EFFECT\nEach Character makes a Noise roll.",
+    "reshuffle": false,
+    "bagEffect": null,
+    "manual": false,
+    "source": "Nemesis Retaliation Data · c7600e0",
+    "movementDirections": [
+      "horizontal"
+    ],
+    "roomMovement": true,
+    "noMovement": false
+  },
+  {
+    "id": "event-real-17",
+    "kind": "event",
+    "title": "Damage",
+    "movement": "All Intruders in each horizontal corridors move.",
+    "main": "Place a Malfunction marker in each Room with an Intruder.",
+    "secondary": "Each Character in a Room without a Secure token resolves Hazard.",
+    "text": "MOVEMENT\nAll Intruders in each horizontal corridors move.\n\nMAIN EFFECT\nPlace a Malfunction marker in each Room with an Intruder.\n\nSECONDARY EFFECT\nEach Character in a Room without a Secure token resolves Hazard.",
+    "reshuffle": false,
+    "bagEffect": null,
+    "manual": false,
+    "source": "Nemesis Retaliation Data · c7600e0",
+    "movementDirections": [
+      "horizontal"
+    ],
+    "roomMovement": false,
+    "noMovement": false
+  },
+  {
+    "id": "event-real-18",
+    "kind": "event",
+    "title": "Short Circuit",
+    "movement": "All Intruders in each northwest–southeast corridors move. Then, all Intruders in every Room move.",
+    "main": "In Sections with an active Life Support System token: Place a Fire marker in each Room with a Malfunction marker.",
+    "secondary": "Each Character in a Room without a Secure token resolves Hazard.",
+    "text": "MOVEMENT\nAll Intruders in each northwest–southeast corridors move. Then, all Intruders in every Room move.\n\nMAIN EFFECT\nIn Sections with an active Life Support System token: Place a Fire marker in each Room with a Malfunction marker.\n\nSECONDARY EFFECT\nEach Character in a Room without a Secure token resolves Hazard.",
+    "reshuffle": false,
+    "bagEffect": null,
+    "manual": false,
+    "source": "Nemesis Retaliation Data · c7600e0",
+    "movementDirections": [
+      "northwest–southeast"
+    ],
+    "roomMovement": true,
+    "noMovement": false
+  },
+  {
+    "id": "event-real-19",
+    "kind": "event",
+    "title": "No Way Out",
+    "movement": "All Intruders in each northeast–southwest corridors move. Then, all Intruders in every Room move.",
+    "main": "Place 4 Adults in each non-Reinforced Corridor adjacent to the Landing Zone.",
+    "secondary": "Each Character makes a Noise roll.",
+    "text": "MOVEMENT\nAll Intruders in each northeast–southwest corridors move. Then, all Intruders in every Room move.\n\nMAIN EFFECT\nPlace 4 Adults in each non-Reinforced Corridor adjacent to the Landing Zone.\n\nSECONDARY EFFECT\nEach Character makes a Noise roll.",
+    "reshuffle": false,
+    "bagEffect": null,
+    "manual": false,
+    "source": "Nemesis Retaliation Data · c7600e0",
+    "movementDirections": [
+      "northeast–southwest"
+    ],
+    "roomMovement": true,
+    "noMovement": false
+  }
+]

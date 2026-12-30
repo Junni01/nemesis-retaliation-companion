@@ -1,0 +1,320 @@
+/* CRT monitor. All layers sit above the page, ignore touches, and only animate transform or opacity. */
+#crt,
+.telemetry {
+  display: none;
+}
+body.fx #crt {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  pointer-events: none;
+  overflow: hidden;
+}
+#crt i {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.crt-glass {
+  background:
+    repeating-linear-gradient(0deg, #0000002e 0 1px, #0000 1px 3px),
+    radial-gradient(ellipse at center, #0000 68%, #0005 100%);
+}
+#crt .crt-band {
+  bottom: auto;
+  height: 22vh;
+  background: linear-gradient(#eeb45200, #eeb4520f 85%, #eeb45200);
+  animation: band 9s linear infinite;
+}
+.crt-off {
+  background: #050708;
+  opacity: 0;
+  animation: crt-off 0.75s ease-out;
+}
+#crt .crt-line {
+  top: 50%;
+  bottom: auto;
+  height: 3px;
+  background: #ffe9bf;
+  box-shadow: 0 0 24px 6px var(--amber);
+  opacity: 0;
+  animation: crt-line 0.55s ease-out;
+}
+@keyframes band {
+  from {
+    transform: translateY(-25vh);
+  }
+  to {
+    transform: translateY(105vh);
+  }
+}
+@keyframes crt-off {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes crt-line {
+  0% {
+    opacity: 1;
+    transform: scaleX(0.02);
+  }
+  55% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1, 60);
+  }
+}
+body.fx {
+  background:
+    linear-gradient(#8cb6cf0a 1px, #0000 1px) 0 0/32px 32px,
+    linear-gradient(90deg, #8cb6cf0a 1px, #0000 1px) 0 0/32px 32px,
+    radial-gradient(ellipse at 50% 35%, #17252b, #0a0f11 75%) fixed,
+    #0a0f11;
+}
+body.fx h1,
+body.fx .value,
+body.fx .tile-number,
+body.fx .track-cells .now {
+  text-shadow:
+    0 0 14px #eeb45299,
+    0 0 2px #eeb452;
+}
+body.fx .tile b,
+body.fx .stat b,
+body.fx h2 {
+  text-shadow: 0 0 9px #f2eee555;
+}
+body.fx .tile-icon,
+body.fx .tracker-contact {
+  filter: drop-shadow(0 0 5px #eeb45299);
+}
+body.fx .hero,
+body.fx .primary:not(:disabled),
+body.fx .track-cells .now b {
+  box-shadow: 0 0 18px #eeb45247;
+}
+body.fx dialog {
+  border: 1px solid #eeb45299;
+  box-shadow:
+    0 0 0 4px #0a0f11,
+    0 0 0 5px var(--line),
+    0 0 70px #eeb45233;
+}
+body.fx.alert .crt-glass {
+  box-shadow: inset 0 0 90px #ff4a2e59;
+}
+body.fx.alert #alert {
+  box-shadow: 0 0 24px #ff7a6266;
+}
+@media (min-width: 800px) {
+  /* The bezel: rounded glass, with the shadow filling the corners outside it. */
+  body.fx {
+    --bezel: 16px;
+  }
+  body.fx #crt .crt-glass {
+    inset: var(--bezel);
+    border-radius: 26px !important;
+    box-shadow:
+      0 0 0 3px #080b0d,
+      0 0 0 4px #4a565c,
+      0 0 0 60px #252d31,
+      inset 0 0 0 2px #000a,
+      inset 0 0 70px #0009;
+  }
+  body.fx.alert #crt .crt-glass {
+    box-shadow:
+      0 0 0 3px #080b0d,
+      0 0 0 4px #4a565c,
+      0 0 0 60px #252d31,
+      inset 0 0 0 2px #000a,
+      inset 0 0 100px #ff4a2e59;
+  }
+  body.fx header {
+    padding-top: var(--bezel);
+  }
+  body.fx .bar {
+    padding-left: 44px;
+    padding-right: 44px;
+  }
+  body.fx main {
+    padding-left: 44px;
+    padding-right: 44px;
+    padding-bottom: 64px;
+  }
+  body.fx .side-menu {
+    inset: var(--bezel) var(--bezel) var(--bezel) auto;
+    height: auto;
+    max-height: none;
+  }
+  .home-actions .tile,
+  .home-round .round-track,
+  .readout {
+    --c: var(--amber);
+    border-color: var(--line);
+    background:
+      linear-gradient(var(--c), var(--c)) 0 0/16px 2px,
+      linear-gradient(var(--c), var(--c)) 0 0/2px 16px,
+      linear-gradient(var(--c), var(--c)) 100% 0/16px 2px,
+      linear-gradient(var(--c), var(--c)) 100% 0/2px 16px,
+      linear-gradient(var(--c), var(--c)) 0 100%/16px 2px,
+      linear-gradient(var(--c), var(--c)) 0 100%/2px 16px,
+      linear-gradient(var(--c), var(--c)) 100% 100%/16px 2px,
+      linear-gradient(var(--c), var(--c)) 100% 100%/2px 16px,
+      #10181cd9;
+    background-repeat: no-repeat;
+  }
+  body.alert .home-actions .tile,
+  body.alert .home-round .round-track,
+  body.alert .readout {
+    --c: var(--red);
+  }
+  .home-actions .tile-icon {
+    width: 54px;
+    height: 54px;
+    stroke-width: 1.2;
+  }
+  .telemetry {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 16px;
+  }
+  .readout {
+    border: 1px solid var(--line);
+    padding: 14px 16px;
+    font: 13px/1.4 var(--mono);
+    min-width: 0;
+  }
+  .readout h2 {
+    display: inline-block;
+    margin: 0 0 10px;
+    padding: 3px 8px;
+    font-size: 13px;
+    background: var(--amber);
+    color: #0d1215;
+  }
+  body.fx .readout h2 {
+    text-shadow: none;
+  }
+  .gauge {
+    display: grid;
+    grid-template-columns: 62px minmax(0, 1fr) auto;
+    gap: 8px;
+    align-items: center;
+    margin-top: 7px;
+  }
+  .gauge b {
+    color: var(--amber);
+  }
+  .gauge-bar {
+    height: 12px;
+    background: linear-gradient(90deg, var(--amber) calc(100% * var(--v) / var(--n)), #eeb45224 0);
+    -webkit-mask: repeating-linear-gradient(90deg, #000 0 calc(100% / var(--n) - 2px), #0000 0 calc(100% / var(--n)));
+    mask: repeating-linear-gradient(90deg, #000 0 calc(100% / var(--n) - 2px), #0000 0 calc(100% / var(--n)));
+  }
+  .vitals {
+    display: block;
+    width: 100%;
+    height: 58px;
+    fill: none;
+    stroke: var(--amber);
+    stroke-width: 2;
+    background:
+      linear-gradient(#eeb45214 1px, #0000 1px) 0 0/12px 12px,
+      linear-gradient(90deg, #eeb45214 1px, #0000 1px) 0 0/12px 12px;
+  }
+  .vitals path {
+    vector-effect: non-scaling-stroke;
+    opacity: 0.4;
+  }
+  .vitals .vitals-pulse {
+    opacity: 1;
+    stroke-width: 3;
+    stroke-dasharray: 14 86;
+    animation: vitals 3.2s linear infinite;
+  }
+  .vitals.flat {
+    stroke: var(--red);
+  }
+  .flatline {
+    margin: 7px 0 0;
+    color: var(--red);
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  @keyframes vitals {
+    from {
+      stroke-dashoffset: 114;
+    }
+    to {
+      stroke-dashoffset: 14;
+    }
+  }
+  .log-lines {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .log-lines li {
+    margin: 0 0 5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--muted);
+  }
+  .log-lines li::before {
+    content: '> ';
+    color: var(--amber);
+  }
+  .log-lines li:first-child {
+    color: #f2eee5;
+  }
+}
+@media (min-width: 800px) and (min-height: 1100px) and (orientation: portrait) {
+  .home-actions .tile {
+    min-height: clamp(150px, 14vh, 220px);
+  }
+  .home-actions .tile b {
+    font-size: 18px;
+  }
+}
+@media (min-width: 1100px) and (orientation: landscape) {
+  .home-actions .tile {
+    min-height: clamp(142px, 18vh, 210px);
+  }
+  .home-actions .tile-icon {
+    width: 48px;
+    height: 48px;
+  }
+  .telemetry {
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .readout {
+    padding: 12px;
+  }
+}
+body:not(.fx) .vitals-pulse {
+  animation: none !important;
+  stroke-dasharray: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  #crt i {
+    animation: none !important;
+  }
+  #crt .crt-band {
+    display: none;
+  }
+  .vitals .vitals-pulse {
+    animation: none;
+    stroke-dasharray: none;
+  }
+}
