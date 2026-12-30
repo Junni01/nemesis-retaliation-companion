@@ -225,7 +225,8 @@ s=fresh(3);undoStack=[];if(!screenHTML(s).includes('data-a="component:items"'))t
 openComponent('items');if(!screenHTML(s).includes('component:scanner')||!screenHTML(s).includes('component:technical'))throw Error('Component menu incomplete');
 if(!PROCEDURES.markerlimits||!markerLimitNote('Place a Malfunction marker').includes('Fire marker'))throw Error('Marker limit missing');
 `);
-assert(!html.includes('<option>1</option>'),'2 players minimum');
+run("s=fresh(3)");app.click('new:1');assert.equal(run('s.players'),3,'2 players minimum');
+assert(!html.includes('data-a="new:1"'),'No 1 player button');
 console.log('Passed: dead Queen adds no tokens; component effects reachable; marker limits; 2 players minimum.');
 
 // An unreadable save must survive loading, and stay downloadable once play continues.
@@ -239,3 +240,15 @@ assert.notEqual(memory,futureSave);assert.equal(run('unreadableSave()'),futureSa
 app=boot();run=app.run;run(`s.page='settings'`);
 assert(run('screenHTML(s)').includes('data-a="oldsave"'));
 console.log('Passed: an unreadable save is kept and can be downloaded.');
+
+// First launch asks for the player count; Back returns to the step in progress.
+memory=null;app=boot();run=app.run;
+assert(run('screenHTML(s)').includes('How many players?'));
+app.click('settings');app.click('back');assert(run('screenHTML(s)').includes('How many players?'));
+app.click('new:4');assert.deepEqual([run('s.players'),run('s.page'),!!run('s.unstarted')],[4,'setup',false]);
+app=boot();run=app.run;assert(!run("s.page='home';screenHTML(s)").includes('How many players?'),'Started game reopens');
+run("s.phase=1;s.page='flow'");app.click('history');app.click('back');assert.deepEqual([run('s.page'),run('s.phase')],['flow',1]);
+// Shortened cards keep the rules that decide an outcome.
+run(`s=fresh(3);s.decks.event=['event-real-3',...s.decks.event.filter(x=>x!=='event-real-3')];s.phase=2;s.page='flow';draw('event');`);
+assert(run('screenHTML(s)').includes('Queen counts as 4'));
+console.log('Passed: player choice on first launch, Back navigation, shortened cards keep key rules.');
