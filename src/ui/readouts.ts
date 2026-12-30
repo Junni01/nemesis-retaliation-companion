@@ -1,5 +1,6 @@
 import type { CardKind, GameState } from '../game/types';
 import { CATALOG } from '../data/catalog';
+import { LAST_ROUND } from '../game/constants';
 import { TOKENS } from '../data/tokens';
 import { s } from '../game/state';
 import { button, escapeHtml } from './html';
@@ -39,6 +40,20 @@ export function vitalsPath(level: number) {
       : '';
   }
   return d + ' H300';
+}
+
+/** Phones have no room for the readouts, so the round and the Queen are in one line at the top. */
+export function homeStatusHTML(s: GameState) {
+  const queen = s.decks.queen.length;
+  return (
+    '<p class="home-status">Round <b>' +
+    s.round +
+    '/' +
+    LAST_ROUND +
+    '</b> <span>Queen <b' +
+    (queen ? '>' + queen + '/' + CATALOG.queen.length : ' class="dead">Dead') +
+    '</b></span></p>'
+  );
 }
 
 export function telemetryHTML(s: GameState) {
@@ -129,7 +144,14 @@ export function inventoryHTML() {
         );
       }),
     );
-  let h = '';
+  let h =
+    '<div class="row"><span>Round</span><b>' +
+    s.round +
+    ' / ' +
+    LAST_ROUND +
+    '</b></div><div class="row"><span>Queen health</span><b>' +
+    (s.decks.queen.length ? s.decks.queen.length + ' / ' + CATALOG.queen.length : 'Dead') +
+    '</b></div>';
   for (const kind of ['event', 'explore', 'attack'] as const)
     h +=
       '<details class="inventory"><summary>' +

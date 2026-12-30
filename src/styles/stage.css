@@ -12,7 +12,7 @@ body.staged .stage {
   align-items: center;
   justify-content: center;
   gap: 18px;
-  min-height: calc(100dvh - 170px);
+  min-height: calc(100dvh - 100px);
   text-align: center;
   font-family: var(--mono);
   text-transform: uppercase;
@@ -433,9 +433,6 @@ body:not(.fx) #stage::before {
 /* The header must not give the answer away. */
 body.staged #alert {
   display: none;
-}
-body.staged #queen {
-  visibility: hidden;
 }
 #view.interrupt > .micro {
   display: none;

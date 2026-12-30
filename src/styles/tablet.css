@@ -31,10 +31,6 @@
     max-width: 1290px;
     padding: 24px 32px 48px;
   }
-  .bar {
-    max-width: 1290px;
-    padding: 14px 32px;
-  }
   .home-actions .grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;

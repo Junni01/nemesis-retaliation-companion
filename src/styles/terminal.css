@@ -13,15 +13,13 @@ body {
 }
 header {
   background: #0b120e;
-  border-color: var(--edge);
+  padding-top: env(safe-area-inset-top);
 }
 h1,
 h2,
 h3,
 button,
-.brand,
 .micro,
-.stat b,
 .step,
 summary,
 .row,
@@ -38,7 +36,6 @@ h1,
 h2,
 h3,
 button,
-.brand,
 .micro,
 .step,
 .value,
@@ -106,9 +103,6 @@ button:active * {
 }
 .actions + .panel {
   margin-top: 22px;
-}
-.stat b {
-  word-spacing: -0.45em;
 }
 .targeting-reminder summary {
   font-family: inherit;

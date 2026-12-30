@@ -1,7 +1,5 @@
 import type { Result } from '../game/types';
-import { CATALOG } from '../data/catalog';
 import { normalizeQueenInstructions } from '../game/bag';
-import { LAST_ROUND } from '../game/constants';
 import { s, saved, undoStack } from '../game/state';
 import { normalizeTrack } from '../game/track';
 import { playReveal, renderScreenState } from './effects';
@@ -50,8 +48,6 @@ function interruptBarHTML() {
 export function render() {
   normalizeQueenInstructions(s);
   normalizeTrack(s);
-  find('#round').textContent = s.round + ' / ' + LAST_ROUND;
-  find('#queen').textContent = s.decks.queen.length ? s.decks.queen.length + ' / ' + CATALOG.queen.length : 'Dead';
   find('#save').textContent = saved ? '' : 'Not saved';
   find<HTMLButtonElement>('#undo').disabled = !undoStack.length;
   find('#stats').innerHTML = inventoryHTML();

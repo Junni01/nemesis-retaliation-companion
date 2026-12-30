@@ -88,7 +88,6 @@ body.fx .track-cells .now {
     0 0 2px #59e788;
 }
 body.fx .tile b,
-body.fx .stat b,
 body.fx h2 {
   text-shadow: 0 0 9px #e2f5e755;
 }
@@ -132,10 +131,6 @@ body.fx.alert #alert {
   }
   body.fx header {
     padding-top: var(--bezel);
-  }
-  body.fx .bar {
-    padding-left: 44px;
-    padding-right: 44px;
   }
   body.fx main {
     padding-left: 44px;

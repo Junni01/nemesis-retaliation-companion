@@ -288,6 +288,9 @@ const reports={
 10:'Room type: unknown|Corridors found: 3|Noise in 1 corridor|Warning: Hazard',
 11:'Room type: unknown|Corridors found: 4|Noise in 4 corridors|Systems offline|Lockdown: close all doors'};
 for(const [n,report] of Object.entries(reports)){run(`s=fresh(3);undoStack=[];s.decks.explore=['explore-real-${n}',...s.decks.explore.filter(x=>x!=='explore-real-${n}')];draw('explore')`);scene=JSON.parse(run("JSON.stringify(sceneFor('explore',s))"));assert.equal(scene.readout.map(l=>l.text).join('|'),'Scanning room...|'+report);assert(scene.wait+scene.hold<=7500&&scene.wait===scene.readout.at(-1).end,'Readout time '+(scene.wait+scene.hold))}
+const queenTile=()=>run("s.page='home';screenHTML(s)").match(/<button class="tile" data-a="draw:queen".*?<\/button>/s)[0];
+run('s=fresh(3);undoStack=[]');assert(queenTile().includes('Her Hits track is full')&&!queenTile().includes('disabled'));
+run('s.discards.queen.push(...s.decks.queen);s.decks.queen=[]');assert(queenTile().includes('Queen dead')&&queenTile().includes(' disabled')&&!queenTile().includes('Hits track'),'Dead Queen tile');
 for(const [type,alive,reserve,report,growth] of [
 ['Blank',true,9,'No life signs|2 Adults join the hive|Hive size: N',2],
 ['Larva',true,9,'Larva maturing|2 Drones join the hive|Hive size: N',1],

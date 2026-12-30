@@ -15,7 +15,7 @@ import {
   noiseRollReveal,
   noiseTokenReveal,
 } from './noise-screens';
-import { bag, telemetryHTML } from './readouts';
+import { bag, homeStatusHTML, telemetryHTML } from './readouts';
 import { setupHTML } from './reference-screens';
 import {
   attackModifiers,
@@ -46,23 +46,28 @@ export function screenHTML(s: GameState) {
       button('Import a saved game', 'import') +
       '</div></section>';
   else if (s.page === 'home') {
-    html += '<div class="home-layout"><div class="home-actions"><h1>Actions</h1>';
+    html +=
+      '<div class="home-layout"><div class="home-actions"><h1 class="visually-hidden">Actions</h1>' + homeStatusHTML(s);
     if (s.result) html += button('Resume unresolved draw', 'result', 'primary');
     html += '<div class="grid">';
+    const queenDead = !s.decks.queen.length;
+    // The small line says when to use each action.
     for (const [index, [name, title, desc, action]] of (
       [
-        ['explore', 'Exploration card', 'Discover a new room', 'draw:explore'],
-        ['attack', 'Intruder attack', 'Choose who attacks', 'attack'],
-        ['marker', 'Noise marker', 'Resolve one in a corridor', 'token:Noise marker'],
-        ['hazard', 'Hazard', 'Rolled on a physical die', 'manualhazard'],
-        ['queen', 'Queen health', 'Her Hits track is full', 'draw:queen'],
-        ['die', 'Noise roll', 'Roll the die in the app', 'noise'],
+        ['explore', 'Exploration card', 'You enter a new room', 'draw:explore'],
+        ['attack', 'Intruder attack', 'An Intruder attacks', 'attack'],
+        ['marker', 'Noise marker', 'Draw for a corridor', 'token:Noise marker'],
+        ['hazard', 'Hazard', 'You rolled it on the die', 'manualhazard'],
+        ['queen', 'Queen health', queenDead ? 'Queen dead · No cards left' : 'Her Hits track is full', 'draw:queen'],
+        ['die', 'Noise roll', 'Roll here, not the die', 'noise'],
       ] as const
     ).entries())
       html +=
         '<button class="tile" data-a="' +
         action +
-        '"><span class="tile-top">' +
+        '"' +
+        (name === 'queen' && queenDead ? ' disabled' : '') +
+        '><span class="tile-top">' +
         icon(name) +
         '<span class="tile-number" aria-hidden="true">0' +
         (index + 1) +
@@ -83,7 +88,7 @@ export function screenHTML(s: GameState) {
     html += s.over
       ? '<button class="hero" data-a="gameoverpage"><b>End of the game</b><small>Final checks and winners</small></button>'
       : '<button class="hero" data-a="begin"><b>' +
-        (s.phase === null ? 'End round' : 'Resume round flow') +
+        (s.phase === null ? 'End round' : 'Resume round') +
         '</b><small>Burning → Attacks → Event → Bag → Cleanup</small></button>' +
         roundTrackHTML(s) +
         '</div></div>';
