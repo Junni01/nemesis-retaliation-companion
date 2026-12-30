@@ -265,3 +265,12 @@ const gameBefore=run('JSON.stringify(s)');app.click('effects:off');
 assert.equal(run('effects'),false);assert.equal(run('JSON.stringify(s)'),gameBefore);assert.equal(run('undoStack.length'),0);
 app=boot();run=app.run;assert.equal(run('effects'),false,'Effects setting is remembered');app.click('effects:on');
 console.log('Passed: round track cells, Autodestruction countdown, effects switch leaves the game unchanged.');
+
+// Home readouts show the real game, and flatline when the Queen dies.
+run("s=fresh(3);s.log=[{text:'<b>x</b>',time:''}]");
+let readouts=run('telemetryHTML(s)');
+assert(readouts.includes('12/12')&&readouts.includes('20/20')&&readouts.includes(run('s.bag.length')+' tokens'));
+assert(readouts.includes('&lt;b&gt;x')&&!readouts.includes('<b>x</b>'),'Log text is escaped');
+run("s.discards.queen=s.decks.queen;s.decks.queen=[]");readouts=run('telemetryHTML(s)');
+assert(readouts.includes('Queen dead')&&readouts.includes('M0 30 H300'));
+console.log('Passed: home readouts follow the game and flatline when the Queen dies.');
