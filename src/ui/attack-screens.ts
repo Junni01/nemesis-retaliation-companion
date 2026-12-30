@@ -118,15 +118,7 @@ export function attackReveal(r: Result, state: GameState) {
   h +=
     attackModifiers() +
     '<div class="actions">' +
-    button(
-      r.followNoise
-        ? 'Attack resolved · Roll noise'
-        : state.resolutionStack.length
-          ? 'Done · Return'
-          : 'Done · Continue',
-      'done',
-      'primary',
-    ) +
+    button(state.resolutionStack.length ? 'Done · Return' : 'Done · Continue', 'done', 'primary') +
     '</div>';
   if (!r.reshuffled)
     h +=

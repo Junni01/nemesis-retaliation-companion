@@ -33,9 +33,8 @@ export function resetScreenScroll() {
 /** Names the effect being resolved, and rolls Noise for another Character without leaving it. */
 function interruptBarHTML() {
   const kind = s.result?.kind || '';
-  const context = ['component', 'scanner'].includes(kind)
-    ? 'Component effect'
-    : s.page === 'attack' || ['attack', 'larva'].includes(kind)
+  const context =
+    s.page === 'attack' || ['attack', 'larva'].includes(kind)
       ? 'Intruder attack'
       : s.noiseDialog?.origin === 'attack'
         ? 'Attack resolution'

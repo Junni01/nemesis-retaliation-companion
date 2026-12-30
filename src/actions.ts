@@ -12,7 +12,7 @@ import {
 } from './game/attacks';
 import { addFromReserve, automaticDevelopment, hazard, manualBagDraw, resolveQueen, token } from './game/bag';
 import { applyEventBag, draw, resolveExplorationEntrance } from './game/cards';
-import { manualHazard, noise, openComponent, rollNoise, scannerRoll, technicalAttack } from './game/noise';
+import { manualHazard, noise } from './game/noise';
 import { finishResult, suspendAttackParent } from './game/resolution';
 import { fresh, migrate, valid } from './game/saves';
 import { mutate, page, persist, s, setGame, setMessage, undoStack, unreadableSave } from './game/state';
@@ -52,14 +52,6 @@ document.addEventListener('click', (e) => {
     }
   } else if (a === 'effects') setEffects(k === 'on');
   else if (a === 'suspense') setSuspense(k === 'on');
-  else if (a === 'component') openComponent(k);
-  else if (a === 'scanner') scannerRoll(Number(k));
-  else if (a === 'technical') technicalAttack();
-  else if (a === 'technicalprevent')
-    mutate(() => {
-      s.result!.used = true;
-      rollNoise();
-    }, 'Prevented Technical Corridor attack; rolled noise');
   else if (a === 'inlinehazard') inlineNoiseToken('Hazard');
   else if (a === 'inlineattack') inlineNoiseAttack(k, t === undefined ? -1 : Number(t));
   else if (a === 'typedhazard') typedHazardAttack(k);

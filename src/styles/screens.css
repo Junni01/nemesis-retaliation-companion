@@ -104,6 +104,14 @@ body.panel-open #stage {
   .home-status {
     visibility: hidden;
   }
+  /* Room for the longest line in one row, also with the wider iPad font. */
+  .home-actions .tile {
+    padding: 20px 14px 20px 16px;
+  }
+  .home-actions .tile small {
+    font-size: 12px;
+    letter-spacing: -0.3px;
+  }
 }
 @media (min-width: 1100px) and (orientation: landscape) {
   .home-status {

@@ -2,7 +2,7 @@ import type { GameState, Result } from '../game/types';
 import { TOKENS } from '../data/tokens';
 import { attackReveal, attackerChoices, larvaAttackReveal } from './attack-screens';
 import { button, escapeHtml } from './html';
-import { attackModifiers, attackPrevention, returnTitle, ruleReminders, targetingReminder } from './reminders';
+import { returnTitle, ruleReminders, targetingReminder } from './reminders';
 
 export function trackerHTML(value: any) {
   return (
@@ -14,35 +14,6 @@ export function trackerHTML(value: any) {
     (value === 'Hazard' ? '!' : escapeHtml(value)) +
     '</text></g></svg>'
   );
-}
-
-export function componentReveal(r: Result) {
-  let h = '<h1>' + escapeHtml(r.title) + '</h1>';
-  if (r.mode === 'scanner')
-    h +=
-      '<section class="entrance-effect"><p><strong>Out of Combat.</strong> Discard 1 Noise marker from a chosen corridor on the board. Choose that corridor’s Noise value below.</p><p>Roll the noise die only to check for a match. A match draws an Intruder token for that corridor. A Hazard face does not trigger a room Hazard.</p><div class="actions">' +
-      [1, 2, 3, 4].map((n) => button('Value ' + n, 'scanner:' + n, 'primary')).join('') +
-      '</div></section>';
-  else if (r.mode === 'technical')
-    h +=
-      '<section class="entrance-effect"><p>Move to any Room in the Facility. No Intruder is placed. Resolve an <strong>Adult attack</strong>; Secure tokens do not prevent it because no Intruder entered the room. Other applicable prevention is handled before drawing. Pay costs on the table before choosing Attack prevented.</p><p>Then make a Noise roll.</p>' +
-      (r.used
-        ? '<p>Attack and Noise roll resolved.</p>'
-        : '<div class="actions">' +
-          button('Draw Adult attack → Noise roll', 'technical', 'primary') +
-          button('Attack prevented · Roll noise', 'technicalprevent') +
-          '</div>') +
-      '</section>';
-  else
-    h +=
-      '<p>Choose the effect you are using.</p><div class="actions">' +
-      button('Noise Scanner', 'component:scanner', 'primary') +
-      button('Technical Corridor Entrance', 'component:technical') +
-      '</div><section class="panel"><h2>Exploration exceptions</h2><p>Perimeter Security Device ignores Hazard from all sources during that discovery. Exploring Drone and Exploration Robot skip the entrance effect; any permanent card removal still applies. Exploring Drone does not move your Character.</p></section>' +
-      attackPrevention() +
-      attackModifiers() +
-      '<section class="panel"><h2>Other component effects</h2><p>Alarm Room resolves a chosen Noise marker: use <strong>Resolve noise token</strong>. Move Quietly, Let’s Go! and Tactical Retreat may suppress a Character’s noise roll: do not press Noise roll for that Character.</p><p>Landing Zone, Hibernatorium and Escape Shuttle require a noise roll; check success on the board after resolving it. Nest also requires a noise roll after taking or destroying an Egg.</p><p>Action, Item, Support Equipment, Contamination and Serious Wound decks remain physical. Surgery, Decontamination and Experimental Military Lab affect those physical decks only. The Body wound changes the cleanup Action hand limit to four; apply this individually.</p><p>If playing with the Insider expansion, follow the active Story card for exploration exceptions and Blank-token effects.</p></section>';
-  return h + '<div class="actions">' + button('Done · Return', 'done', 'primary') + '</div>';
 }
 
 export function noiseTokenReveal(r: Result, state: GameState) {

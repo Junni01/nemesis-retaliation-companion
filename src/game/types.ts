@@ -102,11 +102,6 @@ export interface Result {
   pending?: DrawMode | 'back' | null;
   queenActivated?: boolean;
   queenInstruction?: boolean;
-  // Noise and Hazard rolls
-  followNoise?: boolean;
-  // Component effects
-  mode?: string;
-  used?: boolean;
   // Attacks and tokens resolved inside another instruction
   inlineNoise?: boolean;
   inlineAttackType?: string;

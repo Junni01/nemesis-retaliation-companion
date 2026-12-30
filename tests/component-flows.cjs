@@ -40,9 +40,7 @@ function first(kind,id){s.decks[kind]=[id,...s.decks[kind].filter(x=>x!==id)]}
 function reset(){s=fresh();undoStack=[]}
 reset();first('explore','explore-real-0');draw('explore');s.result.ignoreHazard=true;const beforeBag=JSON.stringify(s.bag);resolveExplorationEntrance();if(s.result.kind!=='explore'||JSON.stringify(s.bag)!==beforeBag)throw Error('Ignored entrance consumed bag');
 reset();first('explore','explore-real-4');draw('explore');s.result.ignoreHazard=true;Math.random=()=>.99;resolveExplorationEntrance();if(s.result.kind!=='noise'||!s.result.text.includes('ignored'))throw Error('Nested Hazard not ignored');finishResult();if(s.result.kind!=='explore'||s.noiseDialog)throw Error('Did not return to Exploration');
-reset();openComponent('scanner');Math.random=()=>.99;const scannerBag=JSON.stringify(s.bag);scannerRoll(4);if(s.result.kind!=='scanner'||JSON.stringify(s.bag)!==scannerBag||s.result.matched)throw Error('Scanner Hazard consumed token');finishResult();finishResult();if(s.noiseDialog)throw Error('Scanner modal left open');
-reset();openComponent('scanner');Math.random=()=>0;scannerRoll(1);if(s.result.kind!=='token'||s.result.type!=='Noise marker')throw Error('Scanner match not corridor token');finishResult();if(s.result.kind!=='scanner'||!s.result.matched)throw Error('Scanner parent lost');finishResult();finishResult();if(!valid(s))throw Error('Invalid scanner state');
-reset();first('attack','attack-real-17');openComponent('technical');technicalAttack();if(!s.result.followNoise||s.decks.attack.length!==20||s.discards.attack.length!==0)throw Error('Miss reshuffle/technical follow-up');Math.random=()=>0;finishResult();if(s.result.kind!=='noise')throw Error('Technical did not roll Noise');finishResult();if(s.result.mode!=='technical')throw Error('Technical parent lost');finishResult();if(s.noiseDialog)throw Error('Technical dialog not closed');
+reset();first('attack','attack-real-17');draw('attack','Adult');if(s.decks.attack.length!==20||s.discards.attack.length!==0)throw Error('Miss reshuffle');finishResult();
 reset();openAttack();const attackOrder=JSON.stringify(s.decks.attack);cancelAttack();if(JSON.stringify(s.decks.attack)!==attackOrder)throw Error('Prevention consumed card');
 reset();first('explore','explore-real-8');draw('explore');
 `);
@@ -52,12 +50,8 @@ run(`if(!s.removed.includes('explore-real-8')||s.result)throw Error('Skipped ent
 const before=run('JSON.stringify({decks:s.decks,discards:s.discards,removed:s.removed,bag:s.bag,result:s.result})');
 app=boot();run=app.run;
 assert.equal(run('JSON.stringify({decks:s.decks,discards:s.discards,removed:s.removed,bag:s.bag,result:s.result})'),before,'Reload preserves progress and options');
-run(`
-s=fresh();undoStack=[];openComponent('technical');
-`);
-app.click('technicalprevent');
-run(`if(s.decks.attack.length!==20||!['noise','token'].includes(s.result.kind))throw Error('Prevented Technical attack consumed a card');if(!valid(s))throw Error('Invalid persisted state');`);
-console.log('Passed: deck counts and changed effects; scanner match/Hazard; discovery Hazard suppression; exploration removal; interruption return; reshuffle; prevention; saved-game reload.');
+run(`if(!valid(s))throw Error('Invalid persisted state');`);
+console.log('Passed: deck counts and changed effects; discovery Hazard suppression; exploration removal; interruption return; reshuffle; prevention; saved-game reload.');
 run(`
 Math.random=()=>.999;
 s=fresh();undoStack=[];
@@ -220,13 +214,12 @@ s=fresh(3);undoStack=[];s.discards.queen=s.decks.queen;s.decks.queen=[];
 s.decks.event=['event-real-2',...s.decks.event.filter(x=>x!=='event-real-2')];s.phase=2;s.page='flow';draw('event');
 if(screenHTML(s).includes('data-a="eventbag"')||!screenHTML(s).includes('The Queen is dead'))throw Error('Dead Queen offers tokens');
 applyEventBag();if(s.bag.some(id=>TOKENS[id].type==='Queen'))throw Error('Dead Queen added tokens');
-s=fresh(3);undoStack=[];if(!screenHTML(s).includes('data-a="component:items"'))throw Error('Component effects unreachable');
-openComponent('items');if(!screenHTML(s).includes('component:scanner')||!screenHTML(s).includes('component:technical'))throw Error('Component menu incomplete');
+s=fresh(3);undoStack=[];if(screenHTML(s).includes('component:')||!PROCEDURES.items)throw Error('Items belong in the menu');
 if(!PROCEDURES.markerlimits||!markerLimitNote('Place a Malfunction marker').includes('Fire marker'))throw Error('Marker limit missing');
 `);
 run("s=fresh(3)");app.click('new:1');assert.equal(run('s.players'),3,'2 players minimum');
 assert(!html.includes('data-a="new:1"'),'No 1 player button');
-console.log('Passed: dead Queen adds no tokens; component effects reachable; marker limits; 2 players minimum.');
+console.log('Passed: dead Queen adds no tokens; item effects in the menu; marker limits; 2 players minimum.');
 
 // An unreadable save must survive loading, and stay downloadable once play continues.
 const futureSave=JSON.stringify({state:{version:99,round:9},undo:[]});memory=futureSave;
@@ -289,8 +282,8 @@ const reports={
 11:'Room type: unknown|Corridors found: 4|Noise in 4 corridors|Systems offline|Lockdown: close all doors'};
 for(const [n,report] of Object.entries(reports)){run(`s=fresh(3);undoStack=[];s.decks.explore=['explore-real-${n}',...s.decks.explore.filter(x=>x!=='explore-real-${n}')];draw('explore')`);scene=JSON.parse(run("JSON.stringify(sceneFor('explore',s))"));assert.equal(scene.readout.map(l=>l.text).join('|'),'Scanning room...|'+report);assert(scene.wait+scene.hold<=7500&&scene.wait===scene.readout.at(-1).end,'Readout time '+(scene.wait+scene.hold))}
 const queenTile=()=>run("s.page='home';screenHTML(s)").match(/<button class="tile" data-a="draw:queen".*?<\/button>/s)[0];
-run('s=fresh(3);undoStack=[]');assert(queenTile().includes('Her Hits track is full')&&!queenTile().includes('disabled'));
-run('s.discards.queen.push(...s.decks.queen);s.decks.queen=[]');assert(queenTile().includes('Queen dead')&&queenTile().includes(' disabled')&&!queenTile().includes('Hits track'),'Dead Queen tile');
+run('s=fresh(3);undoStack=[]');assert(queenTile().includes('Resolve a queen health card')&&!queenTile().includes('disabled'));
+run('s.discards.queen.push(...s.decks.queen);s.decks.queen=[]');assert(queenTile().includes('The Queen is dead')&&queenTile().includes(' disabled')&&!queenTile().includes('Resolve a'),'Dead Queen tile');
 for(const [type,alive,reserve,report,growth] of [
 ['Blank',true,9,'No life signs|2 Adults join the hive|Hive size: N',2],
 ['Larva',true,9,'Larva maturing|2 Drones join the hive|Hive size: N',1],

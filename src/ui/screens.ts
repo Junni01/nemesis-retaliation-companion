@@ -8,7 +8,6 @@ import { explorationDiagram } from './diagram';
 import { effects, suspense } from './effects';
 import { button, escapeHtml, icon } from './html';
 import {
-  componentReveal,
   hazardRollReveal,
   hazardTokenReveal,
   inlineNoiseReveal,
@@ -51,15 +50,15 @@ export function screenHTML(s: GameState) {
     if (s.result) html += button('Resume unresolved draw', 'result', 'primary');
     html += '<div class="grid">';
     const queenDead = !s.decks.queen.length;
-    // The small line says when to use each action.
+    // The small line says what each button does.
     for (const [index, [name, title, desc, action]] of (
       [
-        ['explore', 'Exploration card', 'You enter a new room', 'draw:explore'],
-        ['attack', 'Intruder attack', 'An Intruder attacks', 'attack'],
-        ['marker', 'Noise marker', 'Draw for a corridor', 'token:Noise marker'],
-        ['hazard', 'Hazard', 'You rolled it on the die', 'manualhazard'],
-        ['queen', 'Queen health', queenDead ? 'Queen dead · No cards left' : 'Her Hits track is full', 'draw:queen'],
-        ['die', 'Noise roll', 'Roll here, not the die', 'noise'],
+        ['explore', 'Exploration', 'Resolve an exploration card', 'draw:explore'],
+        ['attack', 'Intruder attack', 'Resolve attack', 'attack'],
+        ['marker', 'Noise marker', 'Resolve a noise marker', 'token:Noise marker'],
+        ['hazard', 'Hazard symbol', 'Resolve a hazard symbol', 'manualhazard'],
+        ['queen', 'Queen health', queenDead ? 'The Queen is dead' : 'Resolve a queen health card', 'draw:queen'],
+        ['die', 'Noise roll', 'Roll for noise', 'noise'],
       ] as const
     ).entries())
       html +=
@@ -76,15 +75,7 @@ export function screenHTML(s: GameState) {
         '</b><small>' +
         desc +
         '</small></button>';
-    html +=
-      '</div>' +
-      button(
-        '<span>Items &amp; special effects</span><span aria-hidden="true">›</span>',
-        'component:items',
-        'wide-row',
-      ) +
-      telemetryHTML(s) +
-      '</div><div class="home-round">';
+    html += '</div>' + telemetryHTML(s) + '</div><div class="home-round">';
     html += s.over
       ? '<button class="hero" data-a="gameoverpage"><b>End of the game</b><small>Final checks and winners</small></button>'
       : '<button class="hero" data-a="begin"><b>' +
@@ -163,8 +154,6 @@ export function screenHTML(s: GameState) {
       html += noiseTokenReveal(r, s);
     } else if (r.kind === 'attack') {
       html += attackReveal(r, s);
-    } else if (r.kind === 'component') {
-      html += componentReveal(r);
     } else if (r.kind === 'explore') {
       html += explorationReveal(r, s);
     } else if (r.kind === 'event') {
@@ -193,7 +182,6 @@ export function screenHTML(s: GameState) {
         '</div>' +
         ruleReminders(r) +
         '<div class="actions">';
-      if (r.kind === 'scanner' && r.matched) html += '<p class="note">Corridor token resolved.</p>';
       if (r.kind === 'attack') html += attackModifiers();
       if (r.kind === 'queen' && r.cardId === 'queen-real-6') html += button('Resolve noise for a Character', 'noise');
       if (r.kind === 'noise' && r.value !== 'Hazard')

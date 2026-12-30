@@ -92,7 +92,7 @@ export function sceneFor(cue: Cue, s: GameState): Scene | null {
   if (cue === 'noise') {
     const hazard = shown.value === 'Hazard';
     return scene(
-      shown.kind === 'scanner' ? 'Noise Scanner' : 'Noise roll',
+      'Noise roll',
       ['Listening…', 'Something moved…'],
       DIE,
       hazard ? 'Hazard' : 'Noise ' + shown.value,

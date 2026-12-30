@@ -1,4 +1,3 @@
-import { rollNoise } from './noise';
 import { mutate, s } from './state';
 import { copy } from './util';
 
@@ -24,13 +23,11 @@ export function restoreParent() {
 export function finishResult() {
   if (s.result?.pending) return;
   mutate(() => {
-    const followNoise = s.result?.followNoise;
     restoreParent();
     if (s.noiseDialog && s.resolutionStack.length === s.noiseDialog.depth && !s.attackSelection) {
       s.page = s.noiseDialog.page;
       delete s.noiseDialog;
     }
-    if (followNoise) rollNoise();
   }, 'Resolved instruction and returned');
 }
 

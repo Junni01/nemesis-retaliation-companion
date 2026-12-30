@@ -223,5 +223,19 @@
       "Resolve attacks — Draw an Attack card for an Adult, Drone or Queen and use that type’s effect. A Larva draws no card: gain 1 Contamination in your discard pile, then place the Larva on your board; if you already have one, discard the attacking Larva instead."
     ],
     "Rulebook · pages 14, 24, 30–32 and 35"
+  ],
+  "items": [
+    "Items and special effects",
+    0,
+    [
+      "Noise Scanner: you must be Out of Combat. Discard 1 Noise marker from a chosen corridor and roll the noise die. If it matches that corridor's number, tap Noise marker to draw its token. A Hazard symbol has no effect here.",
+      "Technical Corridor Entrance: move to any Room in the Facility. Tap Intruder attack and choose Adult, then tap Noise roll. No Intruder is placed, and Secure tokens do not prevent the attack.",
+      "Alarm Room: choose a Noise marker, then tap Noise marker to resolve it.",
+      "Move Quietly, Let’s Go! and Tactical Retreat may cancel a Character’s Noise roll. If so, do not roll.",
+      "Landing Zone, Hibernatorium and Escape Shuttle require a Noise roll. Check on the board whether the action succeeds afterwards.",
+      "Nest: make a Noise roll after taking or destroying an Egg.",
+      "Exploring Drone: skip the entrance effect. It does not move your Character."
+    ],
+    "Component cards and room sheets"
   ]
 }
