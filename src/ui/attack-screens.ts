@@ -105,7 +105,7 @@ export function attackReveal(r: Result, state: GameState) {
   for (const part of attackEffectSections(card, r.type!))
     h +=
       '<section class="attack-branch ' +
-      (part.lethal ? 'lethal' : '') +
+      (part.lethal ? 'lethal' : card.title === 'Miss' ? '' : 'danger') +
       '">' +
       (part.condition ? '<h2 class="attack-condition">' + escapeHtml(part.condition) + '</h2>' : '') +
       '<div class="attack-effect-lines">' +

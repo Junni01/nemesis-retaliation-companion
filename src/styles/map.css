@@ -35,8 +35,8 @@
   right: 0;
 }
 .map-corner[aria-pressed='true'] {
-  border-color: var(--amber);
-  color: var(--amber);
+  border-color: var(--glow);
+  color: var(--glow);
 }
 .diagram-controls .note:empty {
   display: none;
@@ -54,45 +54,45 @@
   transition: none;
 }
 .map-ground {
-  fill: #0d161b;
-  stroke: #46565e;
+  fill: #0c1611;
+  stroke: #426252;
 }
 .map-ticks {
   fill: none;
-  stroke: #6d818a;
+  stroke: #63947c;
 }
 .map-neighbour {
   fill: none;
-  stroke: #2c3a41;
+  stroke: #2c4137;
   stroke-width: 1.5;
   stroke-dasharray: 5 5;
 }
 .map-neighbour.linked {
-  fill: #16242b;
-  stroke: #6d818a;
+  fill: #14241c;
+  stroke: #63947c;
 }
 .map-floor {
-  fill: #29414c;
+  fill: #2b4a3b;
 }
 .map-plates {
   fill: none;
-  stroke: #1a2b33;
+  stroke: #172a21;
   stroke-width: 2;
 }
 .map-walls {
   fill: none;
-  stroke: #a9c3cd;
+  stroke: #a5d1b0;
   stroke-width: 3.5;
 }
 .map-room {
-  fill: #1c2c33;
-  stroke: var(--amber);
+  fill: #192a22;
+  stroke: var(--glow);
   stroke-width: 4;
   stroke-linejoin: round;
 }
 .map-room-inner {
   fill: none;
-  stroke: #eeb45255;
+  stroke: #59e78855;
 }
 .map-room-type,
 .map-compass {
@@ -101,24 +101,24 @@
   font-weight: 700;
 }
 .map-room-type {
-  fill: #f5f0e5;
+  fill: #e4f6e9;
   font-size: 30px;
 }
 .map-room-type.unknown {
   font-size: 50px;
 }
 .map-compass {
-  fill: #a1afb4;
+  fill: #8fc69d;
   font-size: 15px;
 }
 .map-compass.north {
-  fill: var(--amber);
+  fill: var(--glow);
   font-size: 20px;
 }
 .map-sweep {
   visibility: hidden;
-  fill: #eeb45226;
-  stroke: var(--amber);
+  fill: #59e78826;
+  stroke: var(--glow);
   stroke-width: 1.5;
 }
 .map-sweep path:first-child {
@@ -144,7 +144,7 @@
   height: 24px;
 }
 .map-legend b {
-  color: var(--amber);
+  color: var(--glow);
 }
 @media (max-width: 799px) {
   .map {

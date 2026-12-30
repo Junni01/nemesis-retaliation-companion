@@ -1,7 +1,7 @@
 /* Ship's terminal: square panels, terminal type for titles, controls and numbers; rules text stays in plain type. */
 :root {
   --mono: ui-monospace, 'SF Mono', Menlo, Consolas, 'Roboto Mono', monospace;
-  --line: #46565e;
+  --line: #426252;
   --red: #ff7a62;
   --edge: var(--line);
 }
@@ -9,10 +9,10 @@
   border-radius: 0 !important;
 }
 body {
-  background: #0d1215;
+  background: #0b120e;
 }
 header {
-  background: #0d1215;
+  background: #0b120e;
   border-color: var(--edge);
 }
 h1,
@@ -47,7 +47,7 @@ button,
   text-transform: uppercase;
 }
 h1 {
-  color: var(--amber);
+  color: var(--glow);
   font-weight: 650;
   letter-spacing: -0.5px;
 }
@@ -64,37 +64,37 @@ h3 {
 }
 button {
   font-weight: 600;
-  background: #141d22;
+  background: #121c17;
 }
 .primary,
 .hero {
-  background: var(--amber);
-  color: #0d1215;
-  border-color: var(--amber);
+  background: var(--glow);
+  color: #0b120e;
+  border-color: var(--glow);
 }
 button:active {
-  background: #f2eee5;
-  color: #0d1215;
+  background: #e2f5e7;
+  color: #0b120e;
 }
 button:active * {
-  color: #0d1215;
+  color: #0b120e;
 }
 @media (hover: hover) {
   button:not(:disabled):hover {
-    background: var(--amber);
-    color: #0d1215;
-    border-color: var(--amber);
+    background: var(--glow);
+    color: #0b120e;
+    border-color: var(--glow);
   }
   button:not(:disabled):hover * {
-    color: #0d1215;
+    color: #0b120e;
   }
   button.primary:not(:disabled):hover,
   .hero:not(:disabled):hover {
-    background: #f6c56f;
+    background: #79ec9f;
   }
 }
 :focus-visible {
-  outline: 2px solid var(--amber);
+  outline: 2px solid var(--glow);
   outline-offset: 3px;
 }
 .panel,
@@ -102,7 +102,7 @@ button:active * {
 .movement-step,
 .exploration-vector {
   border-color: var(--edge);
-  background-color: #121a1f;
+  background-color: #101a15;
 }
 .actions + .panel {
   margin-top: 22px;
@@ -134,7 +134,7 @@ button:active * {
 }
 .tile-number {
   font-size: 15px;
-  color: var(--amber);
+  color: var(--glow);
   line-height: 1;
 }
 .hero b::before {
@@ -159,35 +159,35 @@ button:active * {
   margin-bottom: 5px;
   border: 1px solid var(--line);
   font-size: 13px;
-  color: #f2eee5;
+  color: #e2f5e7;
 }
 .track-cells .past b {
-  background: #6b5530;
-  border-color: #6b5530;
+  background: #306b44;
+  border-color: #306b44;
 }
 .track-cells .now {
-  color: var(--amber);
+  color: var(--glow);
   font-weight: 750;
 }
 .track-cells .now b {
-  background: var(--amber);
-  border-color: var(--amber);
-  color: #0d1215;
+  background: var(--glow);
+  border-color: var(--glow);
+  color: #0b120e;
 }
 .track-cells .lander b {
-  border: 2px solid #f2eee5;
+  border: 2px solid #e2f5e7;
 }
 .track-cells .boom b {
   background: var(--red);
   border-color: var(--red);
-  color: #0d1215;
+  color: #0b120e;
 }
 .home-round .round-track .track-cells {
   grid-column: 1/-1;
 }
 #alert {
   background: var(--red);
-  color: #0d1215;
+  color: #0b120e;
   font-size: 14px;
   font-weight: 750;
   text-align: center;
@@ -218,16 +218,16 @@ body.alert {
   stroke: var(--line);
 }
 .tracker-ping {
-  stroke: var(--amber);
+  stroke: var(--glow);
   stroke-width: 3;
   opacity: 0;
   transform-origin: 100px 102px;
 }
 .tracker-contact rect {
-  fill: var(--amber);
+  fill: var(--glow);
 }
 .tracker-contact text {
-  fill: #0d1215;
+  fill: #0b120e;
   font: 700 24px var(--mono);
 }
 @keyframes ping {
@@ -280,4 +280,28 @@ body.alert {
   .reveal * {
     animation: none !important;
   }
+}
+/* Bad news is red: a Hazard, Intruders appearing, and attacks that hit. */
+.value.danger,
+.value.danger ~ .tracker,
+.noise-token-effect.danger,
+.attack-branch.danger {
+  --glow: var(--red);
+}
+.value.danger {
+  color: var(--red);
+}
+body.fx .value.danger {
+  text-shadow:
+    0 0 14px #ff7a6299,
+    0 0 2px #ff7a62;
+}
+.noise-token-effect.danger,
+.attack-branch.danger {
+  border-color: #8a4538;
+  border-left-color: var(--red);
+  background: #1f1412;
+}
+.attack-branch.danger .attack-condition {
+  color: var(--red);
 }

@@ -81,7 +81,7 @@ export function movementGlyph(kind: string, orientation = 'horizontal') {
     escapeHtml(label) +
     '" xmlns="http://www.w3.org/2000/svg"><title>' +
     escapeHtml(label) +
-    '</title><g fill="#1c3038" stroke="#e3e9dc" stroke-width="2.5" stroke-linejoin="round">' +
+    '</title><g fill="#192e24" stroke="#d4f1db" stroke-width="2.5" stroke-linejoin="round">' +
     path +
     '</g></svg>'
   );

@@ -1,6 +1,8 @@
 import type { GameState } from '../game/types';
 import { TOKENS } from '../data/tokens';
-import { escapeHtml, icon } from './html';
+import { CATALOG } from '../data/catalog';
+import { explorationReadout, type ReadoutLine } from './exploration-readout';
+import { escapeHtml } from './html';
 
 /** What just happened, for the build-up before its result is shown. */
 export type Cue = 'noise' | 'token' | 'explore' | 'attack' | 'event' | 'queen' | 'alarm' | 'round';
@@ -15,6 +17,8 @@ export interface Scene {
   /** Milliseconds before the answer, and how long the answer stays. */
   wait: number;
   hold: number;
+  /** A report typed line by line, used in place of the picture and the answer. */
+  readout?: ReadoutLine[];
 }
 
 const RADAR =
@@ -22,7 +26,6 @@ const RADAR =
 const DIE = RADAR + '<text class="stage-die" x="100" y="78" text-anchor="middle" data-die>?</text></svg>';
 const CONTACT =
   RADAR + '<circle class="stage-blip" cx="100" cy="20" r="6"/></svg><p class="stage-range" data-range></p>';
-const DOOR = '<div class="stage-door">' + icon('explore') + '<i></i><i></i></div>';
 const CLAWS =
   '<svg class="stage-claws" viewBox="0 0 200 108"><path d="M52 8c2 38 10 66 28 92"/><path d="M88 4c2 40 10 70 26 98"/><path d="M124 6c2 36 9 64 24 90"/></svg>';
 const PULSE =
@@ -109,15 +112,12 @@ export function sceneFor(cue: Cue, s: GameState): Scene | null {
       2100 + uneven,
     );
   }
-  if (cue === 'explore')
-    return scene(
-      'Exploration',
-      ['Opening the door…', 'Looking inside…'],
-      DOOR,
-      shown.title.includes('?') ? '“?” room' : 'A/B/C room',
-      '',
-      1600,
-    );
+  if (cue === 'explore') {
+    const card = CATALOG.explore.find((c) => c.id === shown.cardId);
+    if (!card) return null;
+    const readout = explorationReadout(card);
+    return { ...scene('Exploration', [], '', '', '', readout.at(-1)!.end), readout };
+  }
   if (cue === 'attack')
     return scene(
       (shown.type || 'Larva') + ' attack',
@@ -140,6 +140,14 @@ export function sceneFor(cue: Cue, s: GameState): Scene | null {
 }
 
 export function sceneHTML(scene: Scene) {
+  if (scene.readout)
+    return (
+      '<div class="stage-terminal"><p class="stage-label">' +
+      escapeHtml(scene.label) +
+      '</p><ol class="stage-readout">' +
+      scene.readout.map((line) => '<li class="' + line.tone + '"><span data-row></span></li>').join('') +
+      '</ol></div><p class="stage-skip">Tap to skip</p>'
+    );
   return (
     '<p class="stage-label">' +
     escapeHtml(scene.label) +
@@ -151,8 +159,27 @@ export function sceneHTML(scene: Scene) {
   );
 }
 
+/** Types the report up to this moment. Without movement, whole lines appear instead of letters. */
+function drawReadout(stage: HTMLElement, readout: ReadoutLine[], time: number, still: boolean) {
+  const current = readout.findLastIndex((line) => time >= line.from);
+  stage.querySelectorAll<HTMLElement>('[data-row]').forEach((row, i) => {
+    const { text, from, start, end } = readout[i];
+    const letters = time < start ? 0 : still ? text.length : Math.ceil(((time - start) / (end - start)) * text.length);
+    const typed = text.slice(0, letters);
+    if (row.textContent !== typed) row.textContent = typed;
+    const line = row.parentElement!.classList;
+    line.toggle('reached', time >= from);
+    line.toggle('current', i === current);
+    line.toggle('typing', time >= start && time < end);
+  });
+}
+
 /** The parts that change while waiting. `progress` runs from 0 to 1. */
 export function drawTick(stage: HTMLElement, scene: Scene, progress: number, still: boolean) {
+  if (scene.readout) {
+    drawReadout(stage, scene.readout, progress * scene.wait, still);
+    return;
+  }
   const set = (name: string, text: string) => {
     const el = stage.querySelector('[data-' + name + ']');
     if (el && el.textContent !== text) el.textContent = text;

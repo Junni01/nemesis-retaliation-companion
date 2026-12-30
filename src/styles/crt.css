@@ -24,11 +24,11 @@ body.fx #crt {
 #crt .crt-band {
   bottom: auto;
   height: 22vh;
-  background: linear-gradient(#eeb45200, #eeb4520f 85%, #eeb45200);
+  background: linear-gradient(#59e78800, #59e7880f 85%, #59e78800);
   animation: band 9s linear infinite;
 }
 .crt-off {
-  background: #050708;
+  background: #040706;
   opacity: 0;
   animation: crt-off 0.75s ease-out;
 }
@@ -36,8 +36,8 @@ body.fx #crt {
   top: 50%;
   bottom: auto;
   height: 3px;
-  background: #ffe9bf;
-  box-shadow: 0 0 24px 6px var(--amber);
+  background: #cfefd7;
+  box-shadow: 0 0 24px 6px var(--glow);
   opacity: 0;
   animation: crt-line 0.55s ease-out;
 }
@@ -74,32 +74,32 @@ body.fx #crt {
 }
 body.fx {
   background:
-    linear-gradient(#8cb6cf0a 1px, #0000 1px) 0 0/32px 32px,
-    linear-gradient(90deg, #8cb6cf0a 1px, #0000 1px) 0 0/32px 32px,
-    radial-gradient(ellipse at 50% 35%, #17252b, #0a0f11 75%) fixed,
-    #0a0f11;
+    linear-gradient(#93c8a00a 1px, #0000 1px) 0 0/32px 32px,
+    linear-gradient(90deg, #93c8a00a 1px, #0000 1px) 0 0/32px 32px,
+    radial-gradient(ellipse at 50% 35%, #14241c, #090e0b 75%) fixed,
+    #090e0b;
 }
 body.fx h1,
 body.fx .value,
 body.fx .tile-number,
 body.fx .track-cells .now {
   text-shadow:
-    0 0 14px #eeb45299,
-    0 0 2px #eeb452;
+    0 0 14px #59e78899,
+    0 0 2px #59e788;
 }
 body.fx .tile b,
 body.fx .stat b,
 body.fx h2 {
-  text-shadow: 0 0 9px #f2eee555;
+  text-shadow: 0 0 9px #e2f5e755;
 }
 body.fx .tile-icon,
 body.fx .tracker-contact {
-  filter: drop-shadow(0 0 5px #eeb45299);
+  filter: drop-shadow(0 0 5px #59e78899);
 }
 body.fx .hero,
 body.fx .primary:not(:disabled),
 body.fx .track-cells .now b {
-  box-shadow: 0 0 18px #eeb45247;
+  box-shadow: 0 0 18px #59e78847;
 }
 body.fx.alert .crt-glass {
   box-shadow: inset 0 0 90px #ff4a2e59;
@@ -116,17 +116,17 @@ body.fx.alert #alert {
     inset: var(--bezel);
     border-radius: 26px !important;
     box-shadow:
-      0 0 0 3px #080b0d,
-      0 0 0 4px #4a565c,
-      0 0 0 60px #252d31,
+      0 0 0 3px #070b09,
+      0 0 0 4px #426453,
+      0 0 0 60px #1d2c25,
       inset 0 0 0 2px #000a,
       inset 0 0 70px #0009;
   }
   body.fx.alert #crt .crt-glass {
     box-shadow:
-      0 0 0 3px #080b0d,
-      0 0 0 4px #4a565c,
-      0 0 0 60px #252d31,
+      0 0 0 3px #070b09,
+      0 0 0 4px #426453,
+      0 0 0 60px #1d2c25,
       inset 0 0 0 2px #000a,
       inset 0 0 100px #ff4a2e59;
   }
@@ -145,7 +145,7 @@ body.fx.alert #alert {
   .home-actions .tile,
   .home-round .round-track,
   .readout {
-    --c: var(--amber);
+    --c: var(--glow);
     border-color: var(--line);
     background:
       linear-gradient(var(--c), var(--c)) 0 0/16px 2px,
@@ -156,7 +156,7 @@ body.fx.alert #alert {
       linear-gradient(var(--c), var(--c)) 0 100%/2px 16px,
       linear-gradient(var(--c), var(--c)) 100% 100%/16px 2px,
       linear-gradient(var(--c), var(--c)) 100% 100%/2px 16px,
-      #10181cd9;
+      #0e1713d9;
     background-repeat: no-repeat;
   }
   body.alert .home-actions .tile,
@@ -186,8 +186,8 @@ body.fx.alert #alert {
     margin: 0 0 10px;
     padding: 3px 8px;
     font-size: 13px;
-    background: var(--amber);
-    color: #0d1215;
+    background: var(--glow);
+    color: #0b120e;
   }
   body.fx .readout h2 {
     text-shadow: none;
@@ -200,11 +200,11 @@ body.fx.alert #alert {
     margin-top: 7px;
   }
   .gauge b {
-    color: var(--amber);
+    color: var(--glow);
   }
   .gauge-bar {
     height: 12px;
-    background: linear-gradient(90deg, var(--amber) calc(100% * var(--v) / var(--n)), #eeb45224 0);
+    background: linear-gradient(90deg, var(--glow) calc(100% * var(--v) / var(--n)), #59e78824 0);
     -webkit-mask: repeating-linear-gradient(90deg, #000 0 calc(100% / var(--n) - 2px), #0000 0 calc(100% / var(--n)));
     mask: repeating-linear-gradient(90deg, #000 0 calc(100% / var(--n) - 2px), #0000 0 calc(100% / var(--n)));
   }
@@ -213,11 +213,11 @@ body.fx.alert #alert {
     width: 100%;
     height: 58px;
     fill: none;
-    stroke: var(--amber);
+    stroke: var(--glow);
     stroke-width: 2;
     background:
-      linear-gradient(#eeb45214 1px, #0000 1px) 0 0/12px 12px,
-      linear-gradient(90deg, #eeb45214 1px, #0000 1px) 0 0/12px 12px;
+      linear-gradient(#59e78814 1px, #0000 1px) 0 0/12px 12px,
+      linear-gradient(90deg, #59e78814 1px, #0000 1px) 0 0/12px 12px;
   }
   .vitals path {
     vector-effect: non-scaling-stroke;
@@ -260,10 +260,10 @@ body.fx.alert #alert {
   }
   .log-lines li::before {
     content: '> ';
-    color: var(--amber);
+    color: var(--glow);
   }
   .log-lines li:first-child {
-    color: #f2eee5;
+    color: #e2f5e7;
   }
 }
 @media (min-width: 800px) and (min-height: 1100px) and (orientation: portrait) {

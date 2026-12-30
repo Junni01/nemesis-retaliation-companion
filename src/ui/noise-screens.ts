@@ -86,7 +86,9 @@ export function noiseTokenReveal(r: Result, state: GameState) {
     (state.resolutionStack.length
       ? '<p class="note">Return to: ' + escapeHtml(returnTitle(state.resolutionStack.at(-1))) + '</p>'
       : '') +
-    '<h1 class="noise-token-title">Resolve noise token</h1><section class="noise-token-effect"><p class="token-label">' +
+    '<h1 class="noise-token-title">Resolve noise token</h1><section class="noise-token-effect' +
+    (type === 'Blank' ? '' : ' danger') +
+    '"><p class="token-label">' +
     escapeHtml(type) +
     ' token</p><p class="placement">' +
     escapeHtml(instruction) +
@@ -180,7 +182,9 @@ export function inlineResultHTML(r: Result, state: GameState) {
 export function inlineNoiseReveal(r: Result, state: GameState) {
   let h =
     r.value === 'Hazard'
-      ? '<h1>Noise roll</h1><div class="value">Hazard</div>' +
+      ? '<h1>Noise roll</h1><div class="value' +
+        (r.ignoreHazard ? '' : ' danger') +
+        '">Hazard</div>' +
         (r.ignoreHazard
           ? '<p>Hazard ignored by Perimeter Security Device.</p>'
           : !r.flowSteps.length
@@ -241,7 +245,9 @@ export function hazardRollReveal(r: Result, state: GameState) {
   return (
     '<div class="noise-roll-heading"><h1>' +
     (r.physicalDie ? 'Resolve Hazard' : 'Noise roll') +
-    '</h1><div class="value">Hazard</div>' +
+    '</h1><div class="value' +
+    (r.ignoreHazard ? '' : ' danger') +
+    '">Hazard</div>' +
     (r.physicalDie ? '' : trackerHTML('Hazard')) +
     '</div><p>' +
     escapeHtml(

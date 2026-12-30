@@ -84,7 +84,12 @@ function playScene(scene: Scene) {
   document.body.classList.add('staged');
   const tick = () => drawTick(stage, scene, Math.min(1, (Date.now() - startedAt) / scene.wait), still());
   tick();
-  ticker = setInterval(tick, 80);
+  ticker = setInterval(tick, scene.readout ? 30 : 80);
+  if (scene.readout) {
+    // The finished report stays for a moment, with the cursor blinking after its last line.
+    timers = [setTimeout(showResult, scene.wait + scene.hold)];
+    return;
+  }
   timers = [
     // Everything stops for a beat just before the answer.
     setTimeout(() => {

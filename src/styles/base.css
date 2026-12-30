@@ -1,16 +1,18 @@
+/* Phosphor green is the normal colour. Amber means a warning and red means danger. */
 :root {
   color-scheme: dark;
-  --amber: #eeb452;
-  --muted: #a1afb4;
-  --line: #35434a;
+  --glow: #59e788;
+  --amber: #ffb84d;
+  --muted: #8fc69d;
+  --line: #334c40;
 }
 * {
   box-sizing: border-box;
 }
 body {
   margin: 0;
-  background: radial-gradient(ellipse at top right, #26373e, transparent 65%), #0d1215;
-  color: #f2eee5;
+  background: radial-gradient(ellipse at top right, #21342b, transparent 65%), #0b120e;
+  color: #e2f5e7;
   font:
     16px/1.6 system-ui,
     sans-serif;
@@ -21,7 +23,7 @@ select {
   font: inherit;
 }
 button {
-  background: #1b272e;
+  background: #18261f;
   color: inherit;
   border: 1px solid var(--line);
   padding: 14px 20px;
@@ -34,14 +36,14 @@ button:disabled {
   cursor: default;
 }
 .primary {
-  background: var(--amber);
-  color: #141c20;
+  background: var(--glow);
+  color: #121b16;
   font-weight: 750;
 }
 header {
   position: sticky;
   top: 0;
-  background: #10181cf5;
+  background: #0e1713f5;
   border-bottom: 1px solid var(--line);
   z-index: 2;
 }
@@ -77,7 +79,7 @@ header {
   padding-left: 25px;
 }
 #save {
-  color: #b3d7b6;
+  color: #a8e2b6;
   font-size: 12px;
 }
 main {
@@ -86,9 +88,9 @@ main {
   padding: 32px 25px 60px;
 }
 .banner {
-  border: 1px solid #766039;
-  background: #342a1955;
-  color: #edcb91;
+  border: 1px solid #39764d;
+  background: #152c1d55;
+  color: #91edb0;
   padding: 12px 17px;
   font-size: 13px;
   margin-bottom: 30px;
@@ -113,13 +115,13 @@ small {
   color: var(--muted);
 }
 .panel {
-  background: linear-gradient(130deg, #1c292f, #131d22);
+  background: linear-gradient(130deg, #192720, #111c17);
   border: 1px solid var(--line);
   border-radius: 6px;
   padding: 24px;
 }
 .side {
-  border-top: 2px solid var(--amber);
+  border-top: 2px solid var(--glow);
 }
 .row {
   display: flex;
@@ -149,7 +151,7 @@ small {
   margin-bottom: 6px;
 }
 .tile em {
-  color: var(--amber);
+  color: var(--glow);
   font: 24px monospace;
   display: block;
   margin-bottom: 10px;
@@ -158,8 +160,8 @@ small {
   width: 100%;
   text-align: left;
   padding: 25px;
-  background: linear-gradient(115deg, #f6c56f, #d79b3e);
-  color: #121b20;
+  background: linear-gradient(115deg, #79ec9f, #3ed771);
+  color: #101b15;
   border: 0;
   margin-top: 25px;
 }
@@ -168,7 +170,7 @@ small {
   font-size: 25px;
 }
 .hero small {
-  color: #32372f;
+  color: #293d33;
 }
 .actions {
   display: flex;
@@ -190,17 +192,17 @@ small {
   color: var(--muted);
 }
 .active {
-  background: var(--amber);
-  color: #151c20;
+  background: var(--glow);
+  color: #121b17;
 }
 .value {
-  color: var(--amber);
+  color: var(--glow);
   font-size: 85px;
   font-weight: 850;
   margin: 20px 0;
 }
 .tag {
-  color: var(--amber);
+  color: var(--glow);
   font: 12px monospace;
   letter-spacing: 2px;
 }
@@ -215,7 +217,7 @@ small {
   color: #f6a99d;
 }
 select {
-  background: #17232a;
+  background: #14231c;
   color: inherit;
   border: 1px solid var(--line);
   padding: 10px;
@@ -325,25 +327,25 @@ nav button {
 }
 .exploration-vector {
   margin: 22px 0;
-  background: #101b21;
+  background: #0e1b15;
   border: 1px solid var(--line);
   border-radius: 6px;
   padding: 12px;
 }
 .rule-reminder {
   margin-top: 16px;
-  border-left: 3px solid var(--amber);
+  border-left: 3px solid var(--glow);
   border-radius: 4px;
   padding: 15px 18px;
-  background: #eeb4520b;
+  background: #59e7880b;
 }
 .rule-reminder p {
   margin: 8px 0;
   font-size: 14px;
-  color: #c7d1d3;
+  color: #b4e6c1;
 }
 .rule-reminder strong {
-  color: var(--ink, #f2eee5);
+  color: var(--ink, #e2f5e7);
 }
 .rule-reminder small {
   font-size: 10px;
@@ -356,21 +358,21 @@ nav button {
 .secure-reminder {
   font-size: 14px;
   margin: 15px 0;
-  color: #bcc8cb;
+  color: #a6e1b5;
 }
 .entrance-effect {
   margin-top: 22px;
-  border: 1px solid #94703a;
-  border-top: 4px solid var(--amber);
+  border: 1px solid #3a9458;
+  border-top: 4px solid var(--glow);
   border-radius: 6px;
   padding: 23px;
-  background: linear-gradient(120deg, #4c391c50, #1b272e);
+  background: linear-gradient(120deg, #1c4c2c50, #18261f);
 }
 .entrance-heading {
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  color: var(--amber);
+  color: var(--glow);
   font:
     700 13px/1.5 system-ui,
     sans-serif;
@@ -378,7 +380,7 @@ nav button {
   text-transform: uppercase;
 }
 .entrance-effect .entrance-copy {
-  color: #f5f0e5;
+  color: #e4f6e9;
   font-size: 22px;
   line-height: 1.5;
   font-weight: 650;
@@ -387,14 +389,14 @@ nav button {
 }
 .removal-notice {
   font-weight: 650;
-  color: #f1c777;
-  border-top: 1px solid #765b33;
+  color: #7ceca1;
+  border-top: 1px solid #337649;
   padding-top: 14px;
   margin: 18px 0 0;
 }
 .resolved-badge {
   font-size: 11px;
-  color: #b5d7b7;
+  color: #aae2b8;
   letter-spacing: 0;
 }
 .exploration-rules {
@@ -410,7 +412,7 @@ nav button {
   font-weight: 600;
 }
 .exploration-rules strong {
-  color: #c8d2d3;
+  color: #b5e6c1;
 }
 @media (max-width: 600px) {
   .entrance-effect {
@@ -458,7 +460,7 @@ nav button {
   border: 1px solid var(--line);
   border-radius: 6px;
   padding: 20px;
-  background: #15232a;
+  background: #13231b;
 }
 .movement-step-heading {
   display: flex;
@@ -475,8 +477,8 @@ nav button {
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: var(--amber);
-  color: #141b20;
+  background: var(--glow);
+  color: #121b16;
   font-weight: 800;
   font-size: 14px;
   flex-shrink: 0;
@@ -494,29 +496,29 @@ nav button {
   flex-shrink: 0;
 }
 .move-arrow {
-  color: var(--amber);
+  color: var(--glow);
   font-size: 28px;
 }
 .movement-step p {
   font-size: 14px;
 }
 .movement-step .movement-critical {
-  color: #e8e8de;
+  color: #d5f1dc;
 }
 .event-effect {
   margin: 18px 0;
   padding: 22px;
-  background: linear-gradient(120deg, #4c391c28, #19262d);
-  border: 1px solid #675335;
-  border-top: 3px solid var(--amber);
+  background: linear-gradient(120deg, #1c4c2c28, #16251e);
+  border: 1px solid #356746;
+  border-top: 3px solid var(--glow);
   border-radius: 6px;
 }
 .event-effect .micro {
-  color: var(--amber);
+  color: var(--glow);
   font-weight: 700;
 }
 .event-effect .event-effect-copy {
-  color: #f0eee5;
+  color: #e0f5e5;
   font-size: 19px;
   font-weight: 550;
   line-height: 1.6;
@@ -526,7 +528,7 @@ nav button {
 .no-movement {
   margin: 24px 0;
   padding: 16px 20px;
-  background: #19262d;
+  background: #16251e;
   border: 1px solid var(--line);
   border-radius: 6px;
 }
@@ -563,7 +565,7 @@ nav button {
   padding: 16px 20px;
   border: 1px solid var(--line);
   border-radius: 5px;
-  background: #142127;
+  background: #122019;
 }
 .bag-drawn span {
   color: var(--muted);
@@ -571,20 +573,20 @@ nav button {
 }
 .bag-drawn strong {
   font-size: 24px;
-  color: var(--amber);
+  color: var(--glow);
 }
 .bag-outcome {
-  border: 1px solid #8b6b37;
-  border-top: 4px solid var(--amber);
+  border: 1px solid #378b53;
+  border-top: 4px solid var(--glow);
   border-radius: 6px;
-  background: linear-gradient(120deg, #49391d45, #18262d);
+  background: linear-gradient(120deg, #193e2545, #15251d);
   padding: 25px;
 }
 .bag-outcome-label {
   font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 2px;
-  color: var(--amber);
+  color: var(--glow);
   font-weight: 750;
 }
 .bag-outcome h2 {
@@ -598,16 +600,16 @@ nav button {
 .bag-results li {
   font-size: 21px;
   line-height: 1.6;
-  color: #f0eee5;
+  color: #e0f5e5;
   margin: 15px 0;
   padding-left: 8px;
 }
 .bag-results li::marker {
-  color: var(--amber);
+  color: var(--glow);
 }
 .bag-results strong {
   font-weight: 850;
-  color: #ffce7b;
+  color: #8ceeac;
 }
 .bag-status {
   font-size: 13px;
@@ -616,7 +618,7 @@ nav button {
 }
 .bag-status strong {
   font-size: 17px;
-  color: #e2e7de;
+  color: #d4f1db;
 }
 @media (max-width: 600px) {
   .bag-outcome {
@@ -632,20 +634,20 @@ nav button {
   margin: 22px 0;
 }
 .attack-branch {
-  background: #152127;
-  border: 1px solid #35434a;
-  border-left: 4px solid #eeb452;
+  background: #13201a;
+  border: 1px solid #334c40;
+  border-left: 4px solid #59e788;
   border-radius: 6px;
   padding: 21px 24px;
 }
 .attack-branch.lethal {
   border-left-color: #ed7974;
-  background: #291d21;
+  background: #2e1512;
 }
 .attack-condition {
   font-size: 16px;
   font-weight: 750;
-  color: #eeb452;
+  color: #59e788;
   margin: 0 0 13px;
 }
 .attack-branch.lethal .attack-condition {
@@ -660,15 +662,15 @@ nav button {
 }
 .attack-effect-line {
   margin: 0;
-  color: #f2eee5;
+  color: #e2f5e7;
 }
 .attack-effect-note {
   font-size: 15px;
-  color: #b2bdc1;
+  color: #a3d0ae;
   margin: 15px 0 0;
 }
 .attack-subtitle {
-  color: #a1afb4;
+  color: #8fc69d;
   margin-top: -12px;
 }
 .attack-complete {
@@ -691,28 +693,28 @@ nav button {
 }
 .noise-token-effect {
   padding: 26px;
-  border: 1px solid #8b6b37;
-  border-left: 4px solid var(--amber);
+  border: 1px solid #378b53;
+  border-left: 4px solid var(--glow);
   border-radius: 6px;
-  background: linear-gradient(120deg, #49391d45, #18262d);
+  background: linear-gradient(120deg, #193e2545, #15251d);
   margin: 22px 0;
 }
 .noise-token-effect .placement {
   font-size: 30px;
   line-height: 1.4;
   font-weight: 750;
-  color: #f5f0e5;
+  color: #e4f6e9;
   margin: 0;
 }
 .noise-token-effect .token-label {
   font-size: 13px;
-  color: var(--amber);
+  color: var(--glow);
   margin: 0 0 12px;
 }
 .noise-token-effect .queen-instructions {
   font-size: 18px;
   line-height: 1.6;
-  color: #e5e7df;
+  color: #d5f1dc;
   margin-bottom: 0;
 }
 @media (max-width: 600px) {
@@ -732,10 +734,10 @@ nav button {
   font-size: 14px;
   line-height: 1.6;
   margin: 10px 0;
-  color: #b8c4c8;
+  color: #a0e0b0;
 }
 .item-reminder strong {
-  color: #d7dfe0;
+  color: #caedd3;
 }
 .inventory {
   border-bottom: 1px solid var(--line);
@@ -743,7 +745,7 @@ nav button {
 }
 .inventory summary {
   cursor: pointer;
-  color: #c7d1d3;
+  color: #b4e6c1;
 }
 .inventory > summary {
   display: flex;
@@ -774,24 +776,24 @@ nav button {
   align-self: start;
 }
 .secure-box {
-  border: 1px solid #457fa4;
-  border-left: 4px solid #6ebeed;
+  border: 1px solid #4a9f75;
+  border-left: 4px solid #89d2ae;
   border-radius: 6px;
-  background: #173b5055;
-  color: #d7efff;
+  background: #1c4b3455;
+  color: #e1f5e6;
   padding: 18px 20px;
   margin-bottom: 18px;
   font-size: 16px;
   line-height: 1.6;
 }
 .secure-box p {
-  color: #c2dceb;
+  color: #c2ebcc;
   margin: 8px 0 0;
 }
 .entrance-steps {
   padding-left: 26px;
   margin: 15px 0 0;
-  color: #f5f0e5;
+  color: #e4f6e9;
   font-size: 22px;
   font-weight: 650;
   line-height: 1.5;
@@ -801,7 +803,7 @@ nav button {
   margin: 12px 0;
 }
 .entrance-steps li::marker {
-  color: var(--amber);
+  color: var(--glow);
 }
 .exploration-effects .entrance-effect {
   margin-top: 0;
@@ -813,19 +815,19 @@ nav button {
 .noise-corridor-step {
   padding: 22px;
   border: 1px solid var(--line);
-  border-left: 4px solid var(--amber);
+  border-left: 4px solid var(--glow);
   border-radius: 6px;
-  background: #15232a;
+  background: #13231b;
 }
 .noise-corridor-step h2 {
   font-size: 20px;
   margin: 0 0 14px;
-  color: var(--amber);
+  color: var(--glow);
 }
 .noise-corridor-step .noise-main {
   font-size: 21px;
   font-weight: 650;
-  color: #f2eee5;
+  color: #e2f5e7;
   line-height: 1.5;
 }
 .noise-corridor-step p {
@@ -833,18 +835,18 @@ nav button {
 }
 .noise-intro {
   font-size: 18px;
-  color: #d6e0e3;
+  color: #cbeed4;
 }
 .queen-rule {
   padding: 18px 22px;
   border: 1px solid var(--line);
   border-radius: 6px;
   margin-top: 20px;
-  background: #15232a;
+  background: #13231b;
 }
 .queen-rule h2 {
   font-size: 17px;
-  color: var(--amber);
+  color: var(--glow);
   margin: 0 0 12px;
 }
 .queen-rule li {
@@ -852,7 +854,7 @@ nav button {
 }
 .queen-rule p,
 .queen-rule li {
-  color: #c9d3d6;
+  color: #b8e7c4;
   font-size: 16px;
   line-height: 1.6;
 }
@@ -863,7 +865,7 @@ nav button {
 }
 .procedure-drawer summary {
   cursor: pointer;
-  color: #b6c5cb;
+  color: #a1e0b1;
   font-size: 13px;
   padding: 6px 0;
 }
@@ -882,7 +884,7 @@ nav button {
   font-size: 17px;
   line-height: 1.6;
   margin: 16px 0;
-  color: #e0e7e6;
+  color: #d6f1dd;
 }
 #procedure-dialog ol {
   padding-left: 25px;
@@ -905,13 +907,13 @@ nav button {
 }
 .round-tasks li {
   padding: 12px 4px;
-  color: #edf0e7;
+  color: #e2f5e7;
   font-size: 20px;
   line-height: 1.55;
   border-bottom: 1px solid var(--line);
 }
 .round-tasks li::marker {
-  color: var(--amber);
+  color: var(--glow);
 }
 .inline-noise-step {
   margin-top: 25px;
@@ -921,33 +923,33 @@ nav button {
 .inline-attack-result {
   margin-top: 20px;
   padding: 18px;
-  border: 1px solid #896335;
+  border: 1px solid #358951;
   border-radius: 6px;
-  background: #101b21;
+  background: #0e1b15;
 }
 .attacker-selected {
-  border: 2px solid var(--amber);
-  background: #49391d;
-  color: #ffda99;
+  border: 2px solid var(--glow);
+  background: #193e25;
+  color: #b3e6bf;
   font-weight: 750;
 } /* Touch taps must not leave a persistent hover background. */
 @media (hover: hover) and (pointer: fine) {
   button:enabled:hover {
-    border-color: var(--amber);
-    background: #2b3940;
+    border-color: var(--glow);
+    background: #2b4036;
   }
   .primary:enabled:hover {
-    background: #ffd084;
+    background: #a3e0b2;
   }
   .hero:enabled:hover {
-    background: linear-gradient(115deg, #ffd084, #eeb452);
+    background: linear-gradient(115deg, #a3e0b2, #59e788);
   }
 }
 button:focus-visible,
 a:focus-visible,
 summary:focus-visible,
 select:focus-visible {
-  outline: 3px solid #91ceef;
+  outline: 3px solid #a0e0b0;
   outline-offset: 4px;
 }
 /* Keep corridor instructions compact without shrinking touch targets. */
@@ -1031,7 +1033,7 @@ select:focus-visible {
   border-radius: 6px;
   margin: 14px 0;
   padding: 14px 18px;
-  background: #15232a;
+  background: #13231b;
 }
 .setup-section summary {
   font-size: 18px;
@@ -1041,7 +1043,7 @@ select:focus-visible {
 }
 .setup-section li {
   margin: 12px 0;
-  color: #f2eee5;
+  color: #e2f5e7;
 }
 .setup-section ol {
   padding-left: 24px;
@@ -1097,8 +1099,8 @@ select:focus-visible {
   display: block;
   width: 100%;
   margin-top: 6px;
-  background: #101b21;
-  color: #f2eee5;
+  background: #0e1b15;
+  color: #e2f5e7;
   border: 1px solid var(--line);
   border-radius: 5px;
   padding: 12px;
@@ -1127,14 +1129,14 @@ select:focus-visible {
   margin-top: 4px;
 }
 .reference-effect {
-  color: #f2eee5;
+  color: #e2f5e7;
   line-height: 1.5;
 }
 .reference-meta {
   font-size: 13px;
 }
 .reference-join {
-  color: var(--amber);
+  color: var(--glow);
   font-weight: 700;
   margin: 8px 0;
 }
@@ -1143,7 +1145,7 @@ select:focus-visible {
 }
 .reference-notes li {
   margin: 14px 0;
-  color: #f2eee5;
+  color: #e2f5e7;
 }
 .reference-notes small {
   color: var(--muted);
@@ -1186,9 +1188,9 @@ textarea {
 }
 
 .targeting-reminder {
-  border: 1px solid #526b79;
-  border-left: 4px solid #8cb6cf;
-  background: #172a34;
+  border: 1px solid #517a66;
+  border-left: 4px solid #93c8a0;
+  background: #152b20;
   padding: 14px 18px;
   margin: 16px 0;
   border-radius: 5px;
@@ -1204,7 +1206,7 @@ textarea {
 .targeting-reminder li,
 .targeting-reminder p {
   font-size: 14px;
-  color: #dce7eb;
+  color: #d6f1dd;
   line-height: 1.5;
   margin: 8px 0;
 }

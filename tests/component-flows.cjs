@@ -275,10 +275,24 @@ assert.deepEqual([run('s.page'),run('!!s.attackSelection'),run('!!s.noiseDialog'
 // Suspense names what was really drawn, for every kind of reveal.
 run(`s=fresh(3);undoStack=[];rollNoise();`);let scene=JSON.parse(run("JSON.stringify(sceneFor('noise',s))"));
 assert.equal(scene.answer,run("s.result.value==='Hazard'?'Hazard':'Noise '+s.result.value"));
-for(const kind of ['event','explore','attack','queen']){run(`s=fresh(3);undoStack=[];draw('${kind}','${kind==='attack'?'Drone':''}')`);scene=JSON.parse(run(`JSON.stringify(sceneFor('${kind}',s))`));assert(scene.answer&&scene.wait<3000,kind);if(kind==='event'||kind==='attack')assert.equal(scene.answer,run('s.result.title'))}
+for(const kind of ['event','attack','queen']){run(`s=fresh(3);undoStack=[];draw('${kind}','${kind==='attack'?'Drone':''}')`);scene=JSON.parse(run(`JSON.stringify(sceneFor('${kind}',s))`));assert(scene.answer&&scene.wait<3000,kind);if(kind==='event'||kind==='attack')assert.equal(scene.answer,run('s.result.title'))}
+const reports={
+0:'Room type: A/B/C|Corridors found: 2|Lockdown: close all doors|Warning: Hazard',
+1:'Room type: A/B/C|Corridors found: 3|Noise in 1 corridor|Warning: Hazard',
+2:'Room type: A/B/C|Corridors found: 3|Noise in 2 corridors|Movement behind you: 2 Adults|Listening...',
+3:'Room type: A/B/C|Corridors found: 2|Noise in 1 corridor|Systems offline|Lockdown: close all doors|Listening...',
+4:'Room type: A/B/C|Corridors found: 3|Noise in 1 corridor|Systems offline|Listening...',
+5:'Room type: A/B/C|Corridors found: 2|Noise in 1 corridor|Fire detected|Listening...',
+6:'Room type: A/B/C|Corridors found: 2|Noise in 1 corridor|Movement behind you: 3 Adults|Listening...',
+7:'Room type: A/B/C|Corridors found: 2|Fire detected|Lockdown: close all doors|Listening...',
+8:'Room type: unknown|Corridors found: 3|Noise in 1 corridor|Systems offline|Fire detected|Lockdown: close all doors|Listening...',
+9:'Room type: A/B/C|Corridors found: 3|Noise in 1 corridor|Movement behind you: 4 Adults|Listening...',
+10:'Room type: unknown|Corridors found: 3|Noise in 1 corridor|Warning: Hazard',
+11:'Room type: unknown|Corridors found: 4|Noise in 4 corridors|Systems offline|Lockdown: close all doors'};
+for(const [n,report] of Object.entries(reports)){run(`s=fresh(3);undoStack=[];s.decks.explore=['explore-real-${n}',...s.decks.explore.filter(x=>x!=='explore-real-${n}')];draw('explore')`);scene=JSON.parse(run("JSON.stringify(sceneFor('explore',s))"));assert.equal(scene.readout.map(l=>l.text).join('|'),'Scanning room...|'+report);assert(scene.wait+scene.hold<=7500&&scene.wait===scene.readout.at(-1).end,'Readout time '+(scene.wait+scene.hold))}
 run(`s=fresh(3);resolveToken('Hazard')`);scene=JSON.parse(run("JSON.stringify(sceneFor('token',s))"));assert.equal(scene.answer,run('TOKENS[s.result.tokenId].type'));
 app.click('settings');app.click('suspense:off');assert.equal(run('suspense'),false);app=boot();run=app.run;assert.equal(run('suspense'),false,'Suspense setting is remembered');app.click('suspense:on');
-console.log('Passed: no popups; attack choice survives other screens; suspense names the real result; setting remembered.');
+console.log('Passed: no popups; attack choice survives other screens; suspense names the real result; every exploration card has its own readout; setting remembered.');
 
 // Home readouts show the real game, and flatline when the Queen dies.
 run("s=fresh(3);s.log=[{text:'<b>x</b>',time:''}]");
