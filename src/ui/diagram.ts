@@ -250,16 +250,30 @@ const hexagon = (r: number, x = 0, y = 0) =>
 const cosine = (degrees: number) => Math.cos((degrees * Math.PI) / 180);
 const sine = (degrees: number) => Math.sin((degrees * Math.PI) / 180);
 
+// Shared by the markers on the map and in the list below it.
+const MARKER_COLOURS =
+  '<defs><linearGradient id="noise-face" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffd98a"/><stop offset="1" stop-color="#e09a2b"/></linearGradient>' +
+  '<linearGradient id="fire-outer" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ff9a3d"/><stop offset="1" stop-color="#d9381e"/></linearGradient>' +
+  '<linearGradient id="fire-inner" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffc247"/><stop offset="1" stop-color="#ff8a2a"/></linearGradient>' +
+  '<linearGradient id="gear-face" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#dbe5e9"/><stop offset="1" stop-color="#8499a3"/></linearGradient></defs>';
+
 const MARKERS: Record<string, string> = {
+  // A warning triangle with sound spreading from a point.
   Noise:
-    '<path d="M0 -17 19 15H-19Z" fill="#eeb452" stroke="#eeb452" stroke-width="3" stroke-linejoin="round"/><path d="M-6 -2Q-12 4 -6 11M6 -2Q12 4 6 11" stroke="#18242a" stroke-width="2.5" fill="none"/><circle cy="5" r="2.6" fill="#18242a"/>',
-  Fire: '<path d="M1 -18C9 -9 2 -6 9 -2 15 -10 12 -14 15 -17 21 8 11 18 0 18-15 18-22 7-12 -5-13 7-4 4 1 -18Z" fill="#f08d42"/><path d="M1 1C6 6 7 15 0 15-7 15-7 8 1 1Z" fill="#ffd9a0"/>',
+    '<path d="M0 -16 18.5 15H-18.5Z" fill="#141d22" stroke="#141d22" stroke-width="9" stroke-linejoin="round"/>' +
+    '<path d="M0 -16 18.5 15H-18.5Z" fill="url(#noise-face)" stroke="url(#noise-face)" stroke-width="5" stroke-linejoin="round"/>' +
+    '<g fill="none" stroke="#1d1a12" stroke-width="2.6" stroke-linecap="round"><path d="M-4.2 1.8A5.5 5.5 0 0 0 -4.2 10.2M4.2 1.8A5.5 5.5 0 0 1 4.2 10.2"/><path d="M-8.4 -1.2A10.5 10.5 0 0 0 -8.4 13.2M8.4 -1.2A10.5 10.5 0 0 1 8.4 13.2"/></g><circle cy="6" r="2.5" fill="#1d1a12"/>',
+  // A flame in three layers, hottest in the middle.
+  Fire:
+    '<path d="M2 -21C4 -13 14 -8 15 4 16 14 9 20 0 20S-16 14 -15 4C-14.5 -2 -11 -5 -10 -11 -7 -9 -5.5 -6 -5 -3 -1 -7 2 -13 2 -21Z" fill="url(#fire-outer)" stroke="#141d22" stroke-width="4" stroke-linejoin="round" paint-order="stroke"/>' +
+    '<path d="M2 -9C3 -3 10 0 10 8 10 14 6 18 0 18S-10 14 -10 8C-10 5 -8.5 3 -7.5 0 -5.5 1 -4.5 3 -4 5 -1 1 2 -3 2 -9Z" fill="url(#fire-inner)"/>' +
+    '<path d="M1 4C2 8 5.5 9 5.5 13 5.5 16 3 18 0 18S-5.5 16 -5.5 13C-5.5 9 0 8 1 4Z" fill="#fff0b8"/>',
   Malfunction:
-    '<g fill="#b9c8cf">' +
+    '<g fill="url(#gear-face)">' +
     [0, 45, 90, 135, 180, 225, 270, 315]
-      .map((a) => '<rect x="-4" y="-20" width="8" height="12" transform="rotate(' + a + ')"/>')
+      .map((a) => '<path d="M-4.5 -12 -3.2 -20H3.2L4.5 -12Z" transform="rotate(' + a + ')"/>')
       .join('') +
-    '<circle r="14"/><circle r="6" fill="#142127"/></g>',
+    '<circle r="14"/></g><circle r="6" fill="#142127"/>',
 };
 
 /** Keeps labels and markers readable while the map around them turns. */
@@ -394,7 +408,9 @@ export function explorationDiagram(card: ExplorationCard | undefined) {
     escapeHtml(card.title) +
     '</title><desc>' +
     escapeHtml(desc) +
-    '</desc><clipPath id="map-edge"><circle r="' +
+    '</desc>' +
+    MARKER_COLOURS +
+    '<clipPath id="map-edge"><circle r="' +
     (RING - 10) +
     '"/></clipPath><circle class="map-ground" r="' +
     RING +
