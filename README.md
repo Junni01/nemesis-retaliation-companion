@@ -4,7 +4,9 @@ A table companion for Nemesis: Retaliation, including offline play.
 
 ## Live app
 
-https://retaliation-table-companion.junni01.chatgpt.site
+https://junni01.github.io/nemesis-retaliation-companion/
+
+Every push to `main` runs the tests and publishes `dist/` to GitHub Pages.
 
 ## Run locally
 
@@ -34,4 +36,4 @@ node tests/offline.cjs
 
 ## Source import
 
-Imported from ChatGPT Sites version 58 (source commit `b9691a881334c1a2cd2941927030afee7defcd6c`). All original tracked source files were preserved. The GitHub repository is separate from the live Site; changes here do not automatically redeploy it.
+Imported from ChatGPT Sites version 58 (source commit `b9691a881334c1a2cd2941927030afee7defcd6c`). All original tracked source files were preserved. The original ChatGPT Site is separate and is not updated from this repository.
