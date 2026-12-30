@@ -243,12 +243,10 @@ export function noiseRollReveal(r: Result, state: GameState) {
 
 export function hazardRollReveal(r: Result, state: GameState) {
   return (
-    '<div class="noise-roll-heading"><h1>' +
-    (r.physicalDie ? 'Resolve Hazard' : 'Noise roll') +
-    '</h1><div class="value' +
+    '<div class="noise-roll-heading"><h1>Noise roll</h1><div class="value' +
     (r.ignoreHazard ? '' : ' danger') +
     '">Hazard</div>' +
-    (r.physicalDie ? '' : trackerHTML('Hazard')) +
+    trackerHTML('Hazard') +
     '</div><p>' +
     escapeHtml(
       r.ignoreHazard
@@ -256,11 +254,7 @@ export function hazardRollReveal(r: Result, state: GameState) {
         : 'Draw an Intruder token and resolve it in your room.',
     ) +
     '</p><div class="actions">' +
-    (r.ignoreHazard
-      ? ''
-      : r.hazardTokenDrawn
-        ? '<button disabled>Hazard token resolved</button>'
-        : button('Draw Hazard token', 'hazard', 'primary')) +
+    (r.ignoreHazard ? '' : button('Draw Hazard token', 'hazard', 'primary')) +
     button('Done · Return', 'done') +
     '</div>'
   );

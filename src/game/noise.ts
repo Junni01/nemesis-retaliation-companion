@@ -33,20 +33,12 @@ export function noise() {
   mutate(rollNoise, 'Rolled noise d10');
 }
 
+/** A Hazard rolled on the physical die: its token is drawn at once. */
 export function manualHazard() {
   mutate(() => {
     ensureNoiseDialog();
-    suspendResult();
-    s.result = {
-      kind: 'noise',
-      title: 'Hazard result',
-      value: 'Hazard',
-      physicalDie: true,
-      manual: true,
-      text: 'Draw an Intruder token and resolve it in your room.',
-    };
-    s.page = 'result';
-  }, 'Resolving manually rolled Hazard');
+    resolveToken('Hazard');
+  }, 'Resolved Hazard token');
 }
 
 export function openComponent(mode: string) {

@@ -1,7 +1,7 @@
 import type { DrawMode, GameState, ReserveType } from './types';
 import { TOKENS, takeRandomTokens } from '../data/tokens';
 import { inlineNoiseToken } from './attacks';
-import { ensureNoiseDialog, explorationContext, suspendResult } from './resolution';
+import { ensureNoiseDialog, explorationContext, restoreParent, suspendResult } from './resolution';
 import { mutate, s, setMessage } from './state';
 import { setRevealCue } from '../ui/effects';
 import { render } from '../ui/render';
@@ -119,8 +119,8 @@ export function hazard() {
   }
   mutate(() => {
     if (s.result?.kind === 'noise' && s.result.value === 'Hazard') {
-      if (s.result.hazardTokenDrawn) return;
-      s.result.hazardTokenDrawn = true;
+      // The token takes the place of the roll, so finishing it returns to whatever came before the roll.
+      restoreParent();
     }
     ensureNoiseDialog();
     resolveToken('Hazard');

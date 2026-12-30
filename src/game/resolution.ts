@@ -12,15 +12,20 @@ export function suspendResult() {
   delete s.attackSelection;
 }
 
+/** Close the current result and go back to what it interrupted. */
+export function restoreParent() {
+  const frame = s.resolutionStack.pop();
+  s.result = frame?.result || null;
+  if (frame?.attackSelection) s.attackSelection = frame.attackSelection;
+  else delete s.attackSelection;
+  s.page = frame?.page || (s.phase === null ? 'home' : 'flow');
+}
+
 export function finishResult() {
   if (s.result?.pending) return;
   mutate(() => {
     const followNoise = s.result?.followNoise;
-    let frame = s.resolutionStack.pop();
-    s.result = frame?.result || null;
-    if (frame?.attackSelection) s.attackSelection = frame.attackSelection;
-    else delete s.attackSelection;
-    s.page = frame?.page || (s.phase === null ? 'home' : 'flow');
+    restoreParent();
     if (s.noiseDialog && s.resolutionStack.length === s.noiseDialog.depth && !s.attackSelection) {
       s.page = s.noiseDialog.page;
       delete s.noiseDialog;

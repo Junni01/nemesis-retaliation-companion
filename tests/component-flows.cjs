@@ -121,7 +121,7 @@ app.click('confirminline');
 run(`if(s.result.flowSteps.length!==1||s.result.flowSteps[0].type!=='Queen')throw Error('Inline draw did not use selection');`);
 const inlineAfter=run('JSON.stringify(s.decks.attack)');app.click('confirminline');assert.equal(run('JSON.stringify(s.decks.attack)'),inlineAfter,'Double confirmation must not draw again');
 console.log('Passed: standalone and inline selection do not draw; confirmation uses selection and blocks double draw.');
-run(`s=fresh();undoStack=[];s.phase=2;s.page='flow';draw('event');const separateEvent=s.result.cardId;Math.random=()=>.99;noise();if(s.result.inlineNoise||s.result.kind!=='noise')throw Error('Noise still inline');const separateAdult=s.bag.find(id=>TOKENS[id].type==='Adult');s.bag=[separateAdult,...s.bag.filter(id=>id!==separateAdult)];Math.random=()=>0;hazard();if(s.result.kind!=='token')throw Error('No separate token result');typedHazardAttack('Adult');if(s.result.kind!=='attack')throw Error('No separate attack result');finishResult();if(s.result.kind!=='token')throw Error('Attack did not return to token');finishResult();if(s.result.kind!=='noise'||!s.result.hazardTokenDrawn)throw Error('Token did not return to noise');finishResult();if(s.result.cardId!==separateEvent)throw Error('Noise did not return to Event');`);
+run(`s=fresh();undoStack=[];s.phase=2;s.page='flow';draw('event');const separateEvent=s.result.cardId;Math.random=()=>.99;noise();if(s.result.inlineNoise||s.result.kind!=='noise')throw Error('Noise still inline');const separateAdult=s.bag.find(id=>TOKENS[id].type==='Adult');s.bag=[separateAdult,...s.bag.filter(id=>id!==separateAdult)];Math.random=()=>0;hazard();if(s.result.kind!=='token')throw Error('No separate token result');typedHazardAttack('Adult');if(s.result.kind!=='attack')throw Error('No separate attack result');finishResult();if(s.result.kind!=='token')throw Error('Attack did not return to token');if(!valid(s))throw Error('Hazard token save invalid');finishResult();if(s.result?.cardId!==separateEvent||s.noiseDialog)throw Error('Hazard token did not return straight to Event');`);
 run(`
 s=fresh();undoStack=[];s.phase=2;s.page='flow';draw('event');const recoveryEvent=s.result.cardId;Math.random=()=>0;noise();openAttack();chooseAttacker('Adult');confirmAttackSelection();const pausedCard=s.result.cardId;const pausedDecks=JSON.stringify(s.decks),pausedBag=JSON.stringify(s.bag),pausedDepth=s.resolutionStack.length;
 page('home');if(!screenHTML(s).includes('Resume unresolved draw')||s.result.cardId!==pausedCard||JSON.stringify(s.decks)!==pausedDecks||JSON.stringify(s.bag)!==pausedBag||s.resolutionStack.length!==pausedDepth)throw Error('Leaving for home changed game progress');page('result');if(!valid(s))throw Error('Paused dialog state invalid');finishResult();if(s.result.kind!=='noise')throw Error('Paused attack lost noise parent');finishResult();if(s.result.cardId!==recoveryEvent)throw Error('Paused dialog lost Event parent');
@@ -130,16 +130,14 @@ console.log('Passed: leaving an unfinished effect for home and resuming it prese
 
 // Physical noise die uses the existing room/corridor resolutions without rolling in-app.
 run(`
-s=fresh();undoStack=[];let manualRandomCalls=0;Math.random=()=>{manualRandomCalls++;return 0};
-manualHazard();if(manualRandomCalls||s.result.value!=='Hazard'||!s.result.physicalDie||!s.noiseDialog)throw Error('Manual Hazard rolled or drew automatically');
-if(!screenHTML(s).includes('Draw Hazard token'))throw Error('Manual Hazard missing draw action');
+s=fresh();undoStack=[];Math.random=()=>0;
 const adultId=Object.keys(TOKENS).find(id=>TOKENS[id].type==='Adult');
-s.bag=[adultId];hazard();if(s.result.type!=='Hazard'||!screenHTML(s).includes('Resolve attack for Adult'))throw Error('Manual Hazard attacker');
+s.bag=[adultId];manualHazard();if(s.result.kind!=='token'||s.result.type!=='Hazard'||!s.noiseDialog||s.resolutionStack.length!==1||!screenHTML(s).includes('Resolve attack for Adult'))throw Error('Manual Hazard attacker');
 typedHazardAttack('Adult');if(s.result.kind!=='attack'||s.result.type!=='Adult')throw Error('Wrong manual Hazard attack');
-finishResult();finishResult();finishResult();if(s.page!=='home'||s.noiseDialog)throw Error('Manual Hazard did not return');
+finishResult();finishResult();if(s.page!=='home'||s.result||s.noiseDialog||s.resolutionStack.length)throw Error('Manual Hazard did not return');
 s=fresh();undoStack=[];Math.random=()=>0;s.bag=[adultId];token();if(s.result.type!=='Noise marker'||!screenHTML(s).includes('in the corridor.'))throw Error('Manual corridor spawn');
 `);
-console.log('Passed: physical die Hazard waits for draw, typed attack and return; manual corridor spawn.');
+console.log('Passed: physical die Hazard draws at once, typed attack and direct return; manual corridor spawn.');
 
 // New-game setup is a valid saved screen, with player-count-specific bag guidance.
 run(`s=fresh(4);s.page='setup';if(!valid(s))throw Error('Setup save invalid');if(!screenHTML(s).includes('7 random Adult tokens'))throw Error('Setup bag count');if(!screenHTML(s).includes('Setup complete'))throw Error('Setup completion missing');persist();`);

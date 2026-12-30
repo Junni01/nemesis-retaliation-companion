@@ -101,8 +101,6 @@ export interface Result {
   queenActivated?: boolean;
   queenInstruction?: boolean;
   // Noise and Hazard rolls
-  physicalDie?: boolean;
-  hazardTokenDrawn?: boolean;
   followNoise?: boolean;
   // Component effects
   mode?: string;
