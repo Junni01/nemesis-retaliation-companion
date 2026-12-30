@@ -185,3 +185,57 @@ assert(run('targetingReminder()').includes('lowest ID'));
 assert(run('targetingReminder()').includes('Starting Player'));
 run('gyroWanted=false;saveGyroPreferences();');
 console.log('Passed: gyro persists across cards, backgrounding and reload; target and route reminders are visible.');
+
+// Round track, end of the game and guarded round steps.
+run(`
+const press=a=>{const [action]=[a];if(!screenHTML(s).includes('data-a="'+action+'"'))throw Error('Missing button '+action)};
+s=fresh(3);undoStack=[];s.phase=2;s.page='flow';
+if(!screenHTML(s).includes('Draw the Event first')||screenHTML(s).includes('data-a="next"'))throw Error('Event can be skipped');
+`);
+app.click('next');
+assert.equal(run('s.phase'),2,'Skipping the Event is blocked in the handler too');
+run(`draw('event');s.result=null;s.page='flow';press('next');`);
+for(const [setup,round,over,pageName] of [['',10,null,'lander'],['s.lander.round=12;',10,null,'home'],['s.round=14;',14,'time','gameover'],['s.autodestruction=10;',10,'destroyed','gameover']]){
+ run(`s=fresh(3);undoStack=[];s.round=9;${setup}s.phase=4;s.page='flow';`);
+ app.click('next');
+ assert.deepEqual([run('s.round'),run('s.over'),run('s.page')],[round,over,pageName]);
+ assert(run('valid(s)'));assert(run('screenHTML(s)').length>100);
+}
+run(`s=fresh(3);undoStack=[];s.round=9;`);
+app.click('landermove:-1');assert.deepEqual([run('s.lander.status'),run('s.page')],['arriving','lander'],'Moving the Lander onto the Round marker resolves it');
+app.click('lander:landed');assert.equal(run('s.lander.status'),'landed');
+app.click('launch');assert.equal(run('s.lander.status'),'landed','Launch only at the start of the Event Phase');
+run(`s.phase=2;s.page='flow';press('launch');`);
+app.click('launch');assert.equal(run('s.lander.status'),'launched');
+for(const [round,token] of [[1,6],[9,14],[10,15],[14,15]]){run(`s=fresh(3);s.round=${round};`);app.click('autodestruct:on');assert.equal(run('s.autodestruction'),token);assert(run('valid(s)'))}
+app.click('autodestruct:off');assert.equal(run('s.autodestruction'),null);
+run(`s=fresh(3);s.autodestruction=9;`);app.click('endgame:early');
+assert(run('screenHTML(s)').includes('Autodestruction is active'));
+app.click('keepplaying');assert.deepEqual([run('s.over'),run('s.page')],[null,'home']);
+// Saves from before the round track existed still load.
+run(`s=fresh(3);s.round=4;delete s.lander;delete s.autodestruction;delete s.over;if(!valid(s))throw Error('Old save rejected');render();if(s.lander.status!=='track'||s.autodestruction!==null)throw Error('Old save not completed');`);
+console.log('Passed: Event cannot be skipped; Lander arrival, move and launch; Autodestruction; Round 14 ends the game; older saves load.');
+
+run(`
+s=fresh(3);undoStack=[];s.discards.queen=s.decks.queen;s.decks.queen=[];
+s.decks.event=['event-real-2',...s.decks.event.filter(x=>x!=='event-real-2')];s.phase=2;s.page='flow';draw('event');
+if(screenHTML(s).includes('data-a="eventbag"')||!screenHTML(s).includes('The Queen is dead'))throw Error('Dead Queen offers tokens');
+applyEventBag();if(s.bag.some(id=>TOKENS[id].type==='Queen'))throw Error('Dead Queen added tokens');
+s=fresh(3);undoStack=[];if(!screenHTML(s).includes('data-a="component:items"'))throw Error('Component effects unreachable');
+openComponent('items');if(!screenHTML(s).includes('component:scanner')||!screenHTML(s).includes('component:technical'))throw Error('Component menu incomplete');
+if(!PROCEDURES.markerlimits||!markerLimitNote('Place a Malfunction marker').includes('Fire marker'))throw Error('Marker limit missing');
+`);
+assert(!html.includes('<option>1</option>'),'2 players minimum');
+console.log('Passed: dead Queen adds no tokens; component effects reachable; marker limits; 2 players minimum.');
+
+// An unreadable save must survive loading, and stay downloadable once play continues.
+const futureSave=JSON.stringify({state:{version:99,round:9},undo:[]});memory=futureSave;
+app=boot();run=app.run;
+assert.equal(memory,futureSave,'Unreadable save not overwritten on load');
+assert.equal(preferences.get('retaliation-unreadable-save'),futureSave);
+assert(run('screenHTML(s)').includes('data-a="oldsave"'));
+app.click('noise');
+assert.notEqual(memory,futureSave);assert.equal(run('unreadableSave()'),futureSave);
+app=boot();run=app.run;run(`s.page='settings'`);
+assert(run('screenHTML(s)').includes('data-a="oldsave"'));
+console.log('Passed: an unreadable save is kept and can be downloaded.');
