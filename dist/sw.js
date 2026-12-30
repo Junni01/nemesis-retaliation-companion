@@ -1,5 +1,5 @@
 /* Change the version when releasing app files. Never cache authentication pages. */
-const CACHE = 'retaliation-shell-9e405d680f7ba922';
+const CACHE = 'retaliation-shell-5b54e0742ca93e4d';
 const SHELL = ['./', './pwa.js', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './data-source/LICENSE.txt'];
 self.addEventListener('install', event => {
   event.waitUntil((async () => {

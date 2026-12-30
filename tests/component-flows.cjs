@@ -252,3 +252,16 @@ run("s.phase=1;s.page='flow'");app.click('history');app.click('back');assert.dee
 run(`s=fresh(3);s.decks.event=['event-real-3',...s.decks.event.filter(x=>x!=='event-real-3')];s.phase=2;s.page='flow';draw('event');`);
 assert(run('screenHTML(s)').includes('Queen counts as 4'));
 console.log('Passed: player choice on first launch, Back navigation, shortened cards keep key rules.');
+
+// Terminal look: the round track, countdown and effects switch only display the game.
+run("s=fresh(3);s.round=7;s.autodestruction=12;s.page='home';undoStack=[];render()");
+assert.equal(run("document.querySelector('#alert').textContent"),'Autodestruction · 5 rounds left');
+const track=run('trackCellsHTML(s)');
+assert.equal(track.split('<span').length-1,14);assert.equal(track.split('class="past').length-1,6);
+assert(track.includes('now"><b></b>7<')&&track.includes('lander"><b>L</b>10<')&&track.includes('boom"><b>A</b>12<'));
+run("s.autodestruction=8;render()");assert.equal(run("document.querySelector('#alert').textContent"),'Autodestruction · 1 round left');
+run("s.autodestruction=null;render()");assert.equal(run("document.querySelector('#alert').hidden"),true);
+const gameBefore=run('JSON.stringify(s)');app.click('effects:off');
+assert.equal(run('effects'),false);assert.equal(run('JSON.stringify(s)'),gameBefore);assert.equal(run('undoStack.length'),0);
+app=boot();run=app.run;assert.equal(run('effects'),false,'Effects setting is remembered');app.click('effects:on');
+console.log('Passed: round track cells, Autodestruction countdown, effects switch leaves the game unchanged.');
