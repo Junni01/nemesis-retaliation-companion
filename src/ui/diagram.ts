@@ -3,6 +3,8 @@ import { escapeHtml } from './html';
 
 // Display-only orientation preferences never change cards, corridors or game state.
 let diagramAngle = 0;
+// The same angle without wrapping at 360, so the map always turns the short way.
+let shownAngle = 0;
 let gyroEnabled = false;
 let gyroHeading: number | null = null;
 let gyroNorth: number | null = null;
@@ -13,7 +15,7 @@ export let gyroWanted = false;
 
 try {
   const angle = Number(localStorage.getItem('retaliation-diagram-angle'));
-  if (Number.isFinite(angle)) diagramAngle = ((angle % 360) + 360) % 360;
+  if (Number.isFinite(angle)) shownAngle = diagramAngle = ((angle % 360) + 360) % 360;
 } catch {}
 
 try {
@@ -44,7 +46,7 @@ export function resumeDiagramGyro() {
     if (gyroWanted && gyroHeading === null) {
       gyroEnabled = false;
       globalThis.removeEventListener?.('deviceorientation', onDiagramOrientation);
-      rotationMessage = 'Map North is saved. Tap Resume gyro to reconnect the phone sensor.';
+      rotationMessage = 'Map North is saved. Tap Gyro to reconnect the phone sensor.';
       syncDiagramRotation();
     }
   }, 6000);
@@ -68,31 +70,54 @@ export function saveDiagramAngle() {
   } catch {}
 }
 
-export function rotationControls() {
+const gyroLabel = () =>
+  gyroEnabled ? 'Lock rotation' : gyroWanted ? 'Resume gyro' : 'Follow the device with the gyro';
+
+/** Buttons in the empty corners around the round map. */
+function cornerControls() {
+  const corner = (action: string, label: string, text: string, attributes = '') =>
+    '<button type="button" class="map-corner" data-rotate="' +
+    action +
+    '" aria-label="' +
+    label +
+    '"' +
+    attributes +
+    '>' +
+    text +
+    '</button>';
   return (
-    '<figcaption class="diagram-controls"><div class="diagram-buttons"><button type="button" data-rotate="left" aria-label="Rotate diagram left 90 degrees">↶ 90°</button><button type="button" data-rotate="right" aria-label="Rotate diagram right 90 degrees">↷ 90°</button><button type="button" data-rotate="reset">Reset</button><button type="button" data-rotate="gyro">' +
-    (gyroEnabled ? 'Lock rotation' : gyroWanted ? 'Resume gyro' : 'Enable gyro') +
-    '</button><button type="button" data-rotate="north" ' +
+    corner('reset', 'Reset map rotation', 'Reset') +
+    corner('gyro', gyroLabel(), 'Gyro', ' aria-pressed="' + gyroEnabled + '"') +
+    corner('left', 'Rotate map left 90 degrees', '↶ 90°') +
+    corner('right', 'Rotate map right 90 degrees', '↷ 90°')
+  );
+}
+
+function rotationStatus() {
+  return (
+    '<figcaption class="diagram-controls"><button type="button" data-rotate="north" ' +
     (!gyroEnabled || gyroHeading === null ? 'hidden' : '') +
-    '>Set map North</button></div><p class="note" data-rotation-status role="status">' +
-    escapeHtml(rotationMessage || 'Static diagram. Use the arrows to match the map.') +
+    '>Set map North</button><p class="note" data-rotation-status role="status">' +
+    escapeHtml(rotationMessage) +
     '</p></figcaption>'
   );
 }
 
 export function syncDiagramRotation() {
-  document
-    .querySelectorAll?.('[data-explore-rotation]')
-    .forEach((node) => node.setAttribute('transform', 'rotate(' + diagramAngle + ' 210 178)'));
-  document
-    .querySelectorAll?.('[data-rotate="gyro"]')
-    .forEach((node) => (node.textContent = gyroEnabled ? 'Lock rotation' : gyroWanted ? 'Resume gyro' : 'Enable gyro'));
+  shownAngle += ((((diagramAngle - shownAngle) % 360) + 540) % 360) - 180;
+  document.querySelectorAll?.<SVGElement>('[data-explore-rotation]').forEach((node) => {
+    // The sensor already moves in small steps; only button turns are animated.
+    node.classList.toggle('live', gyroEnabled);
+    node.style.setProperty('--turn', shownAngle + 'deg');
+  });
+  document.querySelectorAll?.('[data-rotate="gyro"]').forEach((node) => {
+    node.setAttribute('aria-label', gyroLabel());
+    node.setAttribute('aria-pressed', String(gyroEnabled));
+  });
   document
     .querySelectorAll?.('[data-rotate="north"]')
     .forEach((node) => ((node as HTMLElement).hidden = !gyroEnabled || gyroHeading === null));
-  document
-    .querySelectorAll?.('[data-rotation-status]')
-    .forEach((node) => (node.textContent = rotationMessage || 'Static diagram. Use the arrows to match the map.'));
+  document.querySelectorAll?.('[data-rotation-status]').forEach((node) => (node.textContent = rotationMessage));
 }
 
 export function lockDiagram(message = 'Rotation locked.') {
@@ -109,7 +134,7 @@ export function lockDiagram(message = 'Rotation locked.') {
 }
 
 export function rotateDiagram(delta: number) {
-  lockDiagram('Static diagram.');
+  lockDiagram('');
   diagramAngle = wrapAngle(diagramAngle + delta);
   saveDiagramAngle();
   syncDiagramRotation();
@@ -178,7 +203,7 @@ document.addEventListener('click', (e) => {
   if (action === 'left') rotateDiagram(-90);
   else if (action === 'right') rotateDiagram(90);
   else if (action === 'reset') {
-    lockDiagram('Static diagram.');
+    lockDiagram('');
     diagramAngle = 0;
     saveDiagramAngle();
     syncDiagramRotation();
@@ -209,47 +234,148 @@ document.addEventListener('visibilitychange', () => {
   } else if (gyroWanted) resumeDiagramGyro();
 });
 
+const DIRECTIONS = { E: 0, SE: 60, SW: 120, W: 180, NW: 240, NE: 300 };
+// Everything on the map is measured from the middle of the new room.
+const ROOM = 86;
+const WALL = 74.5;
+const CORRIDOR_END = 150;
+const RING = 176;
+
+const hexagon = (r: number, x = 0, y = 0) =>
+  'M' +
+  [30, 90, 150, 210, 270, 330]
+    .map((a) => (x + r * cosine(a)).toFixed(1) + ' ' + (y + r * sine(a)).toFixed(1))
+    .join('L') +
+  'Z';
+const cosine = (degrees: number) => Math.cos((degrees * Math.PI) / 180);
+const sine = (degrees: number) => Math.sin((degrees * Math.PI) / 180);
+
+const MARKERS: Record<string, string> = {
+  Noise:
+    '<path d="M0 -17 19 15H-19Z" fill="#eeb452" stroke="#eeb452" stroke-width="3" stroke-linejoin="round"/><path d="M-6 -2Q-12 4 -6 11M6 -2Q12 4 6 11" stroke="#18242a" stroke-width="2.5" fill="none"/><circle cy="5" r="2.6" fill="#18242a"/>',
+  Fire: '<path d="M1 -18C9 -9 2 -6 9 -2 15 -10 12 -14 15 -17 21 8 11 18 0 18-15 18-22 7-12 -5-13 7-4 4 1 -18Z" fill="#f08d42"/><path d="M1 1C6 6 7 15 0 15-7 15-7 8 1 1Z" fill="#ffd9a0"/>',
+  Malfunction:
+    '<g fill="#b9c8cf">' +
+    [0, 45, 90, 135, 180, 225, 270, 315]
+      .map((a) => '<rect x="-4" y="-20" width="8" height="12" transform="rotate(' + a + ')"/>')
+      .join('') +
+    '<circle r="14"/><circle r="6" fill="#142127"/></g>',
+};
+
+/** Keeps labels and markers readable while the map around them turns. */
+const upright = (x: number, y: number, content: string, attributes = '') =>
+  '<g transform="translate(' +
+  x.toFixed(1) +
+  ' ' +
+  y.toFixed(1) +
+  ')"' +
+  attributes +
+  '><g class="map-upright">' +
+  content +
+  '</g></g>';
+
+const marker = (type: string, x: number, y: number) =>
+  upright(x, y, '<g class="map-marker">' + MARKERS[type] + '</g>', ' data-marker="' + type + '"');
+
+function corridor(direction: string) {
+  return (
+    '<g data-corridor="' +
+    direction +
+    '" transform="rotate(' +
+    DIRECTIONS[direction as keyof typeof DIRECTIONS] +
+    ')"><g class="map-corridor"><path class="map-floor" d="M' +
+    WALL +
+    ' -25H' +
+    CORRIDOR_END +
+    'V25H' +
+    WALL +
+    'Z"/><path class="map-plates" d="M94 -25V25M113 -25V25M132 -25V25"/><path class="map-walls" d="M' +
+    WALL +
+    ' -25H' +
+    CORRIDOR_END +
+    'M' +
+    WALL +
+    ' 25H' +
+    CORRIDOR_END +
+    '"/></g></g>'
+  );
+}
+
+function legend(card: ExplorationCard) {
+  const item = (picture: string, text: string) =>
+    '<li><svg viewBox="-22 -22 44 44" aria-hidden="true">' + picture + '</svg><span>' + text + '</span></li>';
+  const count = (text: string, n: number) => text + ' <b>×' + n + '</b>';
+  return (
+    '<ul class="map-legend" aria-label="On this map">' +
+    item(
+      '<path class="map-floor" d="M-20 -11H20V11H-20Z"/><path class="map-walls" d="M-20 -11H20M-20 11H20"/>',
+      count('Corridor', card.corridors.length),
+    ) +
+    (card.noiseMarkers.length ? item(MARKERS.Noise, count('Noise', card.noiseMarkers.length)) : '') +
+    card.roomMarkers.map((type) => item(MARKERS[type], escapeHtml(type))).join('') +
+    '</ul>'
+  );
+}
+
 export function explorationDiagram(card: ExplorationCard | undefined) {
   if (!card) return '';
-  const directions = {
-    E: [1, 0, 0],
-    SE: [0.5, 0.8660254, 60],
-    SW: [-0.5, 0.8660254, 120],
-    W: [-1, 0, 180],
-    NW: [-0.5, -0.8660254, 240],
-    NE: [0.5, -0.8660254, 300],
+  const at = (d: string, r: number): [number, number] => {
+    const angle = DIRECTIONS[d as keyof typeof DIRECTIONS];
+    return [r * cosine(angle), r * sine(angle)];
   };
-  const symbol = (type: string, x: number, y: number) => {
-    let shape =
-      type === 'Noise'
-        ? '<path d="M0 -15 L17 14 H-17 Z" fill="#eeb452"/><path d="M-5 -3 Q-11 3 -5 9 M5 -3 Q11 3 5 9" stroke="#18242a" stroke-width="2" fill="none"/><circle cy="4" r="2" fill="#18242a"/>'
-        : type === 'Fire'
-          ? '<path d="M1 -18 C9 -9 2 -6 9 -2 C15 -10 12 -14 15 -17 C21 8 11 18 0 18 C-15 18 -22 7 -12 -5 C-13 7 -4 4 1 -18Z" fill="#f08d42"/>'
-          : '<g fill="#a9b8c0">' +
-            Array.from(
-              { length: 8 },
-              (_, i) => '<rect x="-4" y="-20" width="8" height="12" transform="rotate(' + i * 45 + ')"/>',
-            ).join('') +
-            '<circle r="14"/><circle r="6" fill="#142127"/></g>';
-    return '<g data-marker="' + type + '" transform="translate(' + x + ' ' + y + ')">' + shape + '</g>';
-  };
-  let corridors = card.corridors
+  const neighbours = Object.keys(DIRECTIONS)
     .map(
       (d) =>
-        '<g data-corridor="' +
-        d +
-        '" transform="translate(210 178) rotate(' +
-        directions[d][2] +
-        ')"><path d="M72 -23 H153 V23 H72" fill="#23353e" stroke="#8ea3ab" stroke-width="2"/></g>',
+        '<path class="map-neighbour' +
+        (card.corridors.some((c) => c === d) ? ' linked' : '') +
+        '" d="' +
+        hexagon(ROOM, ...at(d, WALL + CORRIDOR_END)) +
+        '"/>',
     )
     .join('');
-  let noise = card.noiseMarkers
-    .map((d) => symbol('Noise', 210 + directions[d][0] * 126, 178 + directions[d][1] * 126))
+  const ticks = Array.from({ length: 72 }, (_, i) => i * 5)
+    .map((a) => {
+      const inner = RING - (a % 30 ? 4 : 9);
+      return (
+        'M' +
+        (inner * cosine(a)).toFixed(1) +
+        ' ' +
+        (inner * sine(a)).toFixed(1) +
+        'L' +
+        (RING * cosine(a)).toFixed(1) +
+        ' ' +
+        (RING * sine(a)).toFixed(1)
+      );
+    })
     .join('');
-  let markers = card.roomMarkers
-    .map((type, i) => symbol(type, card.roomMarkers.length === 2 ? 185 + i * 52 : 210, 211))
-    .join('');
-  let desc =
+  const compass = [
+    ['N', 0, -188],
+    ['E', 188, 0],
+    ['S', 0, 188],
+    ['W', -188, 0],
+  ] as const;
+  const type = card.roomType === 'ABC' ? 'A/B/C' : '?';
+  const room =
+    '<text class="map-room-type' +
+    (type === '?' ? ' unknown' : '') +
+    '" y="' +
+    (card.roomMarkers.length ? -22 : 0) +
+    '">' +
+    type +
+    '</text>' +
+    card.roomMarkers
+      .map(
+        (m, i) =>
+          '<g data-marker="' +
+          m +
+          '" transform="translate(' +
+          (card.roomMarkers.length === 2 ? i * 52 - 26 : 0) +
+          ' 28)"><g class="map-marker">' +
+          MARKERS[m] +
+          '</g></g>',
+      )
+      .join('');
+  const desc =
     'Room and corridor layout. ' +
     card.corridors.join(', ') +
     ' corridors; Noise: ' +
@@ -258,21 +384,45 @@ export function explorationDiagram(card: ExplorationCard | undefined) {
     (card.roomMarkers.join(', ') || 'none') +
     '.';
   return (
-    '<figure class="exploration-vector"><svg viewBox="-10 -42 440 440" role="img" aria-label="' +
+    '<figure class="exploration-vector"><div class="map-frame"><svg class="map' +
+    (gyroEnabled ? ' live' : '') +
+    '" data-explore-rotation style="--turn:' +
+    shownAngle +
+    'deg" viewBox="-198 -198 396 396" role="img" aria-label="' +
     escapeHtml(desc) +
     '" xmlns="http://www.w3.org/2000/svg"><title>' +
     escapeHtml(card.title) +
     '</title><desc>' +
     escapeHtml(desc) +
-    '</desc><g data-explore-rotation transform="rotate(' +
-    diagramAngle +
-    ' 210 178)"><path d="M210 -8 V-32 M203 -23 L210 -32 L217 -23" fill="none" stroke="#a9b8c0" stroke-width="2"/><text x="210" y="8" fill="#a9b8c0" text-anchor="middle" font-size="12">N</text>' +
-    corridors +
-    '<path d="M210 93 L284 135.5 V220.5 L210 263 L136 220.5 V135.5 Z" fill="#142127" stroke="#dce5dd" stroke-width="2.5"/><circle cx="210" cy="137" r="7" fill="#e6ece5"/><path d="M197 159 Q197 146 210 146 Q223 146 223 159" fill="none" stroke="#e6ece5" stroke-width="5"/>' +
-    noise +
-    markers +
-    '</g></svg>' +
-    rotationControls() +
+    '</desc><clipPath id="map-edge"><circle r="' +
+    (RING - 10) +
+    '"/></clipPath><circle class="map-ground" r="' +
+    RING +
+    '"/><g class="map-turn"><g clip-path="url(#map-edge)">' +
+    neighbours +
+    '</g><path class="map-ticks" d="' +
+    ticks +
+    '"/>' +
+    card.corridors.map((d) => corridor(d)).join('') +
+    '<path class="map-room" d="' +
+    hexagon(ROOM) +
+    '"/><path class="map-room-inner" d="' +
+    hexagon(ROOM - 9) +
+    '"/>' +
+    '<g class="map-content">' +
+    upright(0, 0, room) +
+    '</g>' +
+    card.noiseMarkers.map((d) => marker('Noise', ...at(d, 116))).join('') +
+    compass
+      .map(([letter, x, y]) =>
+        upright(x, y, '<text class="map-compass' + (letter === 'N' ? ' north' : '') + '">' + letter + '</text>'),
+      )
+      .join('') +
+    '</g><g class="map-sweep"><path d="M0 0 -88 -152.400A176 176 0 0 1 0 -176Z"/><path d="M0 0V-176"/></g></svg>' +
+    cornerControls() +
+    '</div>' +
+    legend(card) +
+    rotationStatus() +
     '</figure>'
   );
 }

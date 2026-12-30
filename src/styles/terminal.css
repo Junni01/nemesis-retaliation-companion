@@ -267,10 +267,6 @@ body.alert {
   .step {
     font-size: 11px;
   }
-  .diagram-buttons button {
-    font-size: 11px;
-    padding: 8px 2px;
-  }
   .noise-roll-heading .tracker {
     width: 112px;
   }

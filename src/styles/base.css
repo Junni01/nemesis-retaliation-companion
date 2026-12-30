@@ -330,17 +330,6 @@ nav button {
   border-radius: 6px;
   padding: 12px;
 }
-.exploration-vector svg {
-  display: block;
-  width: 100%;
-  max-width: 480px;
-  margin: auto;
-  height: auto;
-  font-family: system-ui, sans-serif;
-}
-#view.interrupt .exploration-vector svg {
-  max-width: 360px;
-}
 .rule-reminder {
   margin-top: 16px;
   border-left: 3px solid var(--amber);
@@ -454,9 +443,6 @@ nav button {
 @media (max-width: 1050px) {
   .exploration-content {
     grid-template-columns: 1fr;
-  }
-  .exploration-content .exploration-vector svg {
-    max-width: 340px;
   }
 }
 #view.interrupt .exploration-content {
@@ -1190,17 +1176,6 @@ textarea {
 
 .diagram-controls {
   margin-top: 8px;
-}
-.diagram-buttons {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-top: 8px;
-}
-.diagram-buttons button {
-  font-size: 14px;
-  padding: 8px 12px;
-  min-height: 44px;
 }
 .diagram-controls .note {
   margin: 10px 0 0;

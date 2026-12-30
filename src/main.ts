@@ -6,5 +6,6 @@ import './styles/terminal.css';
 import './styles/crt.css';
 import './styles/screens.css';
 import './styles/stage.css';
+import './styles/map.css';
 import './offline';
 import './app';

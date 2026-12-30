@@ -32,9 +32,14 @@ export function explorationReveal(r: Result, state: GameState) {
     card.entrance
       .replace(/Remove this card from the game\.?/gi, '')
       .split(/\.\s+/)
-      .map((t) => t.replace(/^Then,\s*/, '').trim())
+      .map((t) =>
+        t
+          .replace(/^Then,\s*/, '')
+          .replace(/\.\s*$/, '')
+          .trim(),
+      )
       .filter(Boolean)
-      .map((t) => '<li>' + escapeHtml(t) + '</li>')
+      .map((t) => '<li>' + escapeHtml(t[0].toUpperCase() + t.slice(1)) + '</li>')
       .join('') +
     '</ol>';
 
