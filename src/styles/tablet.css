@@ -79,32 +79,24 @@
   .exploration-content {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
-  .noise-dialog {
-    width: min(900px, calc(100vw - 64px));
-    max-width: 900px;
-  }
-  #noise-dialog-view .noise-corridor-steps {
+  #view.interrupt .noise-corridor-steps {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     align-items: stretch;
   }
-  #noise-dialog-view .noise-corridor-step {
+  #view.interrupt .noise-corridor-step {
     display: flex;
     flex-direction: column;
   }
-  #noise-dialog-view .noise-corridor-step .actions {
+  #view.interrupt .noise-corridor-step .actions {
     margin-top: auto;
     padding-top: 10px;
   }
-  #noise-dialog-view .grid {
+  #view.interrupt .grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
-  #noise-dialog-view .grid button {
+  #view.interrupt .grid button {
     min-height: 64px;
     font-size: 19px;
-  }
-  #procedure-dialog {
-    width: min(900px, 90vw);
-    max-width: 900px;
   }
 }
 @media (min-width: 800px) and (min-height: 1100px) and (orientation: portrait) {

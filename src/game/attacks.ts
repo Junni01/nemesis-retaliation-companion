@@ -5,6 +5,7 @@ import { draw } from './cards';
 import { suspendAttackParent } from './resolution';
 import { mutate, s, setMessage } from './state';
 import { copy, shuffle } from './util';
+import { setRevealCue } from '../ui/effects';
 import { render } from '../ui/render';
 
 export function chooseAttacker(type: string, inline = false) {
@@ -27,6 +28,7 @@ export function confirmAttackSelection() {
 
 export function resolveLarvaAttack() {
   mutate(() => {
+    setRevealCue('attack');
     if (s.result || s.noiseDialog) suspendAttackParent();
     s.result = {
       kind: 'larva',
@@ -69,6 +71,13 @@ export function cancelAttack() {
   }, 'Cancelled attack before drawing');
 }
 
+/** Going home drops an attack that has no card yet. */
+export function leaveAttackSelection() {
+  if (!s.attackSelection) return;
+  if (s.attackSelection.ownsDialog) delete s.noiseDialog;
+  delete s.attackSelection;
+}
+
 export function typedHazardAttack(type: string) {
   if (!['Adult', 'Drone', 'Queen'].includes(type) || !s.decks.attack.length) return;
   openAttack();
@@ -107,6 +116,7 @@ export function inlineNoiseAttack(type: string, index = -1) {
   }
   mutate(
     () => {
+      setRevealCue('attack');
       let result;
       if (type === 'Larva') result = { kind: 'larva', title: 'Larva attack', text: 'Larva attack' };
       else {

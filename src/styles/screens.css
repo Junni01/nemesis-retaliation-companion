@@ -1,0 +1,37 @@
+/* The menu, references and New game replace the game screen while open. */
+body.panel-open #view,
+body.panel-open #stage {
+  display: none;
+}
+body.panel-open #undo {
+  visibility: hidden;
+}
+.interrupt-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--edge);
+}
+.interrupt-bar button {
+  font-size: 13px;
+  padding: 8px 12px;
+  min-height: 44px;
+}
+#procedure-dialog,
+#view.interrupt {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+@media (min-width: 800px) {
+  .reference-links,
+  .menu-session,
+  .side-menu .procedure-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+}

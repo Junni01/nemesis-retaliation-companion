@@ -213,7 +213,7 @@ export function valid(s: any): s is GameState {
       (Number.isInteger(s.noiseDialog.depth) &&
         s.noiseDialog.depth >= 0 &&
         (s.noiseDialog.depth < s.resolutionStack.length ||
-          (s.noiseDialog.depth === s.resolutionStack.length && s.page === 'attack' && !!s.attackSelection)) &&
+          (s.noiseDialog.depth === s.resolutionStack.length && !!s.attackSelection)) &&
         [
           'home',
           'setup',

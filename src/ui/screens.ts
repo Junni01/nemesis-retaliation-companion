@@ -5,7 +5,7 @@ import { message, unreadable, unreadableSave } from '../game/state';
 import { attackReveal, attackerChoices, larvaAttackReveal } from './attack-screens';
 import { bagDevelopmentReveal, eventReveal, explorationReveal, queenHealthReveal } from './card-screens';
 import { explorationDiagram } from './diagram';
-import { effects } from './effects';
+import { effects, suspense } from './effects';
 import { button, escapeHtml, icon } from './html';
 import {
   componentReveal,
@@ -333,6 +333,8 @@ export function screenHTML(s: GameState) {
       button('Download app', 'download') +
       '</div><section class="panel"><h2>Screen effects</h2><p>The monitor frame, glow, scanlines and animations.</p>' +
       button(effects ? 'Turn effects off' : 'Turn effects on', 'effects:' + (effects ? 'off' : 'on')) +
+      '</section><section class="panel"><h2>Suspense</h2><p>A short build-up before a roll, card or token is shown. Tap to skip it.</p>' +
+      button(suspense ? 'Turn suspense off' : 'Turn suspense on', 'suspense:' + (suspense ? 'off' : 'on')) +
       '</section><section class="panel"><h2>Offline app</h2><p id="offline-status" role="status">Preparing offline copy…</p><button type="button" id="offline-retry" hidden>Try again</button><button type="button" id="app-update" hidden>Update app</button><p class="note">On iPhone: Safari → Share → Add to Home Screen. Open the Home Screen app online once and wait for Ready offline. Export a backup before transferring a game between Safari and the Home Screen app.</p></section>' +
       (unreadableSave()
         ? '<section class="panel"><h2>Old save</h2><p>A saved game could not be loaded, so it was kept separately.</p>' +

@@ -15,9 +15,6 @@ header {
   background: #0d1215;
   border-color: var(--edge);
 }
-body.fx dialog {
-  background-image: repeating-linear-gradient(0deg, #0000002e 0 1px, #0000 1px 3px);
-}
 h1,
 h2,
 h3,
@@ -233,31 +230,6 @@ body.alert {
   fill: #0d1215;
   font: 700 24px var(--mono);
 }
-.reveal .tracker-ping {
-  animation: ping 0.55s ease-out;
-}
-.reveal .tracker-contact,
-.reveal .noise-roll-heading .value {
-  animation: appear 0.2s steps(2) 0.5s backwards;
-}
-.reveal .noise-roll-heading ~ * {
-  animation: appear 0.15s steps(2) 0.7s backwards;
-}
-.reveal h1 {
-  animation: typed 0.4s steps(16) backwards;
-}
-.reveal .noise-roll-heading h1 {
-  animation: none;
-}
-.reveal .event-moves > * {
-  animation: drawn 0.3s steps(8) 0.35s backwards;
-}
-.reveal .event-effects > * {
-  animation: drawn 0.3s steps(8) 0.65s backwards;
-}
-.reveal .event-effects > :nth-child(n + 2) {
-  animation-delay: 0.9s;
-}
 @keyframes ping {
   from {
     transform: scale(0.05);
@@ -266,19 +238,6 @@ body.alert {
   to {
     transform: scale(1);
     opacity: 0.2;
-  }
-}
-@keyframes appear {
-  from {
-    opacity: 0;
-  }
-}
-@keyframes typed {
-  from {
-    clip-path: inset(0 100% 0 0);
-  }
-  to {
-    clip-path: inset(0);
   }
 }
 @keyframes drawn {

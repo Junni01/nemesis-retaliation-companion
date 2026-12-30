@@ -217,18 +217,6 @@ button {
   font-weight: 600;
   color: #c8d2d3;
 }
-.dialog-bar {
-  flex-wrap: nowrap;
-  gap: 8px;
-  justify-content: flex-start;
-  padding: 10px 16px;
-}
-.dialog-bar .micro {
-  margin-right: auto;
-}
-.dialog-bar button {
-  min-height: 44px;
-}
 .diagram-buttons {
   flex-wrap: nowrap;
 }
@@ -367,16 +355,6 @@ button {
   }
   .stat .micro {
     letter-spacing: 0.3px;
-  }
-  .dialog-bar {
-    padding: 10px 12px;
-  }
-  .dialog-bar button {
-    white-space: nowrap;
-  }
-  .dialog-bar .micro {
-    letter-spacing: 0.3px;
-    min-width: 0;
   }
 }
 @media (max-width: 350px) {

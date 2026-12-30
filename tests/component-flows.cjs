@@ -124,9 +124,9 @@ console.log('Passed: standalone and inline selection do not draw; confirmation u
 run(`s=fresh();undoStack=[];s.phase=2;s.page='flow';draw('event');const separateEvent=s.result.cardId;Math.random=()=>.99;noise();if(s.result.inlineNoise||s.result.kind!=='noise')throw Error('Noise still inline');const separateAdult=s.bag.find(id=>TOKENS[id].type==='Adult');s.bag=[separateAdult,...s.bag.filter(id=>id!==separateAdult)];Math.random=()=>0;hazard();if(s.result.kind!=='token')throw Error('No separate token result');typedHazardAttack('Adult');if(s.result.kind!=='attack')throw Error('No separate attack result');finishResult();if(s.result.kind!=='token')throw Error('Attack did not return to token');finishResult();if(s.result.kind!=='noise'||!s.result.hazardTokenDrawn)throw Error('Token did not return to noise');finishResult();if(s.result.cardId!==separateEvent)throw Error('Noise did not return to Event');`);
 run(`
 s=fresh();undoStack=[];s.phase=2;s.page='flow';draw('event');const recoveryEvent=s.result.cardId;Math.random=()=>0;noise();openAttack();chooseAttacker('Adult');confirmAttackSelection();const pausedCard=s.result.cardId;const pausedDecks=JSON.stringify(s.decks),pausedBag=JSON.stringify(s.bag),pausedDepth=s.resolutionStack.length;
-let modalReopens=0;const modal=document.querySelector('#noise-dialog'),originalShow=modal.showModal;modal.showModal=function(){modalReopens++;originalShow.call(this)};render();render();if(!modal.open||modalReopens!==2)throw Error('Existing dialog not resynchronized');closeResolutionDialog();if(modal.open||s.noiseDialog||s.result.cardId!==pausedCard||JSON.stringify(s.decks)!==pausedDecks||JSON.stringify(s.bag)!==pausedBag||s.resolutionStack.length!==pausedDepth)throw Error('Closing modal changed game progress');if(!valid(s))throw Error('Paused dialog state invalid');finishResult();if(s.result.kind!=='noise')throw Error('Paused attack lost noise parent');finishResult();if(s.result.cardId!==recoveryEvent)throw Error('Paused dialog lost Event parent');
+page('home');if(!screenHTML(s).includes('Resume unresolved draw')||s.result.cardId!==pausedCard||JSON.stringify(s.decks)!==pausedDecks||JSON.stringify(s.bag)!==pausedBag||s.resolutionStack.length!==pausedDepth)throw Error('Leaving for home changed game progress');page('result');if(!valid(s))throw Error('Paused dialog state invalid');finishResult();if(s.result.kind!=='noise')throw Error('Paused attack lost noise parent');finishResult();if(s.result.cardId!==recoveryEvent)throw Error('Paused dialog lost Event parent');
 `);
-console.log('Passed: stale-dialog reinitialization and safe close preserve cards, bag, result and return path.');
+console.log('Passed: leaving an unfinished effect for home and resuming it preserve cards, bag, result and return path.');
 
 // Physical noise die uses the existing room/corridor resolutions without rolling in-app.
 run(`
@@ -266,6 +266,19 @@ const gameBefore=run('JSON.stringify(s)');app.click('effects:off');
 assert.equal(run('effects'),false);assert.equal(run('JSON.stringify(s)'),gameBefore);assert.equal(run('undoStack.length'),0);
 app=boot();run=app.run;assert.equal(run('effects'),false,'Effects setting is remembered');app.click('effects:on');
 console.log('Passed: round track cells, Autodestruction countdown, effects switch leaves the game unchanged.');
+
+// No popups: every screen is part of the page.
+assert(!/<dialog|showModal/.test(html),'No popups');
+run("s=fresh(3);undoStack=[];openAttack()");app.click('history');assert(run('valid(s)'),'Save stays valid away from the attack choice');
+app.click('back');assert.equal(run('s.page'),'attack');app.click('home');
+assert.deepEqual([run('s.page'),run('!!s.attackSelection'),run('!!s.noiseDialog'),run('s.decks.attack.length')],['home',false,false,20]);
+// Suspense names what was really drawn, for every kind of reveal.
+run(`s=fresh(3);undoStack=[];rollNoise();`);let scene=JSON.parse(run("JSON.stringify(sceneFor('noise',s))"));
+assert.equal(scene.answer,run("s.result.value==='Hazard'?'Hazard':'Noise '+s.result.value"));
+for(const kind of ['event','explore','attack','queen']){run(`s=fresh(3);undoStack=[];draw('${kind}','${kind==='attack'?'Drone':''}')`);scene=JSON.parse(run(`JSON.stringify(sceneFor('${kind}',s))`));assert(scene.answer&&scene.wait<3000,kind);if(kind==='event'||kind==='attack')assert.equal(scene.answer,run('s.result.title'))}
+run(`s=fresh(3);resolveToken('Hazard')`);scene=JSON.parse(run("JSON.stringify(sceneFor('token',s))"));assert.equal(scene.answer,run('TOKENS[s.result.tokenId].type'));
+app.click('settings');app.click('suspense:off');assert.equal(run('suspense'),false);app=boot();run=app.run;assert.equal(run('suspense'),false,'Suspense setting is remembered');app.click('suspense:on');
+console.log('Passed: no popups; attack choice survives other screens; suspense names the real result; setting remembered.');
 
 // Home readouts show the real game, and flatline when the Queen dies.
 run("s=fresh(3);s.log=[{text:'<b>x</b>',time:''}]");

@@ -6,6 +6,7 @@ import {
   confirmAttackSelection,
   inlineNoiseAttack,
   inlineNoiseToken,
+  leaveAttackSelection,
   openAttack,
   typedHazardAttack,
 } from './game/attacks';
@@ -17,8 +18,9 @@ import { fresh, migrate, valid } from './game/saves';
 import { mutate, page, persist, s, setGame, setMessage, undoStack, unreadableSave } from './game/state';
 import { advanceRound, endGame, launchLander, moveLander, resolveLander, setAutodestruction } from './game/track';
 import { shuffle } from './game/util';
-import { endReveal, revealing, setEffects } from './ui/effects';
+import { revealing, setEffects, setSuspense, skipReveal } from './ui/effects';
 import { find } from './ui/html';
+import { closeAllPanels, closePanel, openPanel } from './ui/panels';
 import { render } from './ui/render';
 
 globalThis.addEventListener?.(
@@ -27,7 +29,7 @@ globalThis.addEventListener?.(
     if (!revealing) return;
     e.preventDefault();
     e.stopImmediatePropagation();
-    endReveal();
+    skipReveal();
   },
   true,
 );
@@ -37,9 +39,11 @@ document.addEventListener('click', (e) => {
   if (!el) return;
   let [a, k, t] = el.dataset.a!.split(':');
   setMessage('');
-  if ((e.target as HTMLElement).closest<HTMLElement>('#side-menu')) find<HTMLDialogElement>('#side-menu').close();
+  if (a !== 'confirm' && a !== 'cancel') closeAllPanels();
+  if (a === 'home') leaveAttackSelection();
   if (['home', 'history', 'settings', 'result', 'examples'].includes(a)) page(a as Page);
-  else if (a === 'back') page(s.over ? 'gameover' : s.result ? 'result' : s.phase === null ? 'home' : 'flow');
+  else if (a === 'back')
+    page(s.attackSelection ? 'attack' : s.over ? 'gameover' : s.result ? 'result' : s.phase === null ? 'home' : 'flow');
   else if (a === 'undo') {
     if (undoStack.length) {
       setGame(undoStack.pop()!);
@@ -47,6 +51,7 @@ document.addEventListener('click', (e) => {
       render();
     }
   } else if (a === 'effects') setEffects(k === 'on');
+  else if (a === 'suspense') setSuspense(k === 'on');
   else if (a === 'component') openComponent(k);
   else if (a === 'scanner') scannerRoll(Number(k));
   else if (a === 'technical') technicalAttack();
@@ -73,10 +78,8 @@ document.addEventListener('click', (e) => {
   else if (a === 'hazard') hazard();
   else if (a === 'manualhazard') manualHazard();
   else if (a === 'noise') noise();
-  else if (a === 'manualbag') {
-    find<HTMLDialogElement>('#side-menu').close();
-    manualBagDraw();
-  } else if (a === 'token') {
+  else if (a === 'manualbag') manualBagDraw();
+  else if (a === 'token') {
     token();
   } else if (a === 'landermove') moveLander(Number(k));
   else if (a === 'landerpage') page('lander');
@@ -155,8 +158,8 @@ document.addEventListener('click', (e) => {
       },
       a + ' ' + k + ' token',
     );
-  } else if (a === 'confirm') find<HTMLDialogElement>('#new').showModal();
-  else if (a === 'cancel') find<HTMLDialogElement>('#new').close();
+  } else if (a === 'confirm') openPanel('#new');
+  else if (a === 'cancel') closePanel();
   else if (a === 'new') {
     let n = Number(k);
     if (![2, 3, 4, 5].includes(n)) return;
@@ -164,7 +167,6 @@ document.addEventListener('click', (e) => {
       setGame(fresh(n));
       s.page = 'setup';
     }, 'Started game');
-    find<HTMLDialogElement>('#new').close();
   } else if (a === 'export')
     download(
       new Blob([JSON.stringify({ format: 'retaliation-prototype', state: s }, null, 2)], { type: 'application/json' }),

@@ -26,6 +26,7 @@ npm run dev
 - `src/game/`: rules, decks, the Intruder bag, saves and their types.
 - `src/ui/`: screens, diagrams and screen effects.
 - `src/styles/`: styles, in the order they apply.
+- `src/ui/stage.ts`, `src/ui/effects.ts`: the suspense build-up before each result, and its timing.
 - `src/actions.ts`: what each button does.
 - `src/service-worker.ts`, `src/offline.ts`: offline play and updates.
 - `public/`: icons, manifest and data credits, copied as they are.

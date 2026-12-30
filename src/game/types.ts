@@ -124,6 +124,7 @@ export interface ResolutionFrame {
   page: Page;
   attackSelection?: AttackSelection | null;
 }
+/** Where a chain of noise, Hazard or attack effects began, and returns to when it ends. */
 export interface NoiseDialog {
   page: Page;
   result: Result | null;

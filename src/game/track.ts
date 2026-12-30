@@ -1,6 +1,7 @@
 import type { GameState, EndReason } from './types';
 import { LANDER_ROUND, LAST_ROUND } from './constants';
 import { mutate, s } from './state';
+import { setRevealCue } from '../ui/effects';
 
 // Lander and Autodestruction tokens on the Round track. Rulebook pp. 15, 37-39.
 export function normalizeTrack(state: GameState) {
@@ -15,6 +16,7 @@ export function endGame(reason: EndReason) {
 }
 
 export function advanceRound() {
+  setRevealCue('round');
   if (s.round >= LAST_ROUND) {
     endGame('time');
     return;
@@ -66,6 +68,7 @@ export function setAutodestruction(on: boolean) {
   if (on === (s.autodestruction !== null)) return;
   mutate(
     () => {
+      if (on) setRevealCue('alarm');
       s.autodestruction = on ? Math.min(s.round + 5, LAST_ROUND + 1) : null;
     },
     on ? 'Activated Autodestruction' : 'Turned off Autodestruction',

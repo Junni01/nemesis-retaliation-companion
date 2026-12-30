@@ -1,7 +1,7 @@
 import { PROCEDURES } from '../data/reference';
 import { escapeHtml, find } from './html';
 import { referenceHTML, setupHTML } from './reference-screens';
-import { closeResolutionDialog } from './render';
+import { closePanel, openPanel, toggleMenu } from './panels';
 
 document.addEventListener('input', (e) => {
   const search = e.target as HTMLInputElement;
@@ -21,42 +21,28 @@ document.addEventListener('click', (e) => {
   const kind = trigger.dataset.reference;
   find('#procedure-title').textContent = kind === 'rooms' ? 'Room reference' : 'Objective reference';
   find('#procedure-content').innerHTML = referenceHTML(kind!);
-  find<HTMLDialogElement>('#procedure-dialog').showModal();
+  openPanel('#procedure-dialog');
   find('#procedure-title').focus?.({ preventScroll: true });
-  find<HTMLDialogElement>('#procedure-dialog').scrollTop = 0;
 });
 
 document.addEventListener('click', (e) => {
   if ((e.target as HTMLElement).closest<HTMLElement>('[data-menu-open]')) {
-    find<HTMLDialogElement>('#side-menu').showModal();
+    toggleMenu();
+    return;
+  }
+  if ((e.target as HTMLElement).closest<HTMLElement>('[data-panel-close]')) {
+    closePanel();
     return;
   }
   if ((e.target as HTMLElement).closest<HTMLElement>('[data-setup-guide]')) {
-    find('#procedure-title').textContent = 'Setup instructions';
-    find('#procedure-content').innerHTML = setupHTML();
-    find<HTMLDialogElement>('#procedure-dialog').showModal();
-    find<HTMLDialogElement>('#procedure-dialog').scrollTop = 0;
+    find('#procedure-title').textContent = 'Game setup';
+    find('#procedure-content').innerHTML = setupHTML().replace('<h1>Game setup</h1>', '');
+    openPanel('#procedure-dialog');
   }
 });
 
-find<HTMLDialogElement>('#side-menu').addEventListener('click', (e) => {
-  const menu = find<HTMLDialogElement>('#side-menu');
-  if (e.target === menu) {
-    const rect = menu.getBoundingClientRect();
-    if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom)
-      menu.close();
-  }
-});
-
-find<HTMLDialogElement>('#noise-dialog').addEventListener('cancel', (e) => {
-  e.preventDefault();
-  closeResolutionDialog();
-});
-
-find('#close-resolution-dialog').addEventListener('click', (e) => {
-  e.preventDefault();
-  e.stopPropagation();
-  closeResolutionDialog();
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closePanel();
 });
 
 document.addEventListener('click', (e) => {
@@ -70,6 +56,5 @@ document.addEventListener('click', (e) => {
     '</ol><p class="note">' +
     escapeHtml(source || 'Rulebook · page ' + page) +
     '</p>';
-  find<HTMLDialogElement>('#procedure-dialog').showModal();
-  find<HTMLDialogElement>('#procedure-dialog').scrollTop = 0;
+  openPanel('#procedure-dialog');
 });

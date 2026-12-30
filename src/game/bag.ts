@@ -3,6 +3,7 @@ import { TOKENS, takeRandomTokens } from '../data/tokens';
 import { inlineNoiseToken } from './attacks';
 import { ensureNoiseDialog, explorationContext, suspendResult } from './resolution';
 import { mutate, s, setMessage } from './state';
+import { setRevealCue } from '../ui/effects';
 import { render } from '../ui/render';
 
 // Bag and reserve draws select randomly from the entire eligible pool, without replacement.
@@ -21,6 +22,7 @@ export function addFromReserve(type: ReserveType, count: number) {
 
 export function resolveToken(mode: DrawMode) {
   if (!s.bag.length) throw Error('No tokens in bag');
+  setRevealCue('token');
   suspendResult();
   let i = Math.floor(Math.random() * s.bag.length),
     id = s.bag.splice(i, 1)[0],
@@ -84,6 +86,7 @@ export function resolveToken(mode: DrawMode) {
 
 export function manualBagDraw() {
   mutate(() => {
+    setRevealCue('token');
     suspendResult();
     const id = s.bag.splice(Math.floor(Math.random() * s.bag.length), 1)[0],
       t = TOKENS[id];

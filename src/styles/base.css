@@ -220,18 +220,6 @@ select {
   border: 1px solid var(--line);
   padding: 10px;
 }
-dialog {
-  background: #18242a;
-  color: #f2eee5;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  padding: 28px;
-  max-width: 430px;
-  width: 90%;
-}
-dialog::backdrop {
-  background: #000b;
-}
 nav {
   display: flex;
   gap: 9px;
@@ -322,64 +310,18 @@ nav button {
     font-size: 11px;
   }
 }
-.noise-dialog {
-  width: min(680px, calc(100vw - 28px));
-  max-width: 680px;
-  max-height: 86dvh;
-  padding: 0;
-  overflow: auto;
-  box-shadow: 0 20px 90px #000b;
-}
-.noise-dialog::backdrop {
-  background: #0008;
-}
-.dialog-bar {
-  flex-wrap: wrap;
-  position: sticky;
-  top: 0;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  background: #152129;
-  border-bottom: 1px solid var(--line);
-  padding: 12px 20px;
-}
-.dialog-bar button {
-  font-size: 13px;
-  padding: 8px 12px;
-  min-height: 42px;
-}
-#noise-dialog-view {
-  padding: 20px 25px 25px;
-}
-#noise-dialog-view h1 {
+#view.interrupt h1 {
   font-size: 30px;
 }
-#noise-dialog-view .value {
+#view.interrupt .value {
   font-size: 65px;
   margin: 12px 0;
 }
-#noise-dialog-view .card-image {
+#view.interrupt .card-image {
   max-width: 260px;
 }
-#noise-dialog-view .panel {
+#view.interrupt .panel {
   padding: 18px;
-}
-@media (max-width: 500px) {
-  .noise-dialog {
-    max-height: 90dvh;
-  }
-  #noise-dialog-view {
-    padding: 16px;
-  }
-  .dialog-bar {
-    padding: 10px 14px;
-  }
-  .dialog-bar .micro {
-    font-size: 9px;
-  }
 }
 .exploration-vector {
   margin: 22px 0;
@@ -396,7 +338,7 @@ nav button {
   height: auto;
   font-family: system-ui, sans-serif;
 }
-#noise-dialog-view .exploration-vector svg {
+#view.interrupt .exploration-vector svg {
   max-width: 360px;
 }
 .rule-reminder {
@@ -517,7 +459,7 @@ nav button {
     max-width: 340px;
   }
 }
-#noise-dialog-view .exploration-content {
+#view.interrupt .exploration-content {
   grid-template-columns: 1fr;
 }
 .event-movement {
@@ -602,7 +544,7 @@ nav button {
   border: 1px solid var(--line);
   border-radius: 6px;
 }
-#noise-dialog-view .event-movement {
+#view.interrupt .event-movement {
   grid-template-columns: 1fr;
 }
 @media (max-width: 600px) {
@@ -950,11 +892,6 @@ nav button {
   padding: 7px 12px;
   min-height: 36px;
 }
-#procedure-dialog {
-  max-width: 680px;
-  max-height: 85dvh;
-  overflow: auto;
-}
 #procedure-dialog li {
   font-size: 17px;
   line-height: 1.6;
@@ -1028,47 +965,47 @@ select:focus-visible {
   outline-offset: 4px;
 }
 /* Keep corridor instructions compact without shrinking touch targets. */
-#noise-dialog-view .noise-roll-heading {
+#view.interrupt .noise-roll-heading {
   display: flex;
   align-items: center;
   gap: 20px;
   margin-bottom: 8px;
 }
-#noise-dialog-view .noise-roll-heading h1 {
+#view.interrupt .noise-roll-heading h1 {
   margin: 0;
   font-size: 25px;
 }
-#noise-dialog-view .noise-roll-heading .value {
+#view.interrupt .noise-roll-heading .value {
   margin: 0;
   font-size: 44px;
   line-height: 1.1;
 }
-#noise-dialog-view .noise-roll-content .noise-intro {
+#view.interrupt .noise-roll-content .noise-intro {
   margin: 0 0 14px;
 }
-#noise-dialog-view .noise-corridor-steps {
+#view.interrupt .noise-corridor-steps {
   gap: 10px;
 }
-#noise-dialog-view .noise-corridor-step {
+#view.interrupt .noise-corridor-step {
   padding: 12px 14px;
 }
-#noise-dialog-view .noise-corridor-step h2 {
+#view.interrupt .noise-corridor-step h2 {
   font-size: 17px;
   margin: 0 0 6px;
 }
-#noise-dialog-view .noise-corridor-step p {
+#view.interrupt .noise-corridor-step p {
   margin: 6px 0;
   font-size: 14px;
   line-height: 1.45;
 }
-#noise-dialog-view .noise-corridor-step .noise-main {
+#view.interrupt .noise-corridor-step .noise-main {
   font-size: 17px;
   line-height: 1.4;
 }
-#noise-dialog-view .noise-roll-content .actions {
+#view.interrupt .noise-roll-content .actions {
   margin-top: 10px;
 }
-#noise-dialog-view .noise-roll-content button {
+#view.interrupt .noise-roll-content button {
   padding: 10px 14px;
   min-height: 44px;
 }
@@ -1083,39 +1020,6 @@ select:focus-visible {
   padding: 8px 12px;
   flex-shrink: 0;
   font-size: 14px;
-}
-.side-menu {
-  position: fixed;
-  inset: 0 0 0 auto;
-  margin: 0;
-  width: min(420px, 94vw);
-  max-width: none;
-  height: 100dvh;
-  max-height: 100dvh;
-  padding: 0;
-  border-radius: 0;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-}
-.side-menu::backdrop {
-  background: #000a;
-}
-.menu-bar {
-  position: sticky;
-  top: 0;
-  z-index: 3;
-  background: #152129;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 14px 18px;
-  border-bottom: 1px solid var(--line);
-}
-.menu-bar h2 {
-  margin: 0;
-}
-.menu-body {
-  padding: 18px;
 }
 .drawer-status {
   margin-top: 22px;
@@ -1135,12 +1039,6 @@ select:focus-visible {
 }
 .side-menu .procedure-drawer {
   margin-top: 24px;
-}
-#procedure-dialog {
-  width: min(680px, 94vw);
-  max-width: 680px;
-  max-height: 88dvh;
-  overflow-y: auto;
 }
 .setup-section {
   border: 1px solid var(--line);
@@ -1184,9 +1082,6 @@ select:focus-visible {
   }
   .bar .queen {
     padding-left: 10px;
-  }
-  .menu-body {
-    padding: 16px;
   }
   .grid {
     gap: 10px;
@@ -1257,13 +1152,6 @@ select:focus-visible {
   font-weight: 700;
   margin: 8px 0;
 }
-#procedure-dialog > form {
-  position: sticky;
-  bottom: -28px;
-  background: #18242a;
-  padding: 12px 0;
-  margin: 0;
-}
 .reference-notes {
   padding-left: 22px;
 }
@@ -1286,7 +1174,6 @@ select:focus-visible {
 /* Keep touch scrolling while suppressing double-tap and pinch page zoom. */
 html,
 body,
-dialog,
 button,
 a,
 summary,

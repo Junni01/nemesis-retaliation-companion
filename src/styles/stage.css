@@ -1,0 +1,353 @@
+/* The build-up before a result. Only transform and opacity move. */
+.stage {
+  display: none;
+}
+body.staged #view {
+  display: none;
+}
+body.staged .stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  min-height: calc(100dvh - 170px);
+  text-align: center;
+  font-family: var(--mono);
+  text-transform: uppercase;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  --tone: var(--amber);
+}
+.stage p {
+  margin: 0;
+}
+.stage.danger {
+  --tone: var(--red) !important;
+}
+.stage.calm {
+  --tone: #a9c7b0 !important;
+}
+.stage-label {
+  color: var(--muted);
+  font-size: 15px;
+  letter-spacing: 3px;
+}
+.stage-visual {
+  width: min(520px, 84vw);
+  min-height: 150px;
+  display: grid;
+  place-items: center;
+  color: var(--tone);
+}
+.stage-visual svg {
+  width: 100%;
+  overflow: visible;
+  fill: none;
+  stroke-width: 2;
+}
+.stage-text {
+  font-size: 18px;
+  min-height: 60px;
+}
+.stage-answer {
+  color: var(--tone);
+  font-size: clamp(34px, 8vw, 68px);
+  font-weight: 750;
+  line-height: 1.1;
+  min-height: 60px;
+  text-shadow: 0 0 26px var(--tone);
+  animation: slam 0.28s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+.stage-skip {
+  position: absolute;
+  bottom: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+.stage-answered .stage-skip {
+  visibility: hidden;
+}
+.stage-ping {
+  stroke: var(--tone);
+  stroke-width: 3;
+  transform-origin: 100px 102px;
+  opacity: 0;
+  animation: ping 1s ease-out infinite;
+}
+.stage-ping.late {
+  animation-delay: 0.5s;
+}
+.stage-die {
+  fill: var(--tone);
+  font: 700 46px var(--mono);
+}
+.stage-answered .stage-die {
+  opacity: 0;
+}
+.stage-blip {
+  fill: var(--tone);
+  transform-origin: 100px 20px;
+  animation:
+    approach 2.6s cubic-bezier(0.3, 0, 0.4, 1) both,
+    blink 0.35s steps(2) infinite;
+}
+.stage-range {
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--tone);
+}
+.stage-door {
+  position: relative;
+  width: 210px;
+  height: 210px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--line);
+  animation: shudder 0.12s steps(2) 6;
+}
+.stage-door svg {
+  width: 110px;
+  color: var(--amber);
+}
+.stage-door i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  left: 0;
+  background: repeating-linear-gradient(135deg, #2b373d 0 14px, #1a2328 14px 28px);
+  border-right: 2px solid var(--amber);
+  transform: translateX(-12%);
+  animation: door-left 1.6s cubic-bezier(0.7, 0, 0.3, 1) both;
+}
+.stage-door i + i {
+  left: 50%;
+  border: 0;
+  border-left: 2px solid var(--amber);
+  transform: translateX(12%);
+  animation-name: door-right;
+}
+.stage-answered .stage-door i {
+  transition: transform 0.25s ease-in;
+  animation: none;
+  transform: translateX(-101%);
+}
+.stage-answered .stage-door i + i {
+  transform: translateX(101%);
+}
+.stage-claws path {
+  stroke: var(--red);
+  stroke-width: 9;
+  stroke-linecap: round;
+  opacity: 0.18;
+  animation: heartbeat 0.8s ease-in-out infinite;
+}
+.stage-answered .stage-claws path {
+  opacity: 1;
+  animation: slash 0.16s linear backwards;
+}
+.stage-answered .stage-claws path:nth-child(2) {
+  animation-delay: 0.07s;
+}
+.stage-answered .stage-claws path:nth-child(3) {
+  animation-delay: 0.14s;
+}
+.stage-answered.calm .stage-claws path {
+  opacity: 0.12;
+  animation: none;
+}
+.stage-claws path {
+  stroke-dasharray: 130;
+}
+.stage-pulse {
+  height: 120px;
+  stroke: var(--tone);
+  animation: heartbeat 0.75s ease-in-out infinite;
+}
+.stage-pulse path {
+  vector-effect: non-scaling-stroke;
+  stroke-width: 3;
+}
+.stage-signal {
+  font-size: clamp(22px, 5vw, 40px);
+  font-weight: 700;
+  letter-spacing: 3px;
+  overflow-wrap: anywhere;
+}
+.stage-answered .stage-signal {
+  visibility: hidden;
+}
+.stage-hush .stage-visual,
+.stage-hush .stage-text {
+  opacity: 0.35;
+}
+.stage-hush * {
+  animation-play-state: paused !important;
+}
+.stage-answered.danger::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: var(--red);
+  opacity: 0;
+  pointer-events: none;
+  animation: flash 0.5s ease-out;
+}
+.stage-answered.danger {
+  animation: jolt 0.3s steps(6);
+}
+/* Then the instructions arrive in reading order. */
+#view.enter {
+  animation: enter 0.22s ease-out;
+}
+#view.reveal > *,
+#view.reveal .attack-branch,
+#view.reveal .noise-corridor-step,
+#view.reveal .event-moves > *,
+#view.reveal .event-effects > * {
+  animation: drawn 0.3s steps(8) 0.1s backwards;
+}
+#view.reveal > :nth-child(3) {
+  animation-delay: 0.25s;
+}
+#view.reveal > :nth-child(4) {
+  animation-delay: 0.4s;
+}
+#view.reveal > :nth-child(5) {
+  animation-delay: 0.6s;
+}
+#view.reveal > :nth-child(n + 6) {
+  animation-delay: 0.8s;
+}
+#view.reveal .noise-corridor-step:nth-child(1),
+#view.reveal .attack-branch:nth-child(1),
+#view.reveal .event-moves > * {
+  animation-delay: 0.45s;
+}
+#view.reveal .noise-corridor-step:nth-child(2),
+#view.reveal .attack-branch:nth-child(2),
+#view.reveal .event-effects > * {
+  animation-delay: 0.75s;
+}
+#view.reveal .noise-corridor-step:nth-child(3),
+#view.reveal .attack-branch:nth-child(3),
+#view.reveal .event-effects > :nth-child(n + 2) {
+  animation-delay: 1.05s;
+}
+@keyframes approach {
+  0% {
+    transform: translate(18px, -8px);
+  }
+  35%,
+  60% {
+    transform: translate(-22px, 40px);
+  }
+  100% {
+    transform: translate(0, 72px) scale(1.7);
+  }
+}
+@keyframes blink {
+  to {
+    opacity: 0.25;
+  }
+}
+@keyframes shudder {
+  to {
+    transform: translateX(3px);
+  }
+}
+@keyframes door-left {
+  0%,
+  35% {
+    transform: none;
+  }
+  60%,
+  100% {
+    transform: translateX(-12%);
+  }
+}
+@keyframes door-right {
+  0%,
+  35% {
+    transform: none;
+  }
+  60%,
+  100% {
+    transform: translateX(12%);
+  }
+}
+@keyframes heartbeat {
+  0%,
+  60%,
+  100% {
+    opacity: 0.18;
+  }
+  20% {
+    opacity: 0.75;
+  }
+}
+@keyframes slash {
+  from {
+    stroke-dashoffset: 130;
+  }
+}
+@keyframes slam {
+  from {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+@keyframes flash {
+  from {
+    opacity: 0.4;
+  }
+}
+@keyframes jolt {
+  20% {
+    transform: translate(-7px, 4px);
+  }
+  50% {
+    transform: translate(6px, -4px);
+  }
+  80% {
+    transform: translate(-3px, 2px);
+  }
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+/* Effects off or reduced motion: the pause and the words stay, the movement goes. */
+body:not(.fx) #stage,
+body:not(.fx) #stage *,
+body:not(.fx) #stage::before {
+  animation: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  #stage,
+  #stage *,
+  #stage::before,
+  #view.enter {
+    animation: none !important;
+  }
+}
+/* The header must not give the answer away. */
+body.staged #alert {
+  display: none;
+}
+body.staged #queen {
+  visibility: hidden;
+}
+#stage .stage-door .tile-icon {
+  width: 110px;
+  height: 110px;
+}
+#view.interrupt > .micro {
+  display: none;
+}

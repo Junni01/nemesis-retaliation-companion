@@ -4,5 +4,7 @@ import './styles/tablet.css';
 import './styles/polish.css';
 import './styles/terminal.css';
 import './styles/crt.css';
+import './styles/screens.css';
+import './styles/stage.css';
 import './offline';
 import './app';

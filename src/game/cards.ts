@@ -48,10 +48,8 @@ export function draw(kind: CardKind, type = '') {
   mutate(
     () => {
       let additionalDiscarded = 0;
-      if (kind === 'event') {
-        s.eventDrawnRound = s.round;
-        setRevealCue('event');
-      }
+      setRevealCue(kind);
+      if (kind === 'event') s.eventDrawnRound = s.round;
       if (kind === 'attack' && (s.result || s.noiseDialog)) suspendAttackParent();
       if (!s.decks[kind].length) {
         s.decks[kind] = shuffle(s.discards[kind]);

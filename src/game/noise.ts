@@ -71,6 +71,7 @@ export function openComponent(mode: string) {
 export function scannerRoll(value: any) {
   if (s.result?.mode !== 'scanner') return;
   mutate(() => {
+    setRevealCue('noise');
     suspendResult();
     const result = NOISE_FACES[Math.floor(Math.random() * 10)],
       matched = result === String(value);
