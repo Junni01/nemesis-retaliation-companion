@@ -14,6 +14,12 @@ export interface Nest {
   lines: TypedLine[];
 }
 
+/** One egg, drawn around its middle. */
+export const EGG =
+  '<path class="egg-core" d="M0 -6C4 -3 5 1 4 4 3 7 -3 7 -4 4 -5 1 -4 -3 0 -6Z"/>' +
+  '<path class="egg-shell left" d="M0 -11C-6 -8 -8.5 -1 -8 4 -7.5 9 -3 11 0 11"/>' +
+  '<path class="egg-shell right" d="M0 -11C6 -8 8.5 -1 8 4 7.5 9 3 11 0 11"/>';
+
 const LOCKED = 2100;
 const OPENED = 2500;
 const SCAN_STEPS = 14;
@@ -70,9 +76,9 @@ export function nestHTML(nest: Nest) {
       y.toFixed(1) +
       ')"><g class="egg" style="animation-delay:-' +
       ((i * 37) % 60) / 100 +
-      's"><path class="egg-core" d="M0 -6C4 -3 5 1 4 4 3 7 -3 7 -4 4 -5 1 -4 -3 0 -6Z"/>' +
-      '<path class="egg-shell left" d="M0 -11C-6 -8 -8.5 -1 -8 4 -7.5 9 -3 11 0 11"/>' +
-      '<path class="egg-shell right" d="M0 -11C6 -8 8.5 -1 8 4 7.5 9 3 11 0 11"/></g></g>'
+      's">' +
+      EGG +
+      '</g></g>'
     );
   };
   const order = Array.from({ length: total }, (_, i) => i).filter((i) => i !== nest.drawn);

@@ -2,6 +2,7 @@ import type { GameState } from '../game/types';
 import { TOKENS } from '../data/tokens';
 import { CATALOG } from '../data/catalog';
 import { explorationReadout } from './exploration-readout';
+import { drawEvent, eventPicture, eventScene, type EventScene } from './event-scene';
 import { escapeHtml } from './html';
 import { drawNest, nestFor, nestHTML, type Nest } from './nest';
 import type { TypedLine } from './typing';
@@ -23,6 +24,8 @@ export interface Scene {
   readout?: TypedLine[];
   /** The eggs shown above the report during bag development. */
   nest?: Nest;
+  /** The picture for an Event card. Its name follows the report. */
+  event?: EventScene;
 }
 
 const RADAR =
@@ -34,7 +37,6 @@ const CLAWS =
   '<svg class="stage-claws" viewBox="0 0 200 108"><path d="M52 8c2 38 10 66 28 92"/><path d="M88 4c2 40 10 70 26 98"/><path d="M124 6c2 36 9 64 24 90"/></svg>';
 const PULSE =
   '<svg class="stage-pulse" viewBox="0 0 300 60" preserveAspectRatio="none"><path d="M0 30h40l6-8 6 8h8l5 6 7-34 8 46 6-18h44l6-8 6 8h8l5 6 7-34 8 46 6-18h70"/></svg>';
-const SIGNAL = '<p class="stage-signal" data-signal></p>';
 
 /** The build-up to show, or null when there is nothing to reveal. */
 export function sceneFor(cue: Cue, s: GameState): Scene | null {
@@ -134,7 +136,10 @@ export function sceneFor(cue: Cue, s: GameState): Scene | null {
       shown.title === 'Miss' ? 'calm' : 'danger',
       1700 + uneven,
     );
-  if (cue === 'event') return scene('Incoming event', ['Receiving…', 'Decoding…'], SIGNAL, shown.title, '', 2000);
+  if (cue === 'event') {
+    const event = eventScene(shown.title, !!s.decks.queen.length);
+    return { ...scene('Incoming event', [], '', shown.title, '', event.titleAt), readout: event.lines, event };
+  }
   const left = s.decks.queen.length;
   return scene(
     'Queen health',
@@ -147,17 +152,26 @@ export function sceneFor(cue: Cue, s: GameState): Scene | null {
 }
 
 export function sceneHTML(scene: Scene) {
-  if (scene.readout)
+  if (scene.readout) {
+    const { event } = scene;
+    // Fire burns behind the report; every other picture is part of it.
+    const behind = event && ['fire', 'blast'].includes(event.picture);
     return (
+      (event ? '<div class="event-stage ' + event.picture + '" style="--length:' + event.titleAt + 'ms">' : '') +
+      (behind ? eventPicture(event) : '') +
       '<div class="stage-terminal"><p class="stage-label">' +
       escapeHtml(scene.label) +
       (scene.nest ? '<span data-count></span>' : '') +
       '</p>' +
       (scene.nest ? nestHTML(scene.nest) + '<p class="nest-found" data-found></p>' : '') +
+      (event && !behind ? eventPicture(event) : '') +
       '<ol class="stage-readout">' +
       scene.readout.map((line) => '<li class="' + line.tone + '"><span data-row></span></li>').join('') +
-      '</ol></div><p class="stage-skip">Tap to skip</p>'
+      '</ol>' +
+      (event ? '<p class="event-title ' + event.tone + '" data-title></p></div>' : '') +
+      '</div><p class="stage-skip">Tap to skip</p>'
     );
+  }
   return (
     '<p class="stage-label">' +
     escapeHtml(scene.label) +
@@ -190,6 +204,7 @@ export function drawTick(stage: HTMLElement, scene: Scene, progress: number, sti
     const time = progress * scene.wait;
     drawReadout(stage, scene.readout, time, still);
     if (scene.nest) drawNest(stage, scene.nest, time, still);
+    if (scene.event) drawEvent(stage, scene.event, scene.answer, time, still);
     return;
   }
   const set = (name: string, text: string) => {
@@ -203,12 +218,4 @@ export function drawTick(stage: HTMLElement, scene: Scene, progress: number, sti
   if (still) return;
   const tick = Math.floor(progress * 26);
   set('die', ['3', '1', '!', '4', '2'][tick % 5]);
-  set(
-    'signal',
-    [...scene.answer]
-      .map((c, i) =>
-        c === ' ' ? ' ' : i < scene.answer.length * (progress - 0.45) ? c : '#/<>%=+*'[(tick * 3 + i * 5) % 8],
-      )
-      .join(''),
-  );
 }

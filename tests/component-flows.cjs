@@ -266,7 +266,7 @@ assert.deepEqual([run('s.page'),run('!!s.attackSelection'),run('!!s.noiseDialog'
 // Suspense names what was really drawn, for every kind of reveal.
 run(`s=fresh(3);undoStack=[];rollNoise();`);let scene=JSON.parse(run("JSON.stringify(sceneFor('noise',s))"));
 assert.equal(scene.answer,run("s.result.value==='Hazard'?'Hazard':'Noise '+s.result.value"));
-for(const kind of ['event','attack','queen']){run(`s=fresh(3);undoStack=[];draw('${kind}','${kind==='attack'?'Drone':''}')`);scene=JSON.parse(run(`JSON.stringify(sceneFor('${kind}',s))`));assert(scene.answer&&scene.wait<3000,kind);if(kind==='event'||kind==='attack')assert.equal(scene.answer,run('s.result.title'))}
+for(const kind of ['attack','queen']){run(`s=fresh(3);undoStack=[];draw('${kind}','${kind==='attack'?'Drone':''}')`);scene=JSON.parse(run(`JSON.stringify(sceneFor('${kind}',s))`));assert(scene.answer&&scene.wait<3000,kind);if(kind==='attack')assert.equal(scene.answer,run('s.result.title'))}
 const reports={
 0:'Room type: A/B/C|Corridors found: 2|Lockdown: close all doors|Warning: Hazard',
 1:'Room type: A/B/C|Corridors found: 3|Noise in 1 corridor|Warning: Hazard',
@@ -281,6 +281,19 @@ const reports={
 10:'Room type: unknown|Corridors found: 3|Noise in 1 corridor|Warning: Hazard',
 11:'Room type: unknown|Corridors found: 4|Noise in 4 corridors|Systems offline|Lockdown: close all doors'};
 for(const [n,report] of Object.entries(reports)){run(`s=fresh(3);undoStack=[];s.decks.explore=['explore-real-${n}',...s.decks.explore.filter(x=>x!=='explore-real-${n}')];draw('explore')`);scene=JSON.parse(run("JSON.stringify(sceneFor('explore',s))"));assert.equal(scene.readout.map(l=>l.text).join('|'),'Scanning room...|'+report);assert(scene.wait+scene.hold<=7500&&scene.wait===scene.readout.at(-1).end,'Readout time '+(scene.wait+scene.hold))}
+const eventReports={
+'Overwhelming Enemies':'contacts|Multiple contacts','Hatching':'hatching|An egg opens|Larvae detected','The Queen Awakens':'queen|Queen signature detected','Scent of Prey':'contacts|They have your scent','Panic':'contacts|Heart rate rising',
+'Leaving the Shell':'crew|Scanning crew for infection','Breaking In':'contacts|Barricades breached','Egg Protection':'guarded|Drones circling the eggs','Landing Zone Explodes':'blast|Blast at the Landing Zone','Life Support Failure':'failure|Oxygen supply offline',
+'Damaging Fire':'fire|Fire spreading|Systems damaged','Generators Overheat':'heat|Generator temperature rising','Protect & Serve':'queen|Drones answering the Queen','Rise of the Machine':'failure|Robot: not responding','System Failure':'failure|Computers offline',
+'Reactor Overheating':'overheat|Reactor critical|Check cooling system','Fire Breath':'fire|Oxygen feeding the fire','Damage':'failure|Damage near contacts','Short Circuit':'fire|Short circuit|Ignition','No Way Out':'contacts|Landing Zone surrounded'};
+const deadQueenReports={'The Queen Awakens':'flatline|No response','Protect & Serve':'flatline|No Queen signal|Drones still moving'};
+assert.deepEqual(JSON.parse(run('JSON.stringify(CATALOG.event.map(c=>c.title).sort())')),Object.keys(eventReports).sort(),'Every event has its own build-up');
+for(const alive of [true,false])for(let n=0;n<20;n++){
+run(`s=fresh(3);undoStack=[];if(!${alive}){s.discards.queen.push(...s.decks.queen);s.decks.queen=[]}s.decks.event=['event-real-${n}',...s.decks.event.filter(x=>x!=='event-real-${n}')];draw('event')`);
+scene=JSON.parse(run("JSON.stringify(sceneFor('event',s))"));const title=run('s.result.title');assert.equal(scene.answer,title);
+const [picture,...lines]=(!alive&&deadQueenReports[title]||eventReports[title]).split('|');assert.equal(scene.event.picture,picture);assert.equal(scene.readout.map(l=>l.text).join('|'),['Receiving...',...lines].join('|'));
+assert(scene.wait+scene.hold<=4500&&scene.wait>scene.readout.at(-1).end,title+' time '+(scene.wait+scene.hold));
+const shownScene=run("sceneHTML(sceneFor('event',s))");assert(!/undefined|NaN/.test(shownScene)&&!shownScene.includes(title.replace('&','&amp;')),'The name comes last')}
 const queenTile=()=>run("s.page='home';screenHTML(s)").match(/<button class="tile" data-a="draw:queen".*?<\/button>/s)[0];
 run('s=fresh(3);undoStack=[]');assert(queenTile().includes('Resolve a queen health card')&&!queenTile().includes('disabled'));
 run('s.discards.queen.push(...s.decks.queen);s.decks.queen=[]');assert(queenTile().includes('The Queen is dead')&&queenTile().includes(' disabled')&&!queenTile().includes('Resolve a'),'Dead Queen tile');
@@ -299,7 +312,7 @@ scene=JSON.parse(run("JSON.stringify(sceneFor('development',s))"));const size=ru
 assert.equal(scene.readout.map(l=>l.text).join('|'),'Scanning the nest...|'+report.replace(/size: N$/,'size: '+size));assert.equal(size-before,growth,type);assert.equal(scene.nest.eggs,before);assert.equal(scene.nest.eggs+scene.nest.added-(scene.nest.returns?0:1),size);assert(scene.nest.drawn<before&&scene.wait+scene.hold<=6500,'Nest time '+(scene.wait+scene.hold))}
 run(`s=fresh(3);resolveToken('Hazard')`);scene=JSON.parse(run("JSON.stringify(sceneFor('token',s))"));assert.equal(scene.answer,run('TOKENS[s.result.tokenId].type'));
 app.click('settings');app.click('suspense:off');assert.equal(run('suspense'),false);app=boot();run=app.run;assert.equal(run('suspense'),false,'Suspense setting is remembered');app.click('suspense:on');
-console.log('Passed: no popups; attack choice survives other screens; suspense names the real result; every exploration card and bag development has its own readout; setting remembered.');
+console.log('Passed: no popups; attack choice survives other screens; suspense names the real result; every exploration card, event and bag development has its own readout; setting remembered.');
 
 // Home readouts show the real game, and flatline when the Queen dies.
 run("s=fresh(3);s.log=[{text:'<b>x</b>',time:''}]");
