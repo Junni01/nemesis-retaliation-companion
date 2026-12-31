@@ -24,10 +24,8 @@ button,
 summary,
 .row,
 .value,
-.tile small,
 .hero small,
 .step-number,
-.noise-main,
 #alert,
 #save {
   font-family: var(--mono);
@@ -55,7 +53,6 @@ h3 {
 .micro {
   font-family: var(--mono);
 }
-.tile small,
 .hero small {
   text-transform: none;
 }
@@ -95,7 +92,6 @@ button:active * {
   outline-offset: 3px;
 }
 .panel,
-.tile,
 .movement-step,
 .exploration-vector {
   border-color: var(--edge);
@@ -119,17 +115,6 @@ button:active * {
   width: 1px;
   height: 1px;
   overflow: hidden;
-}
-.tile-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  width: 100%;
-}
-.tile-number {
-  font-size: 15px;
-  color: var(--glow);
-  line-height: 1;
 }
 .hero b::before {
   content: '> ';
@@ -193,37 +178,6 @@ button:active * {
 body.alert {
   --edge: var(--red);
 }
-.noise-roll-heading {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 4px 18px;
-}
-.noise-roll-heading .tracker {
-  margin-left: auto;
-  width: 150px;
-  flex-shrink: 0;
-}
-.tracker {
-  fill: none;
-  stroke-width: 1.5;
-}
-.tracker-grid {
-  stroke: var(--line);
-}
-.tracker-ping {
-  stroke: var(--glow);
-  stroke-width: 3;
-  opacity: 0;
-  transform-origin: 100px 102px;
-}
-.tracker-contact rect {
-  fill: var(--glow);
-}
-.tracker-contact text {
-  fill: #0b120e;
-  font: 700 24px var(--mono);
-}
 @keyframes ping {
   from {
     transform: scale(0.05);
@@ -252,22 +206,8 @@ body.alert {
   button {
     font-size: 14px;
   }
-  .tile b {
-    font-size: 15px;
-  }
-  .tile small {
-    font-size: 12px;
-  }
   .step {
     font-size: 11px;
-  }
-  .noise-roll-heading .tracker {
-    width: 112px;
-  }
-}
-@media (min-width: 1100px) and (orientation: landscape) {
-  .home-actions .tile b {
-    font-size: 18px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -277,7 +217,6 @@ body.alert {
 }
 /* Bad news is red: a Hazard, Intruders appearing, and attacks that hit. */
 .value.danger,
-.value.danger ~ .tracker,
 .noise-token-effect.danger,
 .attack-branch.danger {
   --glow: var(--red);

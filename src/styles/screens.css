@@ -3,20 +3,6 @@ body.panel-open #view,
 body.panel-open #stage {
   display: none;
 }
-.interrupt-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 18px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--edge);
-}
-.interrupt-bar button {
-  font-size: 13px;
-  padding: 8px 12px;
-  min-height: 44px;
-}
 #procedure-dialog,
 #view.interrupt {
   width: 100%;
@@ -52,7 +38,6 @@ body.panel-open #stage {
   width: 26px;
   height: 26px;
 }
-.interrupt-bar,
 #view > h1,
 #view > .micro,
 #view > .note:first-child,
@@ -71,68 +56,9 @@ body.panel-open #stage {
   overflow: hidden;
   clip-path: inset(50%);
 }
-.tile:disabled {
-  opacity: 0.6;
-}
-.tile:disabled .tile-icon,
-.tile:disabled b {
-  color: var(--muted);
-}
 .side-menu .menu-body > .menu-session:first-child {
   margin: 0 0 22px;
 }
-.home-actions > .primary {
-  margin-bottom: 12px;
-}
-.home-status {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  min-height: 48px;
-  margin: 0 60px 12px 0;
-  font: 14px var(--mono);
-  color: var(--muted);
-}
-.home-status b {
-  color: var(--glow);
-  font-size: 18px;
-}
-.home-status .dead {
-  color: var(--red);
-}
 @media (min-width: 800px) {
-  .home-status {
-    visibility: hidden;
-  }
   /* Room for the longest line in one row, also with the wider iPad font. */
-  .home-actions .tile {
-    padding: 20px 14px 20px 16px;
-  }
-  .home-actions .tile small {
-    font-size: 12px;
-    letter-spacing: -0.3px;
-  }
-}
-@media (min-width: 1100px) and (orientation: landscape) {
-  .home-status {
-    display: none;
-  }
-  .home-round {
-    margin-top: 0 !important;
-  }
-  .home-actions .grid {
-    margin-top: 0;
-  }
-  .home-actions .tile {
-    min-height: clamp(142px, 21vh, 230px);
-  }
-  .home-round .hero {
-    width: calc(100% - 64px);
-    min-height: 100px;
-    padding: 20px 16px !important;
-  }
-  .home-round .hero small {
-    font-size: 11px;
-    white-space: nowrap;
-  }
 }

@@ -1,0 +1,485 @@
+/* The tabs at the bottom choose the view above them. */
+:root {
+  --tabs: 0px;
+}
+body.tabbed {
+  --tabs: calc(62px + env(safe-area-inset-bottom));
+}
+body.tabbed main {
+  padding-bottom: calc(var(--tabs) + 20px);
+}
+body.tabbed.fx main {
+  padding-bottom: calc(var(--tabs) + 20px + var(--bezel, 0px));
+}
+#tabs {
+  display: none;
+  position: fixed;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--tabs);
+  padding-bottom: env(safe-area-inset-bottom);
+  background: #0b120e;
+  border-top: 1px solid var(--edge);
+}
+.tabbed #tabs {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+.tabbed.panel-open #tabs,
+.panel-open #status {
+  display: none;
+}
+#tabs button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-width: 0;
+  min-height: 0;
+  padding: 4px 0;
+  border: 0;
+  border-top: 3px solid transparent;
+  background: none;
+  color: var(--muted);
+  font-size: clamp(9px, 2.7vw, 13px);
+  letter-spacing: -0.2px;
+  line-height: 1.2;
+}
+#tabs .tile-icon {
+  width: 25px;
+  height: 25px;
+  color: inherit;
+}
+#tabs [aria-current] {
+  background: var(--glow);
+  color: #0b120e;
+}
+#tabs [aria-current] .tile-icon {
+  filter: none;
+}
+.tab-full {
+  display: none;
+}
+/* Something in this tab is not finished. */
+.tab-open {
+  position: absolute;
+  top: 5px;
+  left: calc(50% + 13px);
+  width: 9px;
+  height: 9px;
+  background: var(--amber);
+}
+.home-status {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  height: 48px;
+  margin: 0 60px 10px 0;
+  font: 14px var(--mono);
+  color: var(--muted);
+}
+.home-status b {
+  color: var(--glow);
+  font-size: 18px;
+}
+.home-status .dead {
+  color: var(--red);
+}
+/* The Queen's health must not give a reveal away. */
+.staged #status {
+  visibility: hidden;
+}
+.home-round {
+  margin-top: 0 !important;
+}
+.resume {
+  margin-bottom: 14px;
+}
+/* A view: the picture, and what to do about it. The build-up uses the same places. */
+.console {
+  display: grid;
+  gap: 16px;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+}
+.console-picture {
+  display: grid;
+  place-items: center;
+  height: min(84vw, 33dvh, 460px);
+  --tone: var(--glow);
+}
+.console-picture > svg {
+  width: min(100%, 560px);
+  height: 100%;
+  fill: none;
+  stroke-width: 2;
+}
+.console-picture > .vitals {
+  height: 60%;
+}
+.console-side {
+  min-width: 0;
+}
+.console-side h1 {
+  margin: 0 0 6px;
+}
+.console-side h1.danger {
+  color: var(--red);
+  text-shadow: 0 0 14px #ff7a6299;
+}
+.console-side h1 + p {
+  margin: 0 0 14px;
+}
+.console-side > .actions > .primary {
+  flex: 1 1 auto;
+  min-height: 60px;
+  font-size: 17px;
+}
+.choices {
+  display: grid;
+  gap: 10px;
+}
+.choice {
+  display: block;
+  padding: 11px 14px;
+  text-align: left;
+}
+.choice b {
+  display: block;
+  color: var(--glow);
+  font-size: 17px;
+}
+.choice small {
+  display: block;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.35;
+  text-transform: none;
+}
+button.choice:active *,
+button.choice:hover:active * {
+  color: #0b120e;
+}
+.stage .console {
+  margin-bottom: auto;
+}
+.stage .console-side {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+.stage .console-side .stage-answer {
+  font-size: clamp(32px, 8vw, 56px);
+}
+/* The motion tracker. */
+.radar {
+  position: relative;
+  height: 100%;
+  aspect-ratio: 1;
+}
+.radar.alarm,
+.stage-answered.danger .radar {
+  --tone: var(--red);
+}
+.radar svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--tone);
+  stroke-width: 1.5;
+}
+.radar-sweep {
+  position: absolute;
+  inset: 3.3%;
+  border-radius: 50% !important;
+  background: conic-gradient(#0000 0 68%, var(--tone));
+  opacity: 0.38;
+  animation: sweep 4s linear infinite;
+  animation-delay: var(--at);
+}
+.stage .radar-sweep {
+  opacity: 0.6;
+  animation-duration: 1.5s;
+}
+.radar-grid {
+  opacity: 0.38;
+}
+.radar .radar-ping {
+  stroke-width: 2.5;
+  transform-origin: 120px 120px;
+  animation: ping 3s ease-out infinite;
+  animation-delay: var(--at);
+}
+.stage .radar .radar-ping {
+  animation-duration: 1.5s;
+}
+.radar-room {
+  fill: #143222;
+  stroke-width: 2.5;
+}
+.radar-alarm {
+  fill: var(--red);
+  stroke: var(--red);
+  animation: alarm 1s ease-in-out infinite;
+}
+.corridor-floor {
+  fill: #143222e6;
+  stroke: none;
+}
+.radar-corridor > path + path {
+  stroke-width: 2.5;
+}
+.radar-corridor rect {
+  fill: var(--tone);
+  stroke: none;
+}
+.radar-corridor text {
+  fill: #0b120e;
+  stroke: none;
+  font: 700 23px var(--mono);
+}
+.radar-marker {
+  color: var(--amber);
+  stroke: var(--amber);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+.stage:not(.stage-answered) .radar-secret {
+  visibility: hidden;
+}
+.blip {
+  visibility: hidden;
+  stroke: none;
+}
+.blip.on {
+  visibility: visible;
+}
+.pip {
+  fill: var(--red);
+}
+.pip-glow {
+  fill: var(--red);
+  opacity: 0.3;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pip 1.1s ease-in-out infinite;
+}
+/* They wait in the corridor: restless, but they come no closer. */
+.blip:not(.drop):not(.queen).on {
+  animation: lurk 2.6s ease-in-out calc(var(--i) * -0.7s) infinite;
+}
+.blip.queen {
+  stroke: var(--red);
+  stroke-width: 9;
+  animation: alarm 0.9s ease-in-out infinite;
+}
+/* From the ceiling: it falls towards the screen and lands in the room. */
+.drop .pip {
+  transform-origin: 120px 120px;
+  animation: drop 0.4s cubic-bezier(0.6, 0, 1, 0.6) backwards;
+}
+.drop-ring {
+  stroke: var(--red);
+  stroke-width: 4;
+  transform-origin: 120px 120px;
+  animation: ping 1.2s ease-out 0.38s infinite backwards;
+}
+.console-picture .drop .pip {
+  fill: #fff0ed;
+}
+/* The view already shows them: only the build-up lets them fall. */
+#view .drop .pip {
+  animation: none;
+}
+.hex-map path {
+  stroke: var(--glow);
+}
+.hex-map .here {
+  fill: #1d4a30;
+  stroke-width: 3;
+}
+.hex-map .unknown {
+  stroke-dasharray: 5 6;
+  opacity: 0.3;
+  animation: unknown 3.6s ease-in-out infinite;
+}
+.hex-map .unknown:nth-child(2) {
+  animation-delay: 0.6s;
+}
+.hex-map .unknown:nth-child(3) {
+  animation-delay: 1.2s;
+}
+.hex-map .unknown:nth-child(4) {
+  animation-delay: 1.8s;
+}
+.hex-map .unknown:nth-child(5) {
+  animation-delay: 2.4s;
+}
+.hex-map .unknown:nth-child(6) {
+  animation-delay: 3s;
+}
+#view .stage-claws path {
+  opacity: 0.35;
+  animation-duration: 2.4s;
+}
+.console-picture > .vitals {
+  fill: none;
+  stroke: var(--glow);
+}
+.console-picture > .vitals.flat {
+  stroke: var(--red);
+}
+.console-picture .vitals path {
+  vector-effect: non-scaling-stroke;
+  opacity: 0.4;
+}
+.console-picture .vitals .vitals-pulse {
+  opacity: 1;
+  stroke-width: 3;
+  stroke-dasharray: 14 86;
+  animation: vitals 3.2s linear infinite;
+}
+/* The radar stays put while the instructions arrive next to it. */
+#view.reveal > .console {
+  animation: none;
+}
+#view.enter:has(> .console) {
+  animation: none;
+}
+#view.enter > .console > .console-side {
+  animation: enter 0.22s ease-out;
+}
+#view.reveal .console-side > * {
+  animation: drawn 0.3s steps(8) 0.1s backwards;
+}
+#view.reveal .console-side > :nth-child(n + 3) {
+  animation-delay: 0.35s;
+}
+#view.reveal .console-side > :nth-child(n + 4) {
+  animation-delay: 0.6s;
+}
+@keyframes sweep {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@keyframes alarm {
+  50% {
+    opacity: 0.35;
+  }
+}
+@keyframes pip {
+  50% {
+    transform: scale(1.7);
+    opacity: 0.1;
+  }
+}
+@keyframes lurk {
+  30% {
+    transform: translate(3px, -3px);
+  }
+  65% {
+    transform: translate(-3px, 2px);
+  }
+}
+@keyframes drop {
+  from {
+    transform: scale(9);
+    opacity: 0;
+  }
+}
+@keyframes unknown {
+  30% {
+    opacity: 0.9;
+  }
+}
+@media (min-width: 800px) {
+  body.tabbed {
+    --tabs: calc(80px + env(safe-area-inset-bottom));
+  }
+  .fx #tabs {
+    left: calc(var(--bezel) + 1px);
+    right: calc(var(--bezel) + 1px);
+    bottom: var(--bezel);
+    padding: 0 26px;
+  }
+  .tab-short {
+    display: none;
+  }
+  .tab-full {
+    display: inline;
+  }
+  #tabs button {
+    font-size: 12px;
+    letter-spacing: -0.6px;
+    white-space: nowrap;
+  }
+  #tabs .tile-icon {
+    width: 32px;
+    height: 32px;
+  }
+  .home-status {
+    font-size: 16px;
+  }
+  .console-picture {
+    height: min(84vw, 38dvh, 460px);
+  }
+  .console {
+    gap: 28px;
+  }
+  .console-side h1 {
+    font-size: 40px;
+  }
+}
+@media (min-width: 1100px) and (orientation: landscape) {
+  .console {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 48px;
+    max-width: none;
+    align-items: start;
+  }
+  .console-picture {
+    position: sticky;
+    top: 24px;
+    height: min(46vw, 66dvh);
+  }
+  .tab-full {
+    font-size: 14px;
+  }
+  #view.interrupt:has(> .console) {
+    max-width: none;
+  }
+  .home-round {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+  }
+}
+body:not(.fx) .console-picture *,
+body:not(.fx) .stage .radar * {
+  animation: none !important;
+}
+body:not(.fx) .radar-ping,
+body:not(.fx) .radar-sweep {
+  opacity: 0.2;
+}
+@media (prefers-reduced-motion: reduce) {
+  .console-picture *,
+  #view .console-side,
+  #view .console-side > * {
+    animation: none !important;
+  }
+  .radar .radar-ping {
+    opacity: 0.2;
+  }
+}
+/* Room for the status line above and the tabs below the build-up. */
+body.tabbed {
+  --stage-chrome: calc(64px + var(--tabs));
+}

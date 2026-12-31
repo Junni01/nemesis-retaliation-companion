@@ -36,6 +36,7 @@ export function draw(kind: CardKind, type = '') {
     return;
   }
   if (s.result && !(kind === 'attack' && s.page === 'attack')) {
+    setMessage('Finish this first.');
     page('result');
     return;
   }

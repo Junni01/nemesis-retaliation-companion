@@ -1,4 +1,4 @@
-import type { CardKind, EndReason, Page, ReserveType } from './game/types';
+import type { CardKind, EndReason, Page, ReserveType, TabName } from './game/types';
 import { TOKENS } from './data/tokens';
 import {
   cancelAttack,
@@ -18,7 +18,7 @@ import { fresh, migrate, valid } from './game/saves';
 import { mutate, page, persist, s, setGame, setMessage, undoStack, unreadableSave } from './game/state';
 import { advanceRound, endGame, launchLander, moveLander, resolveLander, setAutodestruction } from './game/track';
 import { shuffle } from './game/util';
-import { revealing, setEffects, setSuspense, skipReveal } from './ui/effects';
+import { endReveal, revealing, setEffects, setSuspense, skipReveal } from './ui/effects';
 import { find } from './ui/html';
 import { closeAllPanels, closePanel, openPanel } from './ui/panels';
 import { render } from './ui/render';
@@ -27,6 +27,11 @@ globalThis.addEventListener?.(
   'click',
   (e) => {
     if (!revealing) return;
+    // The result is already on screen: only its entrance is left, so the tap counts.
+    if (!document.body.classList.contains('staged')) {
+      endReveal();
+      return;
+    }
     e.preventDefault();
     e.stopImmediatePropagation();
     skipReveal();
@@ -41,8 +46,15 @@ document.addEventListener('click', (e) => {
   setMessage('');
   if (a !== 'confirm' && a !== 'cancel') closeAllPanels();
   if (a === 'home') leaveAttackSelection();
+  // From a tab, an effect interrupts what is unfinished and returns to it afterwards.
+  if (s.page === 'home' && ['noise', 'token', 'manualhazard', 'attack', 'selectattacker'].includes(a))
+    s.page = s.result ? 'result' : s.phase === null ? 'home' : 'flow';
   if (['home', 'history', 'settings', 'result', 'examples'].includes(a)) page(a as Page);
-  else if (a === 'back')
+  else if (a === 'tab') {
+    leaveAttackSelection();
+    s.tab = k as TabName;
+    page(s.result?.tab === k ? 'result' : k === 'round' && s.phase !== null ? 'flow' : 'home');
+  } else if (a === 'back')
     page(s.attackSelection ? 'attack' : s.over ? 'gameover' : s.result ? 'result' : s.phase === null ? 'home' : 'flow');
   else if (a === 'undo') {
     if (undoStack.length) {
@@ -57,8 +69,10 @@ document.addEventListener('click', (e) => {
   else if (a === 'typedhazard') typedHazardAttack(k);
   else if (a === 'attack') openAttack();
   else if (a === 'cancelattack') cancelAttack();
-  else if (a === 'selectattacker') chooseAttacker(k);
-  else if (a === 'selectinline') chooseAttacker(k, true);
+  else if (a === 'selectattacker') {
+    if (!s.attackSelection) openAttack();
+    chooseAttacker(k);
+  } else if (a === 'selectinline') chooseAttacker(k, true);
   else if (a === 'confirmattack') confirmAttackSelection();
   else if (a === 'confirminline') {
     if (s.result?.selectInlineAttacker && s.result.inlineAttackType) inlineNoiseAttack(s.result.inlineAttackType);

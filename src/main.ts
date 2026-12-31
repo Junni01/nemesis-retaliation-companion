@@ -8,5 +8,6 @@ import './styles/screens.css';
 import './styles/stage.css';
 import './styles/events.css';
 import './styles/map.css';
+import './styles/console.css';
 import './offline';
 import './app';

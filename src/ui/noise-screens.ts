@@ -2,18 +2,19 @@ import type { GameState, Result } from '../game/types';
 import { TOKENS } from '../data/tokens';
 import { attackReveal, attackerChoices, larvaAttackReveal } from './attack-screens';
 import { button, escapeHtml } from './html';
+import { consoleHTML, contactsFor, radarHTML } from './radar';
 import { returnTitle, ruleReminders, targetingReminder } from './reminders';
 
-export function trackerHTML(value: any) {
-  return (
-    '<svg class="tracker" viewBox="0 0 200 108" aria-hidden="true"><g class="tracker-grid"><path d="M8 102a92 92 0 0 1 184 0Z"/><path d="M39 102a61 61 0 0 1 122 0M69 102a31 31 0 0 1 62 0M100 102V10M100 102 35 37M100 102l65-65"/></g><path class="tracker-ping" d="M8 102a92 92 0 0 1 184 0"/><g class="tracker-contact"><rect x="' +
-    (value === 'Hazard' ? 88 : 84) +
-    '" y="32" width="' +
-    (value === 'Hazard' ? 24 : 32) +
-    '" height="30"/><text x="100" y="55" text-anchor="middle">' +
-    (value === 'Hazard' ? '!' : escapeHtml(value)) +
-    '</text></g></svg>'
-  );
+/** Keeps the Intruders on the radar, in the corridor that was rolled if there was a roll. */
+export function tokenRadar(r: Result, state: GameState, scanning = false) {
+  const contacts = contactsFor(r),
+    roll = state.resolutionStack.at(-1)?.result;
+  return radarHTML({
+    contacts,
+    scanning,
+    corridor: contacts.where === 'room' ? undefined : (roll?.kind === 'noise' && roll.value) || '',
+    alarm: contacts.where === 'room' && (scanning || contacts.count > 0),
+  });
 }
 
 export function noiseTokenReveal(r: Result, state: GameState) {
@@ -188,45 +189,40 @@ export function inlineNoiseReveal(r: Result, state: GameState) {
   return h + '<div class="actions">' + button('Noise resolved · Return', 'done', 'primary') + '</div>';
 }
 
-export function noiseRollReveal(r: Result, state: GameState) {
-  let h =
-    '<div class="noise-roll-content"><div class="noise-roll-heading"><h1>Noise roll</h1><div class="value">' +
-    escapeHtml(r.value) +
-    '</div>' +
-    trackerHTML(r.value) +
-    '</div><p class="noise-intro">For each adjacent corridor numbered <strong>' +
-    escapeHtml(r.value) +
-    '</strong>, in this order. No match: nothing happens.</p><div class="noise-corridor-steps">';
-  h +=
-    '<section class="noise-corridor-step"><h2>1. Intruders in the corridor</h2><p class="noise-main">Move the largest Intruder into your room. The others stay.</p><p>It attacks the Character who rolled or, if that is not possible, the first in turn order in that room. Discard 1 Secure token there to prevent it: draw no card. Larvae use their special attack.</p><div class="actions">' +
-    button('Resolve Intruder attack', 'attack', 'primary') +
-    '</div></section>';
-  h +=
-    '<section class="noise-corridor-step"><h2>2. Noise marker in the corridor</h2><p class="noise-main">Remove the marker and draw from the bag.</p><div class="actions">' +
-    button('Draw from bag', 'token:Noise marker', 'primary') +
-    '</div><p>Placed Intruders stay in the corridor and do not attack.</p></section>';
-  h +=
-    '<section class="noise-corridor-step"><h2>3. Empty corridor without Noise</h2><p class="noise-main">Place 1 Noise marker.</p><p>Only if there was no marker and no Intruders remain. Do not replace a marker resolved in step 2.</p></section></div><div class="actions">' +
-    button('Done', 'done', 'primary') +
-    '</div></div>';
-  return h;
+export function noiseRollReveal(r: Result, _state: GameState) {
+  const corridor = 'corridor ' + escapeHtml(r.value),
+    choice = (title: string, text: string, action: string) =>
+      '<button class="choice" data-a="' + action + '"><b>' + title + '</b><small>' + text + '</small></button>';
+  return consoleHTML(
+    radarHTML({ corridor: r.value }),
+    '<h1>Corridor ' +
+      escapeHtml(r.value) +
+      '</h1><p>What is in the adjacent ' +
+      corridor +
+      '?</p><div class="choices">' +
+      choice('Intruders', 'The largest moves into your room and attacks. The others stay.', 'attack') +
+      choice('Noise marker', 'Remove it and draw from the bag.', 'token:Noise marker') +
+      choice('Nothing', 'Place 1 Noise marker. Also when no Intruders are left.', 'done') +
+      '</div><div class="actions">' +
+      button('No ' + corridor + ' here · Done', 'done') +
+      '</div><details class="exploration-rules"><summary>Rules reminder</summary><p>More than one ' +
+      corridor +
+      ': resolve those with Intruders first, then Noise markers, then empty ones.</p><p>The Intruder attacks the Character who rolled or, if that is not possible, the first in turn order in that room. Discard 1 Secure token there to prevent it: draw no card. Larvae use their special attack.</p><p>Intruders placed from the bag stay in the corridor and do not attack. Do not replace a Noise marker that you just resolved.</p></details>',
+  );
 }
 
-export function hazardRollReveal(r: Result, state: GameState) {
-  return (
-    '<div class="noise-roll-heading"><h1>Noise roll</h1><div class="value' +
-    (r.ignoreHazard ? '' : ' danger') +
-    '">Hazard</div>' +
-    trackerHTML('Hazard') +
-    '</div><p>' +
-    escapeHtml(
-      r.ignoreHazard
+export function hazardRollReveal(r: Result, _state: GameState) {
+  return consoleHTML(
+    radarHTML({ alarm: !r.ignoreHazard }),
+    '<h1' +
+      (r.ignoreHazard ? '' : ' class="danger"') +
+      '>Hazard</h1><p>' +
+      (r.ignoreHazard
         ? 'Hazard ignored by Perimeter Security Device.'
-        : 'Draw an Intruder token and resolve it in your room.',
-    ) +
-    '</p><div class="actions">' +
-    (r.ignoreHazard ? '' : button('Draw Hazard token', 'hazard', 'primary')) +
-    button('Done · Return', 'done') +
-    '</div>'
+        : 'Draw an Intruder token and resolve it in your room.') +
+      '</p><div class="actions">' +
+      (r.ignoreHazard ? '' : button('Draw from bag', 'hazard', 'primary')) +
+      button('Done · Return', 'done') +
+      '</div>',
   );
 }

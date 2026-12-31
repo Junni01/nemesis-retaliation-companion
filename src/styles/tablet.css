@@ -31,19 +31,6 @@
     max-width: 1290px;
     padding: 24px 32px 48px;
   }
-  .home-actions .grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
-  }
-  .home-actions .tile {
-    min-height: 168px;
-  }
-  .home-actions .tile em {
-    font-size: 32px;
-  }
-  .home-actions .tile b {
-    font-size: 21px;
-  }
   .home-round {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
@@ -75,18 +62,6 @@
   .exploration-content {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
-  #view.interrupt .noise-corridor-steps {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    align-items: stretch;
-  }
-  #view.interrupt .noise-corridor-step {
-    display: flex;
-    flex-direction: column;
-  }
-  #view.interrupt .noise-corridor-step .actions {
-    margin-top: auto;
-    padding-top: 10px;
-  }
   #view.interrupt .grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
@@ -96,27 +71,11 @@
   }
 }
 @media (min-width: 800px) and (min-height: 1100px) and (orientation: portrait) {
-  .home-actions .tile {
-    min-height: clamp(190px, 20vh, 270px);
-  }
   .home-round .hero {
     padding: 30px;
   }
 }
 @media (min-width: 1100px) and (orientation: landscape) {
-  .home-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 370px;
-    gap: 28px;
-    align-items: start;
-  }
-  .home-round {
-    grid-template-columns: 1fr;
-    margin-top: 12px;
-  }
-  .home-actions h1 {
-    margin-top: 4px;
-  }
   .event-layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 400px;

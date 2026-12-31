@@ -24,14 +24,12 @@ button {
   line-height: 1.35;
 }
 .panel,
-.tile,
 .hero,
 .secure-box,
 .movement-step,
 .event-effect,
 .entrance-effect,
 .exploration-vector,
-.noise-corridor-step,
 .targeting-reminder,
 .noise-token-effect,
 .attack-branch {
@@ -45,23 +43,6 @@ button {
 }
 #save:empty {
   display: none;
-}
-.tile {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: flex-start;
-}
-.tile b {
-  margin: auto 0 0;
-  padding-top: 14px;
-  line-height: 1.25;
-}
-.tile small {
-  font-size: 13px;
-  font-weight: 400;
-  line-height: 1.35;
-  margin-top: 4px;
 }
 .hero b {
   line-height: 1.25;
@@ -177,13 +158,6 @@ button {
   .grid {
     margin-top: 0;
   }
-  .tile {
-    min-height: 122px;
-    padding: 14px;
-  }
-  .tile b {
-    font-size: 17px;
-  }
   .hero {
     margin-top: 14px;
     padding: 18px;
@@ -262,16 +236,6 @@ button {
   }
 }
 @media (min-width: 800px) {
-  .home-actions .tile {
-    padding: 20px;
-  }
-  .home-actions .tile em {
-    display: none;
-  }
-  .home-actions .tile-icon {
-    width: 42px;
-    height: 42px;
-  }
   .home-round {
     grid-template-columns: 1fr;
   }

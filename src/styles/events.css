@@ -122,10 +122,18 @@ body:not(.fx) .event-title:not(.known) {
 }
 /* 4. Contacts close in. */
 .event-contacts .tracker-grid {
+  stroke: var(--line);
   stroke-width: 1;
 }
 .event-contacts .stage-ping {
+  stroke: var(--tone);
   stroke-width: 2;
+  transform-origin: 100px 102px;
+  opacity: 0;
+  animation: ping 1s ease-out infinite;
+}
+.event-contacts .stage-ping.late {
+  animation-delay: 0.5s;
 }
 .contact {
   fill: var(--red);

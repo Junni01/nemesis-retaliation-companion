@@ -5,7 +5,7 @@ import { TOKENS } from '../data/tokens';
 import { s } from '../game/state';
 import { button, escapeHtml } from './html';
 
-// iPad home readouts. Everything shown is real game data; the phone keeps it in the menu.
+// iPad readouts on the Round tab. Everything shown is real game data; the phone keeps it in the menu.
 export function vitalsPath(level: number) {
   let d = 'M0 30';
   for (let i = 0; i < 5; i++) {
@@ -42,7 +42,7 @@ export function vitalsPath(level: number) {
   return d + ' H300';
 }
 
-/** Phones have no room for the readouts, so the round and the Queen are in one line at the top. */
+/** The round and the Queen, in one line above every tab. */
 export function homeStatusHTML(s: GameState) {
   const queen = s.decks.queen.length;
   return (

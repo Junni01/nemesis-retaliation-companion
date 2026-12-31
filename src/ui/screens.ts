@@ -2,29 +2,25 @@ import type { GameState } from '../game/types';
 import { CATALOG, MANUAL_EXAMPLES } from '../data/catalog';
 import { LAST_ROUND, PHASES } from '../game/constants';
 import { message, unreadable, unreadableSave } from '../game/state';
-import { attackReveal, attackerChoices, larvaAttackReveal } from './attack-screens';
+import { attackReveal, larvaAttackReveal } from './attack-screens';
 import { bagDevelopmentReveal, eventReveal, explorationReveal, queenHealthReveal } from './card-screens';
 import { explorationDiagram } from './diagram';
 import { effects, suspense } from './effects';
-import { button, escapeHtml, icon } from './html';
+import { button, escapeHtml } from './html';
 import {
   hazardRollReveal,
   hazardTokenReveal,
   inlineNoiseReveal,
   noiseRollReveal,
   noiseTokenReveal,
+  tokenRadar,
 } from './noise-screens';
-import { bag, homeStatusHTML, telemetryHTML } from './readouts';
+import { consoleHTML } from './radar';
+import { bag } from './readouts';
 import { setupHTML } from './reference-screens';
-import {
-  attackModifiers,
-  attackPrevention,
-  componentSource,
-  returnTitle,
-  ruleReminders,
-  targetingReminder,
-} from './reminders';
-import { gameOverHTML, landerHTML, roundTrackHTML } from './round-track';
+import { attackModifiers, componentSource, returnTitle, ruleReminders } from './reminders';
+import { gameOverHTML, landerHTML } from './round-track';
+import { attackHTML, tabHTML } from './tabs';
 
 export function screenHTML(s: GameState) {
   if (s.page === 'queendraw') s = { ...s, page: 'home' };
@@ -44,59 +40,12 @@ export function screenHTML(s: GameState) {
       '</div><div class="actions">' +
       button('Import a saved game', 'import') +
       '</div></section>';
-  else if (s.page === 'home') {
-    html +=
-      '<div class="home-layout"><div class="home-actions"><h1 class="visually-hidden">Actions</h1>' + homeStatusHTML(s);
-    if (s.result) html += button('Resume unresolved draw', 'result', 'primary');
-    html += '<div class="grid">';
-    const queenDead = !s.decks.queen.length;
-    // Most used first. The small line says what each button does.
-    for (const [index, [name, title, desc, action]] of (
-      [
-        ['die', 'Noise roll', 'Roll for noise', 'noise'],
-        ['marker', 'Noise marker', 'Resolve a noise marker', 'token:Noise marker'],
-        ['attack', 'Intruder attack', 'Resolve attack', 'attack'],
-        ['explore', 'Exploration', 'Resolve an exploration card', 'draw:explore'],
-        ['queen', 'Queen health', queenDead ? 'The Queen is dead' : 'Resolve a queen health card', 'draw:queen'],
-        ['hazard', 'Hazard symbol', 'Resolve a hazard symbol', 'manualhazard'],
-      ] as const
-    ).entries())
-      html +=
-        '<button class="tile" data-a="' +
-        action +
-        '"' +
-        (name === 'queen' && queenDead ? ' disabled' : '') +
-        '><span class="tile-top">' +
-        icon(name) +
-        '<span class="tile-number" aria-hidden="true">0' +
-        (index + 1) +
-        '</span></span><b>' +
-        title +
-        '</b><small>' +
-        desc +
-        '</small></button>';
-    html += '</div>' + telemetryHTML(s) + '</div><div class="home-round">';
-    html += s.over
-      ? '<button class="hero" data-a="gameoverpage"><b>End of the game</b><small>Final checks and winners</small></button>'
-      : '<button class="hero" data-a="begin"><b>' +
-        (s.phase === null ? 'End round' : 'Resume round') +
-        '</b><small>Burning → Attacks → Event → Bag → Cleanup</small></button>' +
-        roundTrackHTML(s) +
-        '</div></div>';
-  }
+  else if (s.page === 'home')
+    html += (s.result ? button('Resume unresolved draw', 'result', 'primary resume') : '') + tabHTML(s);
   if (s.page === 'lander') html += landerHTML();
   if (s.page === 'gameover') html += gameOverHTML(s);
 
-  if (s.page === 'attack') {
-    html +=
-      '<h1>Who attacks?</h1>' +
-      attackerChoices(s.attackSelection?.type) +
-      '<p class="note">Attack prevented? Cancel: no card is drawn.</p><div class="actions">' +
-      button('Cancel · No card drawn', 'cancelattack') +
-      '</div>' +
-      targetingReminder(false) +
-      attackPrevention();
-  }
+  if (s.page === 'attack') html += attackHTML(s);
   if (s.page === 'result') {
     let r = s.result;
     if (r?.kind === 'attack') {
@@ -149,9 +98,9 @@ export function screenHTML(s: GameState) {
     } else if (r.kind === 'noise' && r.value !== 'Hazard') {
       html += noiseRollReveal(r, s);
     } else if (r.kind === 'token' && r.type === 'Hazard') {
-      html += hazardTokenReveal(r, s);
+      html += consoleHTML(tokenRadar(r, s), hazardTokenReveal(r, s));
     } else if (r.kind === 'token' && r.type === 'Noise marker') {
-      html += noiseTokenReveal(r, s);
+      html += consoleHTML(tokenRadar(r, s), noiseTokenReveal(r, s));
     } else if (r.kind === 'attack') {
       html += attackReveal(r, s);
     } else if (r.kind === 'explore') {

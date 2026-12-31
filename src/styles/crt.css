@@ -81,18 +81,15 @@ body.fx {
 }
 body.fx h1,
 body.fx .value,
-body.fx .tile-number,
 body.fx .track-cells .now {
   text-shadow:
     0 0 14px #59e78899,
     0 0 2px #59e788;
 }
-body.fx .tile b,
 body.fx h2 {
   text-shadow: 0 0 9px #e2f5e755;
 }
-body.fx .tile-icon,
-body.fx .tracker-contact {
+body.fx .tile-icon {
   filter: drop-shadow(0 0 5px #59e78899);
 }
 body.fx .hero,
@@ -137,7 +134,6 @@ body.fx.alert #alert {
     padding-right: 44px;
     padding-bottom: 64px;
   }
-  .home-actions .tile,
   .home-round .round-track,
   .readout {
     --c: var(--glow);
@@ -154,15 +150,9 @@ body.fx.alert #alert {
       #0e1713d9;
     background-repeat: no-repeat;
   }
-  body.alert .home-actions .tile,
   body.alert .home-round .round-track,
   body.alert .readout {
     --c: var(--red);
-  }
-  .home-actions .tile-icon {
-    width: 54px;
-    height: 54px;
-    stroke-width: 1.2;
   }
   .telemetry {
     display: grid;
@@ -261,22 +251,7 @@ body.fx.alert #alert {
     color: #e2f5e7;
   }
 }
-@media (min-width: 800px) and (min-height: 1100px) and (orientation: portrait) {
-  .home-actions .tile {
-    min-height: clamp(150px, 14vh, 220px);
-  }
-  .home-actions .tile b {
-    font-size: 18px;
-  }
-}
 @media (min-width: 1100px) and (orientation: landscape) {
-  .home-actions .tile {
-    min-height: clamp(142px, 18vh, 210px);
-  }
-  .home-actions .tile-icon {
-    width: 48px;
-    height: 48px;
-  }
   .telemetry {
     gap: 12px;
     margin-top: 12px;

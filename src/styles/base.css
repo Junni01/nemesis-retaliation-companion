@@ -113,22 +113,6 @@ small {
   gap: 14px;
   margin-top: 16px;
 }
-.tile {
-  padding: 22px;
-  text-align: left;
-  min-height: 120px;
-}
-.tile b {
-  font-size: 19px;
-  display: block;
-  margin-bottom: 6px;
-}
-.tile em {
-  color: var(--glow);
-  font: 24px monospace;
-  display: block;
-  margin-bottom: 10px;
-}
 .hero {
   width: 100%;
   text-align: left;
@@ -227,9 +211,6 @@ nav button {
   .micro {
     font-size: 9px;
     letter-spacing: 1px;
-  }
-  .tile {
-    padding: 16px;
   }
 }
 .card-image {
@@ -766,35 +747,6 @@ nav button {
 .exploration-effects .entrance-effect {
   margin-top: 0;
 }
-.noise-corridor-steps {
-  display: grid;
-  gap: 18px;
-}
-.noise-corridor-step {
-  padding: 22px;
-  border: 1px solid var(--line);
-  border-left: 4px solid var(--glow);
-  border-radius: 6px;
-  background: #13231b;
-}
-.noise-corridor-step h2 {
-  font-size: 20px;
-  margin: 0 0 14px;
-  color: var(--glow);
-}
-.noise-corridor-step .noise-main {
-  font-size: 21px;
-  font-weight: 650;
-  color: #e2f5e7;
-  line-height: 1.5;
-}
-.noise-corridor-step p {
-  font-size: 15px;
-}
-.noise-intro {
-  font-size: 18px;
-  color: #cbeed4;
-}
 .queen-rule {
   padding: 18px 22px;
   border: 1px solid var(--line);
@@ -911,50 +863,6 @@ select:focus-visible {
   outline-offset: 4px;
 }
 /* Keep corridor instructions compact without shrinking touch targets. */
-#view.interrupt .noise-roll-heading {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  margin-bottom: 8px;
-}
-#view.interrupt .noise-roll-heading h1 {
-  margin: 0;
-  font-size: 25px;
-}
-#view.interrupt .noise-roll-heading .value {
-  margin: 0;
-  font-size: 44px;
-  line-height: 1.1;
-}
-#view.interrupt .noise-roll-content .noise-intro {
-  margin: 0 0 14px;
-}
-#view.interrupt .noise-corridor-steps {
-  gap: 10px;
-}
-#view.interrupt .noise-corridor-step {
-  padding: 12px 14px;
-}
-#view.interrupt .noise-corridor-step h2 {
-  font-size: 17px;
-  margin: 0 0 6px;
-}
-#view.interrupt .noise-corridor-step p {
-  margin: 6px 0;
-  font-size: 14px;
-  line-height: 1.45;
-}
-#view.interrupt .noise-corridor-step .noise-main {
-  font-size: 17px;
-  line-height: 1.4;
-}
-#view.interrupt .noise-roll-content .actions {
-  margin-top: 10px;
-}
-#view.interrupt .noise-roll-content button {
-  padding: 10px 14px;
-  min-height: 44px;
-}
 
 .layout {
   grid-template-columns: minmax(0, 1fr);
@@ -1009,12 +917,6 @@ select:focus-visible {
   }
   .grid {
     gap: 10px;
-  }
-  .tile b {
-    font-size: 17px;
-  }
-  .tile {
-    min-height: 106px;
   }
 }
 

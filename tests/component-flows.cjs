@@ -265,7 +265,7 @@ app.click('back');assert.equal(run('s.page'),'attack');app.click('home');
 assert.deepEqual([run('s.page'),run('!!s.attackSelection'),run('!!s.noiseDialog'),run('s.decks.attack.length')],['home',false,false,20]);
 // Suspense names what was really drawn, for every kind of reveal.
 run(`s=fresh(3);undoStack=[];rollNoise();`);let scene=JSON.parse(run("JSON.stringify(sceneFor('noise',s))"));
-assert.equal(scene.answer,run("s.result.value==='Hazard'?'Hazard':'Noise '+s.result.value"));
+assert.equal(scene.answer,run("s.result.value==='Hazard'?'Hazard':'Corridor '+s.result.value"));
 for(const kind of ['attack','queen']){run(`s=fresh(3);undoStack=[];draw('${kind}','${kind==='attack'?'Drone':''}')`);scene=JSON.parse(run(`JSON.stringify(sceneFor('${kind}',s))`));assert(scene.answer&&scene.wait<3000,kind);if(kind==='attack')assert.equal(scene.answer,run('s.result.title'))}
 const reports={
 0:'Room type: A/B/C|Corridors found: 2|Lockdown: close all doors|Warning: Hazard',
@@ -294,9 +294,9 @@ scene=JSON.parse(run("JSON.stringify(sceneFor('event',s))"));const title=run('s.
 const [picture,...lines]=(!alive&&deadQueenReports[title]||eventReports[title]).split('|');assert.equal(scene.event.picture,picture);assert.equal(scene.readout.map(l=>l.text).join('|'),['Receiving...',...lines].join('|'));
 assert(scene.wait+scene.hold<=4500&&scene.wait>scene.readout.at(-1).end,title+' time '+(scene.wait+scene.hold));
 const shownScene=run("sceneHTML(sceneFor('event',s))");assert(!/undefined|NaN/.test(shownScene)&&!shownScene.includes(title.replace('&','&amp;')),'The name comes last')}
-const queenTile=()=>run("s.page='home';screenHTML(s)").match(/<button class="tile" data-a="draw:queen".*?<\/button>/s)[0];
-run('s=fresh(3);undoStack=[]');assert(queenTile().includes('Resolve a queen health card')&&!queenTile().includes('disabled'));
-run('s.discards.queen.push(...s.decks.queen);s.decks.queen=[]');assert(queenTile().includes('The Queen is dead')&&queenTile().includes(' disabled')&&!queenTile().includes('Resolve a'),'Dead Queen tile');
+const queenTab=()=>run("s.page='home';s.tab='queen';screenHTML(s)");
+run('s=fresh(3);undoStack=[]');assert(queenTab().includes('Resolve a queen health card')&&queenTab().includes('data-a="draw:queen"'));
+run('s.discards.queen.push(...s.decks.queen);s.decks.queen=[]');assert(queenTab().includes('The Queen is dead')&&!queenTab().includes('data-a="draw:queen"')&&!queenTab().includes('Resolve a'),'Dead Queen tab');
 for(const [type,alive,reserve,report,growth] of [
 ['Blank',true,9,'No life signs|2 Adults join the hive|Hive size: N',2],
 ['Larva',true,9,'Larva maturing|2 Drones join the hive|Hive size: N',1],
@@ -310,7 +310,38 @@ for(const [type,alive,reserve,report,growth] of [
 run(`s=fresh(3);undoStack=[];if(!${alive}){s.discards.queen.push(...s.decks.queen);s.decks.queen=[]}{const id=Object.keys(TOKENS).find(id=>TOKENS[id].type==='${type}');for(const k in s.reserve)s.reserve[k]=s.reserve[k].filter(x=>x!==id);s.bag=[id,...s.bag.filter(x=>x!==id)];for(const k of ['Adult','Drone'])if(${reserve}<2)s.reserve[k].length=${reserve}}Math.random=()=>0;globalThis.sizeBefore=s.bag.length;resolveToken('Bag development')`);
 scene=JSON.parse(run("JSON.stringify(sceneFor('development',s))"));const size=run('s.bag.length'),before=run('sizeBefore');
 assert.equal(scene.readout.map(l=>l.text).join('|'),'Scanning the nest...|'+report.replace(/size: N$/,'size: '+size));assert.equal(size-before,growth,type);assert.equal(scene.nest.eggs,before);assert.equal(scene.nest.eggs+scene.nest.added-(scene.nest.returns?0:1),size);assert(scene.nest.drawn<before&&scene.wait+scene.hold<=6500,'Nest time '+(scene.wait+scene.hold))}
-run(`s=fresh(3);resolveToken('Hazard')`);scene=JSON.parse(run("JSON.stringify(sceneFor('token',s))"));assert.equal(scene.answer,run('TOKENS[s.result.tokenId].type'));
+// The radar shows as many contacts as the token places: in the corridor, or dropping into the room.
+for(const [id,mode,alive,answer,contacts,where] of [
+['blank-0','Noise marker',true,'No contact',0],['larva-0','Noise marker',true,'One larva',1],['adult-0','Noise marker',true,'Two aliens',2],['adult-6','Noise marker',true,'Three aliens',3],['adult-12','Noise marker',true,'Four aliens',4],
+['drone-0','Noise marker',true,'Two aliens',2],['drone-2','Noise marker',true,'Three aliens',3],['drone-6','Noise marker',true,'Four aliens',4],['queen-0','Noise marker',true,'The Queen',1,'queen'],['queen-0','Noise marker',false,'One alien',1],
+['blank-0','Hazard',true,'No contact',0],['adult-12','Hazard',true,'Adult',1,'drop'],['drone-6','Hazard',true,'Drone',1,'drop'],['larva-0','Hazard',true,'Larva',1,'drop'],['queen-0','Hazard',true,'The Queen',1,'queen'],['queen-0','Hazard',false,'Drone',1,'drop']]){
+run(`s=fresh(3);undoStack=[];if(!${alive}){s.discards.queen.push(...s.decks.queen);s.decks.queen=[]}for(const k in s.reserve)s.reserve[k]=s.reserve[k].filter(x=>x!=='${id}');s.bag=['${id}',...s.bag.filter(x=>x!=='${id}')];Math.random=()=>0;resolveToken('${mode}');normalizeQueenInstructions(s)`);
+scene=JSON.parse(run("JSON.stringify(sceneFor('token',s))"));const label=[id,mode,alive].join(' '),view=run('screenHTML(s)');
+assert.equal(scene.answer,answer,label);assert.equal(scene.radar.contacts.length,contacts,label);assert.equal(scene.tone,contacts?'danger':'calm',label);assert(scene.wait<=4500,label+' '+scene.wait);
+for(const [picture,name] of [[scene.radar.picture,'blip'],[view,'blip on']]){assert.equal(picture.split('data-contact').length-1,contacts,label);if(contacts)assert(picture.includes('class="'+name+(where?' '+where:'')+'"'),label)}
+assert.equal(scene.radar.picture.includes('radar-corridor'),mode==='Noise marker',label)}
+run("s=fresh(3);undoStack=[];Math.random=()=>.35;rollNoise()");let rolled=run("sceneHTML(sceneFor('noise',s))");
+assert(rolled.includes('radar-corridor radar-secret')&&rolled.includes('Scanning sector')&&!rolled.includes('Corridor 3'),'The corridor stays hidden until the answer');
+assert(run('screenHTML(s)').includes('What is in the adjacent corridor 3?'));
+// Tabs: each action has its own view, and an unfinished result waits in the tab where it was drawn.
+run('s=fresh(3);undoStack=[];s.log=[];render()');
+const lit=()=>run("document.querySelector('#tabs').innerHTML").match(/data-a="tab:(\w+)"[^>]*aria-current/)[1],waiting=()=>[...run("document.querySelector('#tabs').innerHTML").matchAll(/data-a="tab:(\w+)"[^>]*unfinished/g)].map(m=>m[1]).join();
+assert.equal(lit(),'noise');
+for(const [tab,action] of [['marker','token:Noise marker'],['attack','selectattacker:Adult'],['explore','draw:explore'],['queen','draw:queen'],['hazard','manualhazard'],['round','begin'],['noise','noise']]){app.click('tab:'+tab);assert.equal(lit(),tab);assert(run('screenHTML(s)').includes('data-a="'+action+'"'),tab);assert.equal(run('undoStack.length'),0,'Tabs change nothing')}
+app.click('noise');assert.deepEqual([run('s.page'),lit(),waiting()],['result','noise','']);
+app.click('tab:queen');assert.deepEqual([run('s.page'),lit(),waiting()],['home','queen','noise']);
+app.click('tab:noise');assert.deepEqual([run('s.page'),waiting()],['result',''],'The roll is still there');
+app.click('token:Noise marker');assert.deepEqual([run('s.result.kind'),lit()],['token','noise']);assert(run('screenHTML(s)').includes('>3</text>'),'The rolled corridor stays on the radar');
+app.click('done');app.click('tab:attack');app.click('selectattacker:Drone');assert.deepEqual([run('s.page'),run('s.attackSelection.type'),lit()],['attack','Drone','attack']);
+app.click('confirmattack');assert.deepEqual([run('s.result.kind'),lit()],['attack','attack']);assert(run('valid(s)'));
+app.click('done');assert.deepEqual([run('s.result.kind'),run('s.page'),lit()],['noise','result','noise'],'Back to the interrupted roll');
+app.click('done');assert.deepEqual([run('s.page'),run('s.result'),run('!!s.noiseDialog')],['home',null,false]);
+app.click('begin');app.click('next');app.click('next');app.click('draw:event');assert.deepEqual([run('s.result.kind'),lit()],['event','round']);
+app.click('tab:noise');assert.equal(waiting(),'round');app.click('noise');app.click('done');assert.deepEqual([run('s.result.kind'),run('s.page'),lit()],['event','result','round'],'Noise for an Event returns to it');
+app.click('done');app.click('tab:hazard');assert.equal(waiting(),'round');app.click('tab:round');assert.equal(run('s.page'),'flow');
+app.click('tab:attack');app.click('tab:explore');assert(run('valid(s)'));
+app.click('settings');assert.equal(run("document.querySelector('#tabs').innerHTML"),'');app.click('back');assert.equal(lit(),'round');
+console.log('Passed: tabs open their view without changing the game; unfinished results wait in their tab; the radar matches every token.');
 app.click('settings');app.click('suspense:off');assert.equal(run('suspense'),false);app=boot();run=app.run;assert.equal(run('suspense'),false,'Suspense setting is remembered');app.click('suspense:on');
 console.log('Passed: no popups; attack choice survives other screens; suspense names the real result; every exploration card, event and bag development has its own readout; setting remembered.');
 

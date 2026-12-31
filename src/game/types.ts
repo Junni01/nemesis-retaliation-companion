@@ -7,6 +7,8 @@ export type Direction = 'E' | 'SE' | 'SW' | 'W' | 'NW' | 'NE';
 export type NoiseFace = (typeof NOISE_FACES)[number];
 /** Which effect a bag token is drawn for. */
 export type DrawMode = 'Noise marker' | 'Hazard' | 'Bag development';
+/** The action whose view is on screen. */
+export type TabName = 'noise' | 'marker' | 'attack' | 'explore' | 'queen' | 'hazard' | 'round';
 export type LanderStatus = 'track' | 'arriving' | 'landed' | 'destroyed' | 'launched';
 export type EndReason = 'time' | 'destroyed' | 'early';
 export type Page =
@@ -86,6 +88,8 @@ export interface Result {
   source?: string | null;
   manual?: boolean;
   image?: string | null;
+  /** The tab where it was rolled or drawn. */
+  tab?: TabName;
   // Cards
   cardId?: string;
   additionalDiscarded?: number;
@@ -139,6 +143,7 @@ export interface GameState {
   players: number;
   round: number;
   page: Page;
+  tab?: TabName;
   /** Index into PHASES during the end of a round, otherwise null. */
   phase: number | null;
   result: Result | null;

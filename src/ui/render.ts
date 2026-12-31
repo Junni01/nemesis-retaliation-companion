@@ -3,9 +3,10 @@ import { normalizeQueenInstructions } from '../game/bag';
 import { s, saved, undoStack } from '../game/state';
 import { normalizeTrack } from '../game/track';
 import { playReveal, renderScreenState } from './effects';
-import { button, find } from './html';
-import { inventoryHTML } from './readouts';
+import { find } from './html';
+import { homeStatusHTML, inventoryHTML } from './readouts';
 import { screenHTML } from './screens';
+import { hasTabs, normalizeTab, tabsHTML } from './tabs';
 
 let lastScrollScreen: string | null = null;
 let lastScrollResult: Result | null = null;
@@ -14,6 +15,7 @@ let lastScrollResult: Result | null = null;
 export function resetScreenScroll() {
   const key = JSON.stringify([
     s.page,
+    s.page === 'home' && s.tab,
     s.phase,
     s.round,
     !!s.noiseDialog,
@@ -30,29 +32,20 @@ export function resetScreenScroll() {
   return true;
 }
 
-/** Names the effect being resolved, and rolls Noise for another Character without leaving it. */
-function interruptBarHTML() {
-  const kind = s.result?.kind || '';
-  const context =
-    s.page === 'attack' || ['attack', 'larva'].includes(kind)
-      ? 'Intruder attack'
-      : s.noiseDialog?.origin === 'attack'
-        ? 'Attack resolution'
-        : 'Noise resolution';
-  return (
-    '<div class="interrupt-bar"><span class="micro">' + context + '</span>' + button('Roll noise', 'noise') + '</div>'
-  );
-}
-
 export function render() {
   normalizeQueenInstructions(s);
   normalizeTrack(s);
   find('#save').textContent = saved ? '' : 'Not saved';
   find<HTMLButtonElement>('#undo').disabled = !undoStack.length;
   find('#stats').innerHTML = inventoryHTML();
+  normalizeTab(s);
+  const tabbed = hasTabs(s);
+  document.body?.classList?.toggle('tabbed', tabbed);
+  find('#status').innerHTML = tabbed ? homeStatusHTML(s) : '';
+  find('#tabs').innerHTML = tabbed ? tabsHTML(s) : '';
   const interrupt = !!s.noiseDialog && ['attack', 'result'].includes(s.page);
   const view = find('#view');
-  view.innerHTML = (interrupt ? interruptBarHTML() : '') + screenHTML(s);
+  view.innerHTML = screenHTML(s);
   view.classList?.toggle('interrupt', interrupt);
   renderScreenState();
   playReveal(resetScreenScroll());

@@ -12,7 +12,7 @@ body.staged .stage {
   align-items: center;
   justify-content: center;
   gap: 18px;
-  min-height: calc(100dvh - 104px);
+  min-height: calc(100dvh - 104px - var(--stage-chrome, 0px));
   text-align: center;
   font-family: var(--mono);
   text-transform: uppercase;
@@ -69,35 +69,6 @@ body.staged .stage {
 }
 .stage-answered .stage-skip {
   visibility: hidden;
-}
-.stage-ping {
-  stroke: var(--tone);
-  stroke-width: 3;
-  transform-origin: 100px 102px;
-  opacity: 0;
-  animation: ping 1s ease-out infinite;
-}
-.stage-ping.late {
-  animation-delay: 0.5s;
-}
-.stage-die {
-  fill: var(--tone);
-  font: 700 46px var(--mono);
-}
-.stage-answered .stage-die {
-  opacity: 0;
-}
-.stage-blip {
-  fill: var(--tone);
-  transform-origin: 100px 20px;
-  animation:
-    approach 2.6s cubic-bezier(0.3, 0, 0.4, 1) both,
-    blink 0.35s steps(2) infinite;
-}
-.stage-range {
-  font-size: 30px;
-  font-weight: 700;
-  color: var(--tone);
 }
 /* Exploration: a report typed by the ship's computer. */
 .stage-terminal {
@@ -288,7 +259,6 @@ body.staged .stage {
 }
 #view.reveal > *,
 #view.reveal .attack-branch,
-#view.reveal .noise-corridor-step,
 #view.reveal .event-moves > *,
 #view.reveal .event-effects > * {
   animation: drawn 0.3s steps(8) 0.1s backwards;
@@ -305,37 +275,17 @@ body.staged .stage {
 #view.reveal > :nth-child(n + 6) {
   animation-delay: 0.8s;
 }
-#view.reveal .noise-corridor-step:nth-child(1),
 #view.reveal .attack-branch:nth-child(1),
 #view.reveal .event-moves > * {
   animation-delay: 0.45s;
 }
-#view.reveal .noise-corridor-step:nth-child(2),
 #view.reveal .attack-branch:nth-child(2),
 #view.reveal .event-effects > * {
   animation-delay: 0.75s;
 }
-#view.reveal .noise-corridor-step:nth-child(3),
 #view.reveal .attack-branch:nth-child(3),
 #view.reveal .event-effects > :nth-child(n + 2) {
   animation-delay: 1.05s;
-}
-@keyframes approach {
-  0% {
-    transform: translate(18px, -8px);
-  }
-  35%,
-  60% {
-    transform: translate(-22px, 40px);
-  }
-  100% {
-    transform: translate(0, 72px) scale(1.7);
-  }
-}
-@keyframes blink {
-  to {
-    opacity: 0.25;
-  }
 }
 @keyframes brood {
   0%,
