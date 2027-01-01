@@ -326,7 +326,8 @@ assert(run('screenHTML(s)').includes('What is in the adjacent corridor 3?'));
 run('s=fresh(3);undoStack=[];s.log=[];render()');
 const lit=()=>run("document.querySelector('#tabs').innerHTML").match(/data-a="tab:(\w+)"[^>]*aria-current/)[1],waiting=()=>[...run("document.querySelector('#tabs').innerHTML").matchAll(/data-a="tab:(\w+)"[^>]*unfinished/g)].map(m=>m[1]).join();
 assert.equal(lit(),'noise');
-for(const [tab,action] of [['marker','token:Noise marker'],['attack','selectattacker:Adult'],['explore','draw:explore'],['queen','draw:queen'],['hazard','manualhazard'],['round','begin'],['noise','noise']]){app.click('tab:'+tab);assert.equal(lit(),tab);assert(run('screenHTML(s)').includes('data-a="'+action+'"'),tab);assert.equal(run('undoStack.length'),0,'Tabs change nothing')}
+for(const [tab,action] of [['noise','token:Noise marker'],['noise','manualhazard'],['attack','selectattacker:Adult'],['explore','draw:explore'],['queen','draw:queen'],['round','begin'],['noise','noise']]){app.click('tab:'+tab);assert.equal(lit(),tab);assert(run('screenHTML(s)').includes('data-a="'+action+'"'),tab);assert.equal(run('undoStack.length'),0,'Tabs change nothing')}
+for(const [action,kind] of [['token:Noise marker','Noise marker'],['manualhazard','Hazard']]){app.click(action);assert.deepEqual([run('s.result.type'),lit()],[kind,'noise']);run('s=fresh(3);undoStack=[];render()')}
 app.click('noise');assert.deepEqual([run('s.page'),lit(),waiting()],['result','noise','']);
 app.click('tab:queen');assert.deepEqual([run('s.page'),lit(),waiting()],['home','queen','noise']);
 app.click('tab:noise');assert.deepEqual([run('s.page'),waiting()],['result',''],'The roll is still there');
@@ -337,7 +338,7 @@ app.click('done');assert.deepEqual([run('s.result.kind'),run('s.page'),lit()],['
 app.click('done');assert.deepEqual([run('s.page'),run('s.result'),run('!!s.noiseDialog')],['home',null,false]);
 app.click('begin');app.click('next');app.click('next');app.click('draw:event');assert.deepEqual([run('s.result.kind'),lit()],['event','round']);
 app.click('tab:noise');assert.equal(waiting(),'round');app.click('noise');app.click('done');assert.deepEqual([run('s.result.kind'),run('s.page'),lit()],['event','result','round'],'Noise for an Event returns to it');
-app.click('done');app.click('tab:hazard');assert.equal(waiting(),'round');app.click('tab:round');assert.equal(run('s.page'),'flow');
+app.click('done');app.click('tab:noise');assert.equal(waiting(),'round');app.click('tab:round');assert.equal(run('s.page'),'flow');
 app.click('tab:attack');app.click('tab:explore');assert(run('valid(s)'));
 app.click('settings');assert.equal(run("document.querySelector('#tabs').innerHTML"),'');app.click('back');assert.equal(lit(),'round');
 console.log('Passed: tabs open their view without changing the game; unfinished results wait in their tab; the radar matches every token.');

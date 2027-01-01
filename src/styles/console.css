@@ -25,7 +25,7 @@ body.tabbed.fx main {
 }
 .tabbed #tabs {
   display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
 }
 .tabbed.panel-open #tabs,
 .panel-open #status {
@@ -45,8 +45,7 @@ body.tabbed.fx main {
   border-top: 3px solid transparent;
   background: none;
   color: var(--muted);
-  font-size: clamp(9px, 2.7vw, 13px);
-  letter-spacing: -0.2px;
+  font-size: 13px;
   line-height: 1.2;
 }
 #tabs .tile-icon {
@@ -161,6 +160,23 @@ body.tabbed.fx main {
   line-height: 1.35;
   text-transform: none;
 }
+.noise-action {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.noise-action .tile-icon {
+  flex: none;
+  width: 34px;
+  height: 34px;
+}
+.console-side h1 + .choices {
+  margin-top: 14px;
+}
+.main-action {
+  border-color: var(--glow);
+  background: #143222;
+}
 button.choice:active *,
 button.choice:hover:active * {
   color: #0b120e;
@@ -229,12 +245,6 @@ button.choice:hover:active * {
   fill: var(--red);
   stroke: var(--red);
   animation: alarm 1s ease-in-out infinite;
-}
-.radar-marker {
-  color: var(--amber);
-  stroke: var(--amber);
-  stroke-width: 1.4;
-  stroke-linejoin: round;
 }
 .stage:not(.stage-answered) .radar-secret {
   visibility: hidden;
@@ -402,8 +412,7 @@ button.choice:hover:active * {
     display: inline;
   }
   #tabs button {
-    font-size: 12px;
-    letter-spacing: -0.6px;
+    font-size: 14px;
     white-space: nowrap;
   }
   #tabs .tile-icon {
@@ -423,6 +432,37 @@ button.choice:hover:active * {
     font-size: 40px;
   }
 }
+@media (min-width: 800px) {
+  .noise-action {
+    gap: 22px;
+    padding: 20px 24px;
+  }
+  .noise-action .tile-icon {
+    width: 50px;
+    height: 50px;
+  }
+  .noise-action b {
+    font-size: 23px;
+  }
+  .noise-action small {
+    font-size: 17px;
+  }
+}
+/* Small phones: all three noise actions fit without scrolling, and the tab already says Noise. */
+@media (max-width: 799px) and (max-height: 640px) {
+  .console-picture {
+    height: 25dvh;
+  }
+  .console-side h1:has(+ .choices) {
+    display: none;
+  }
+  .console-side h1 + .choices {
+    margin-top: 0;
+  }
+  .noise-action {
+    padding: 7px 14px;
+  }
+}
 @media (min-width: 1100px) and (orientation: landscape) {
   .console {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -434,9 +474,6 @@ button.choice:hover:active * {
     position: sticky;
     top: 24px;
     height: min(46vw, 66dvh);
-  }
-  .tab-full {
-    font-size: 14px;
   }
   #view.interrupt:has(> .console) {
     max-width: none;

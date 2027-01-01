@@ -8,7 +8,7 @@ export type NoiseFace = (typeof NOISE_FACES)[number];
 /** Which effect a bag token is drawn for. */
 export type DrawMode = 'Noise marker' | 'Hazard' | 'Bag development';
 /** The action whose view is on screen. */
-export type TabName = 'noise' | 'marker' | 'attack' | 'explore' | 'queen' | 'hazard' | 'round';
+export type TabName = 'noise' | 'attack' | 'explore' | 'queen' | 'round';
 export type LanderStatus = 'track' | 'arriving' | 'landed' | 'destroyed' | 'launched';
 export type EndReason = 'time' | 'destroyed' | 'early';
 export type Page =

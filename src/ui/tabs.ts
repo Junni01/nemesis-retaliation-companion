@@ -9,12 +9,10 @@ import { CLAWS } from './stage';
 
 // Most used first.
 const TABS: [TabName, keyof typeof ICONS, string, string][] = [
-  ['noise', 'die', 'Noise', 'Noise roll'],
-  ['marker', 'marker', 'Marker', 'Noise marker'],
+  ['noise', 'marker', 'Noise', 'Noise'],
   ['attack', 'attack', 'Attack', 'Intruder attack'],
   ['explore', 'explore', 'Explore', 'Exploration'],
   ['queen', 'queen', 'Queen', 'Queen health'],
-  ['hazard', 'hazard', 'Hazard', 'Hazard symbol'],
   ['round', 'round', 'Round', 'Round'],
 ];
 
@@ -24,7 +22,9 @@ export const hasTabs = (s: GameState) =>
 
 /** Keeps the lit tab in step with the screen: a result belongs to the tab where it was drawn. */
 export function normalizeTab(s: GameState) {
-  if (!TABS.some(([tab]) => tab === s.tab)) s.tab = 'noise';
+  const known = (name?: TabName) => TABS.some(([tab]) => tab === name);
+  if (!known(s.tab)) s.tab = 'noise';
+  if (s.result?.tab && !known(s.result.tab)) s.result.tab = 'noise';
   if (s.page === 'flow' || s.page === 'lander') s.tab = 'round';
   if (s.page === 'result' && s.result) s.tab = s.result.tab ||= s.tab;
 }
@@ -83,6 +83,30 @@ export function attackHTML(s: GameState) {
   );
 }
 
+/** Everything that can wake the radar, most used first. */
+function noiseHTML() {
+  const action = (picture: keyof typeof ICONS, title: string, text: string, name: string, cls = '') =>
+    '<button class="choice noise-action' +
+    cls +
+    '" data-a="' +
+    name +
+    '">' +
+    icon(picture) +
+    '<span><b>' +
+    title +
+    '</b><small>' +
+    text +
+    '</small></span></button>';
+  return consoleHTML(
+    radarHTML({}),
+    '<h1>Noise</h1><div class="choices">' +
+      action('die', 'Noise roll', 'Roll for noise', 'noise', ' main-action') +
+      action('marker', 'Noise marker', 'Resolve a noise marker', 'token:Noise marker') +
+      action('hazard', 'Hazard symbol', 'Resolve a hazard symbol', 'manualhazard') +
+      '</div>',
+  );
+}
+
 function roundHTML(s: GameState) {
   return (
     '<h1 class="visually-hidden">Round</h1><div class="home-round">' +
@@ -112,14 +136,6 @@ export function tabHTML(s: GameState) {
     );
   const queen = s.decks.queen.length;
   switch (s.tab) {
-    case 'marker':
-      return view(
-        radarHTML({ marker: true }),
-        'Noise marker',
-        'Resolve a noise marker',
-        'Draw from bag',
-        'token:Noise marker',
-      );
     case 'attack':
       return attackHTML(s);
     case 'explore':
@@ -138,17 +154,9 @@ export function tabHTML(s: GameState) {
         'Draw queen health card',
         queen ? 'draw:queen' : '',
       );
-    case 'hazard':
-      return view(
-        radarHTML({ alarm: true }),
-        'Hazard symbol',
-        'Resolve a hazard symbol',
-        'Draw from bag',
-        'manualhazard',
-      );
     case 'round':
       return roundHTML(s);
     default:
-      return view(radarHTML({}), 'Noise roll', 'Roll for noise', 'Roll noise', 'noise');
+      return noiseHTML();
   }
 }
