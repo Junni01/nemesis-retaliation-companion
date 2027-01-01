@@ -1,6 +1,6 @@
 import type { GameState, TabName } from '../game/types';
 import { attackerChoices } from './attack-screens';
-import { button, icon, type ICONS } from './html';
+import { actionRow, button, icon, type ICONS } from './html';
 import { consoleHTML, radarHTML } from './radar';
 import { telemetryHTML, vitalsPath } from './readouts';
 import { attackPrevention, targetingReminder } from './reminders';
@@ -85,24 +85,12 @@ export function attackHTML(s: GameState) {
 
 /** Everything that can wake the radar, most used first. */
 function noiseHTML() {
-  const action = (picture: keyof typeof ICONS, title: string, text: string, name: string, cls = '') =>
-    '<button class="choice noise-action' +
-    cls +
-    '" data-a="' +
-    name +
-    '">' +
-    icon(picture) +
-    '<span><b>' +
-    title +
-    '</b><small>' +
-    text +
-    '</small></span></button>';
   return consoleHTML(
     radarHTML({}),
     '<h1>Noise</h1><div class="choices">' +
-      action('die', 'Noise roll', 'Roll for noise', 'noise', ' main-action') +
-      action('marker', 'Noise marker', 'Resolve a noise marker', 'token:Noise marker') +
-      action('hazard', 'Hazard symbol', 'Resolve a hazard symbol', 'manualhazard') +
+      actionRow('die', 'Noise roll', 'noise', 'Roll for noise') +
+      actionRow('marker', 'Noise marker', 'token:Noise marker', 'Resolve a noise marker') +
+      actionRow('hazard', 'Hazard symbol', 'manualhazard', 'Resolve a hazard symbol') +
       '</div>',
   );
 }

@@ -837,12 +837,7 @@ nav button {
   border-radius: 6px;
   background: #0e1b15;
 }
-.attacker-selected {
-  border: 2px solid var(--glow);
-  background: #193e25;
-  color: #b3e6bf;
-  font-weight: 750;
-} /* Touch taps must not leave a persistent hover background. */
+/* Touch taps must not leave a persistent hover background. */
 @media (hover: hover) and (pointer: fine) {
   button:enabled:hover {
     border-color: var(--glow);

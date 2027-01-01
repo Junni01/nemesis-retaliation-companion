@@ -1,24 +1,27 @@
 import type { GameState, Result } from '../game/types';
 import { CATALOG } from '../data/catalog';
-import { button, escapeHtml } from './html';
+import { actionRow, button, escapeHtml } from './html';
 import { attackModifiers, returnTitle } from './reminders';
 
 export function attackerChoices(selected: string | undefined, inline = false) {
   return (
-    '<div class="grid">' +
-    ['Adult', 'Drone', 'Queen', 'Larva']
-      .map(
-        (type) =>
-          '<button aria-pressed="' +
-          (type === selected) +
-          '" class="' +
-          (type === selected ? 'attacker-selected' : '') +
-          '" data-a="' +
-          (inline ? 'selectinline:' : 'selectattacker:') +
-          type +
-          '">' +
-          type +
-          '</button>',
+    '<div class="choices attackers">' +
+    (
+      [
+        ['adult', 'Adult'],
+        ['drone', 'Drone'],
+        ['queen', 'Queen'],
+        ['larva', 'Larva'],
+      ] as const
+    )
+      .map(([picture, type]) =>
+        actionRow(
+          picture,
+          type,
+          (inline ? 'selectinline:' : 'selectattacker:') + type,
+          '',
+          ' aria-pressed="' + (type === selected) + '"',
+        ),
       )
       .join('') +
     '</div><div class="actions">' +
