@@ -59,35 +59,41 @@ export function explorationReveal(r: Result) {
   );
 }
 
+/** A corridor tile seen from above, this much smaller on every side. */
+const corridor = (inset: number): [number, number][] => {
+  const end = 34.2 - inset,
+    narrow = 11.2 - inset,
+    wide = 16.2 - inset;
+  const side: [number, number][] = [
+    [-end, -narrow],
+    [-15, -narrow],
+    [-11, -wide],
+    [11, -wide],
+    [15, -narrow],
+    [end, -narrow],
+  ];
+  return [...side, ...side.map(([x, y]): [number, number] => [-x, -y])];
+};
+
+/** A room or a corridor on a grid of 72 blocks: thick bright walls around a dim floor. */
 export function movementGlyph(kind: string, orientation = 'horizontal') {
-  const angle = orientation === 'northeast–southwest' ? -45 : orientation === 'northwest–southeast' ? 45 : 0;
+  // Corridors leave a room through its sides, and those are 60 degrees apart.
+  const angle = orientation === 'northeast–southwest' ? -60 : orientation === 'northwest–southeast' ? 60 : 0;
   const label = kind === 'room' ? 'Room' : orientation + ' corridor';
-  const turn = ([x, y]: number[]) =>
-      [15.5 + x * cosine(angle) - y * sine(angle), 15.5 + x * sine(angle) + y * cosine(angle)] as const,
-    shape =
-      kind === 'room'
-        ? hexagon(13, 15.5, 15.5)
-        : [
-            [-13, -4],
-            [-5, -4],
-            [-3, -7],
-            [3, -7],
-            [5, -4],
-            [13, -4],
-            [13, 4],
-            [5, 4],
-            [3, 7],
-            [-3, 7],
-            [-5, 4],
-            [-13, 4],
-          ].map(turn);
+  const shape = (inset: number) =>
+    kind === 'room'
+      ? hexagon(34.2 - inset * 1.15, 35.5, 35.5)
+      : corridor(inset).map(
+          ([x, y]) => [35.5 + x * cosine(angle) - y * sine(angle), 35.5 + x * sine(angle) + y * cosine(angle)] as const,
+        );
   return (
-    '<svg class="movement-glyph" viewBox="0 0 32 32" role="img" aria-label="' +
+    '<svg class="movement-glyph" viewBox="0 0 72 72" role="img" aria-label="' +
     escapeHtml(label) +
     '"><title>' +
     escapeHtml(label) +
     '</title>' +
-    pathHTML(new Pixels().outline(shape)) +
+    pathHTML(new Pixels().fill(shape(6)), 'floor') +
+    pathHTML(new Pixels().fill(shape(0)).cut(shape(3.2))) +
     '</svg>'
   );
 }

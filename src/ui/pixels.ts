@@ -45,6 +45,12 @@ export class Pixels {
     return this;
   }
 
+  /** Clears every block inside this shape. */
+  cut(points: readonly Point[]) {
+    for (const [y, row] of this.rows) for (const x of row) if (inside(points, x, y)) row.delete(x);
+    return this;
+  }
+
   /** One SVG path; neighbouring blocks on a row are joined. `size` is the width of a block. */
   path(size = 1) {
     let d = '';

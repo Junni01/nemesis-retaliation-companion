@@ -355,9 +355,12 @@ nav button {
   margin: 18px 0;
 }
 .movement-glyph {
-  width: 56px;
-  height: 56px;
+  width: 72px;
+  height: 72px;
   flex-shrink: 0;
+}
+.movement-glyph .floor {
+  fill: var(--line);
 }
 .move-arrow {
   color: var(--glow);
@@ -397,8 +400,8 @@ nav button {
     padding: 18px;
   }
   .movement-glyph {
-    width: 50px;
-    height: 50px;
+    width: 60px;
+    height: 60px;
   }
 }
 .room-destinations {
@@ -407,8 +410,14 @@ nav button {
   gap: 4px;
 }
 .room-destinations .movement-glyph {
-  width: 38px;
-  height: 38px;
+  width: 48px;
+  height: 48px;
+}
+@media (max-width: 359px) {
+  .room-destinations .movement-glyph {
+    width: 42px;
+    height: 42px;
+  }
 }
 .bag-drawn {
   display: flex;
