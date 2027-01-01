@@ -114,7 +114,7 @@ export function tabHTML(s: GameState) {
   switch (s.tab) {
     case 'marker':
       return view(
-        radarHTML({ corridor: '', marker: true }),
+        radarHTML({ marker: true }),
         'Noise marker',
         'Resolve a noise marker',
         'Draw from bag',

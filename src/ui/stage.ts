@@ -102,7 +102,7 @@ export function sceneFor(cue: Cue, s: GameState): Scene | null {
         1900 + uneven,
       ),
       radar: {
-        picture: radarHTML({ secret: true, ...(hazard ? { alarm: true } : { corridor: shown.value }) }),
+        picture: radarHTML({ secret: true, alarm: hazard }),
         contacts: [],
         calls: ['3', '1', '4', '2', '1', '3', '2', '4'].map((n) => 'Scanning sector ' + n + '…'),
       },
@@ -134,7 +134,7 @@ export function sceneFor(cue: Cue, s: GameState): Scene | null {
         found.count ? times.at(-1)! + 650 : 2500 + uneven,
       ),
       radar: {
-        picture: tokenRadar(shown, s, true),
+        picture: tokenRadar(shown, true),
         contacts: times,
         calls: room ? ['Scanning room…', 'Movement above…'] : ['Scanning corridor…'],
       },

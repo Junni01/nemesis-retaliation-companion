@@ -5,14 +5,12 @@ import { button, escapeHtml } from './html';
 import { consoleHTML, contactsFor, radarHTML } from './radar';
 import { returnTitle, ruleReminders, targetingReminder } from './reminders';
 
-/** Keeps the Intruders on the radar, in the corridor that was rolled if there was a roll. */
-export function tokenRadar(r: Result, state: GameState, scanning = false) {
-  const contacts = contactsFor(r),
-    roll = state.resolutionStack.at(-1)?.result;
+/** Keeps the Intruders on the radar. */
+export function tokenRadar(r: Result, scanning = false) {
+  const contacts = contactsFor(r);
   return radarHTML({
     contacts,
     scanning,
-    corridor: contacts.where === 'room' ? undefined : (roll?.kind === 'noise' && roll.value) || '',
     alarm: contacts.where === 'room' && (scanning || contacts.count > 0),
   });
 }
@@ -194,7 +192,7 @@ export function noiseRollReveal(r: Result, _state: GameState) {
     choice = (title: string, text: string, action: string) =>
       '<button class="choice" data-a="' + action + '"><b>' + title + '</b><small>' + text + '</small></button>';
   return consoleHTML(
-    radarHTML({ corridor: r.value }),
+    radarHTML({}),
     '<h1>Corridor ' +
       escapeHtml(r.value) +
       '</h1><p>What is in the adjacent ' +

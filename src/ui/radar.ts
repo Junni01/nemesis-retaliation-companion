@@ -1,6 +1,6 @@
 import type { Result } from '../game/types';
 import { TOKENS } from '../data/tokens';
-import { ICONS, escapeHtml } from './html';
+import { ICONS } from './html';
 
 /** Intruders found by the radar: lurking in the corridor, or in the room itself. */
 export interface Contacts {
@@ -12,23 +12,22 @@ export interface Contacts {
   queen: boolean;
 }
 export interface Radar {
-  /** The corridor's number, or '' when it has none. */
-  corridor?: string;
+  /** A Noise marker, on its own tab. */
   marker?: boolean;
   /** A Hazard: the room itself is in danger. */
   alarm?: boolean;
   contacts?: Contacts;
-  /** The roll is still secret, so the corridor or alarm waits for the answer. */
+  /** The roll is still secret, so the alarm waits for the answer. */
   secret?: boolean;
   /** Contacts wait to be found one by one. */
   scanning?: boolean;
 }
 
 const PIPS = [
-  [128, 46],
-  [111, 59],
-  [129, 73],
-  [112, 86],
+  [137, 42],
+  [98, 55],
+  [165, 71],
+  [64, 82],
 ];
 
 /** What a drawn token puts on the radar. */
@@ -45,8 +44,8 @@ export function contactsFor(r: Result): Contacts {
   return { where, count: adults + drones, drones, queen: false };
 }
 
-/** The room is in the middle and the corridor leads up from it. Directions on the board are not shown. */
-export function radarHTML({ corridor, marker, alarm, contacts, secret, scanning }: Radar) {
+/** The room is in the middle, with contacts around it. Directions on the board are not shown. */
+export function radarHTML({ marker, alarm, contacts, secret, scanning }: Radar) {
   const hidden = secret ? ' radar-secret' : '',
     contact = 'blip' + (scanning ? '' : ' on');
   let pips = '';
@@ -86,21 +85,9 @@ export function radarHTML({ corridor, marker, alarm, contacts, secret, scanning 
     (alarm && !secret ? ' alarm' : '') +
     '" style="--at:-' +
     (Date.now() % 12000) +
-    'ms" aria-hidden="true"><i class="radar-sweep"></i><svg viewBox="0 0 240 240"><g class="radar-grid"><circle cx="120" cy="120" r="112"/><circle cx="120" cy="120" r="75"/><circle cx="120" cy="120" r="38"/><path d="M120 158v74M8 120h74M158 120h74' +
-    (corridor === undefined || secret ? 'M120 82V8' : '') +
+    'ms" aria-hidden="true"><i class="radar-sweep"></i><svg viewBox="0 0 240 240"><g class="radar-grid"><circle cx="120" cy="120" r="112"/><circle cx="120" cy="120" r="75"/><circle cx="120" cy="120" r="38"/><path d="M120 158v74M8 120h74M158 120h74M120 82V8' +
     '"/></g><circle class="radar-ping" cx="120" cy="120" r="112"/>' +
-    (corridor === undefined
-      ? ''
-      : '<g class="radar-corridor' +
-        hidden +
-        '"><path class="corridor-floor" d="M100 108V24h40v84Z"/><path d="M100 108V24M140 108V24"/>' +
-        (corridor
-          ? '<rect x="105" y="1" width="30" height="28"/><text x="120" y="23" text-anchor="middle">' +
-            escapeHtml(corridor) +
-            '</text>'
-          : '') +
-        (marker ? '<g class="radar-marker" transform="translate(103 44) scale(1.42)">' + ICONS.marker + '</g>' : '') +
-        '</g>') +
+    (marker ? '<g class="radar-marker" transform="translate(103 34) scale(1.42)">' + ICONS.marker + '</g>' : '') +
     '<path class="radar-room" d="m120 97 20 11.500v23L120 143l-20-11.500v-23Z"/>' +
     (alarm ? '<path class="radar-alarm' + hidden + '" d="m120 97 20 11.500v23L120 143l-20-11.500v-23Z"/>' : '') +
     pips +

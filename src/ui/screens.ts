@@ -98,9 +98,9 @@ export function screenHTML(s: GameState) {
     } else if (r.kind === 'noise' && r.value !== 'Hazard') {
       html += noiseRollReveal(r, s);
     } else if (r.kind === 'token' && r.type === 'Hazard') {
-      html += consoleHTML(tokenRadar(r, s), hazardTokenReveal(r, s));
+      html += consoleHTML(tokenRadar(r), hazardTokenReveal(r, s));
     } else if (r.kind === 'token' && r.type === 'Noise marker') {
-      html += consoleHTML(tokenRadar(r, s), noiseTokenReveal(r, s));
+      html += consoleHTML(tokenRadar(r), noiseTokenReveal(r, s));
     } else if (r.kind === 'attack') {
       html += attackReveal(r, s);
     } else if (r.kind === 'explore') {

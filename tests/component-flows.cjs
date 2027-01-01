@@ -318,10 +318,9 @@ for(const [id,mode,alive,answer,contacts,where] of [
 run(`s=fresh(3);undoStack=[];if(!${alive}){s.discards.queen.push(...s.decks.queen);s.decks.queen=[]}for(const k in s.reserve)s.reserve[k]=s.reserve[k].filter(x=>x!=='${id}');s.bag=['${id}',...s.bag.filter(x=>x!=='${id}')];Math.random=()=>0;resolveToken('${mode}');normalizeQueenInstructions(s)`);
 scene=JSON.parse(run("JSON.stringify(sceneFor('token',s))"));const label=[id,mode,alive].join(' '),view=run('screenHTML(s)');
 assert.equal(scene.answer,answer,label);assert.equal(scene.radar.contacts.length,contacts,label);assert.equal(scene.tone,contacts?'danger':'calm',label);assert(scene.wait<=4500,label+' '+scene.wait);
-for(const [picture,name] of [[scene.radar.picture,'blip'],[view,'blip on']]){assert.equal(picture.split('data-contact').length-1,contacts,label);if(contacts)assert(picture.includes('class="'+name+(where?' '+where:'')+'"'),label)}
-assert.equal(scene.radar.picture.includes('radar-corridor'),mode==='Noise marker',label)}
+for(const [picture,name] of [[scene.radar.picture,'blip'],[view,'blip on']]){assert.equal(picture.split('data-contact').length-1,contacts,label);if(contacts)assert(picture.includes('class="'+name+(where?' '+where:'')+'"'),label)}}
 run("s=fresh(3);undoStack=[];Math.random=()=>.35;rollNoise()");let rolled=run("sceneHTML(sceneFor('noise',s))");
-assert(rolled.includes('radar-corridor radar-secret')&&rolled.includes('Scanning sector')&&!rolled.includes('Corridor 3'),'The corridor stays hidden until the answer');
+assert(rolled.includes('Scanning sector')&&!rolled.includes('Corridor 3'),'The corridor stays hidden until the answer');
 assert(run('screenHTML(s)').includes('What is in the adjacent corridor 3?'));
 // Tabs: each action has its own view, and an unfinished result waits in the tab where it was drawn.
 run('s=fresh(3);undoStack=[];s.log=[];render()');
@@ -331,7 +330,7 @@ for(const [tab,action] of [['marker','token:Noise marker'],['attack','selectatta
 app.click('noise');assert.deepEqual([run('s.page'),lit(),waiting()],['result','noise','']);
 app.click('tab:queen');assert.deepEqual([run('s.page'),lit(),waiting()],['home','queen','noise']);
 app.click('tab:noise');assert.deepEqual([run('s.page'),waiting()],['result',''],'The roll is still there');
-app.click('token:Noise marker');assert.deepEqual([run('s.result.kind'),lit()],['token','noise']);assert(run('screenHTML(s)').includes('>3</text>'),'The rolled corridor stays on the radar');
+app.click('token:Noise marker');assert.deepEqual([run('s.result.kind'),lit()],['token','noise']);
 app.click('done');app.click('tab:attack');app.click('selectattacker:Drone');assert.deepEqual([run('s.page'),run('s.attackSelection.type'),lit()],['attack','Drone','attack']);
 app.click('confirmattack');assert.deepEqual([run('s.result.kind'),lit()],['attack','attack']);assert(run('valid(s)'));
 app.click('done');assert.deepEqual([run('s.result.kind'),run('s.page'),lit()],['noise','result','noise'],'Back to the interrupted roll');
