@@ -7,6 +7,8 @@
   fill: none;
   stroke: var(--tone);
   stroke-width: 1.5;
+  /* It fades out behind you instead of ending at a line. */
+  mask-image: linear-gradient(#000 82%, #0000);
 }
 .radar svg {
   position: absolute;
@@ -51,10 +53,6 @@
 }
 .radar-grid {
   opacity: 0.6;
-}
-.radar-panel {
-  fill: var(--line);
-  stroke: none;
 }
 .radar-room {
   fill: var(--bg);

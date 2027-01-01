@@ -1,6 +1,6 @@
 /**
- * The screen of the motion tracker: half a circle in front of you, with you at the bottom.
- * Everything is drawn around the middle of its base, in a picture of 240 by 164.
+ * The screen of the motion tracker: circles around you, with more room ahead than behind.
+ * In a picture of 240 by 164, whatever is behind you runs off the lower edge.
  */
 export const BASE = [120, 124] as const;
 const EDGE = 112;
@@ -13,9 +13,19 @@ export function point(distance: number, degrees: number) {
 }
 const line = (degrees: number, from: number, to: number) =>
   'M' + point(from, degrees).join(' ') + 'L' + point(to, degrees).join(' ');
-export const arc = (distance: number, from = 180, to = 0) =>
-  'M' + point(distance, from).join(' ') + 'A' + distance + ' ' + distance + ' 0 0 1 ' + point(distance, to).join(' ');
-const path = (name: string, d: string) => '<path class="' + name + '" d="' + d + '"/>';
+export const arc = (distance: number, from = 235, to = -55) =>
+  'M' +
+  point(distance, from).join(' ') +
+  'A' +
+  distance +
+  ' ' +
+  distance +
+  ' 0 ' +
+  (from - to > 180 ? 1 : 0) +
+  ' 1 ' +
+  point(distance, to).join(' ');
+const circle = (name: string) =>
+  '<circle class="' + name + '" cx="' + BASE[0] + '" cy="' + BASE[1] + '" r="' + EDGE + '"/>';
 
 /** A second line beside an arc, closed off at both ends. */
 const rail = (distance: number, from: number, to: number) =>
@@ -24,9 +34,9 @@ const rail = (distance: number, from: number, to: number) =>
 const [x, y] = BASE;
 const SCALE = [
   arc(EDGE),
-  arc(EDGE - 7, 180, 152),
-  arc(EDGE - 7, 28, 0),
-  ...[152, 132, 110, 90, 70, 48, 28].map((degrees) => line(degrees, EDGE - 9, EDGE + 4)),
+  arc(EDGE - 7, 235, 152),
+  arc(EDGE - 7, 28, -55),
+  ...[180, 152, 132, 110, 90, 70, 48, 28, 0].map((degrees) => line(degrees, EDGE - 9, EDGE + 4)),
   arc(INNER),
   rail(INNER + 7, 158, 112),
   rail(INNER + 7, 68, 22),
@@ -50,20 +60,12 @@ export const trackerHTML = (id: string) =>
   '<radialGradient id="bloom-' +
   id +
   '"><stop class="bloom-core" offset=".5"/><stop class="bloom-glow" offset=".68"/><stop class="wave-tail" offset="1"/></radialGradient></defs>' +
-  '<path class="radar-sweep" fill="url(#wave-' +
-  id +
-  ')" d="' +
-  arc(EDGE) +
-  'Z"/>' +
-  path('radar-grid', SCALE) +
-  path('radar-ping', arc(EDGE));
+  circle('radar-sweep" fill="url(#wave-' + id + ')') +
+  '<path class="radar-grid" d="' +
+  SCALE +
+  '"/>' +
+  circle('radar-ping');
 
 /** A contact is a soft blot of light. Those that are close together melt into one. */
 export const bloom = (id: string, [cx, cy]: readonly number[], r: number) =>
   '<circle class="bloom" fill="url(#bloom-' + id + ')" cx="' + cx + '" cy="' + cy + '" r="' + r + '"/>';
-
-/** The solid lower part of the screen, with a gap for your own room. */
-export const PANEL = path(
-  'radar-panel',
-  'M4 ' + y + 'H82l8 10v14q0 6 6 6h48q6 0 6-6v-14l8-10H236v30q0 6-6 6H10q-6 0-6-6Z',
-);

@@ -1,6 +1,6 @@
 import type { Result } from '../game/types';
 import { TOKENS } from '../data/tokens';
-import { arc, BASE, bloom, PANEL, point, trackerHTML } from './tracker';
+import { arc, BASE, bloom, point, trackerHTML } from './tracker';
 
 /** Intruders found by the radar: lurking in the corridor, or in the room itself. */
 export interface Contacts {
@@ -52,7 +52,7 @@ export function contactsFor(r: Result): Contacts {
 const [x, y] = BASE;
 const ROOM = 'm' + x + ' ' + (y - 21) + ' 18 10.500v21L' + x + ' ' + (y + 21) + 'l-18-10.500v-21Z';
 
-/** The room is at the bottom, with contacts ahead of it. Directions on the board are not shown. */
+/** The room is low in the picture, with contacts ahead of it. Directions on the board are not shown. */
 export function radarHTML({ alarm, contacts, secret, scanning }: Radar) {
   const hidden = secret ? ' radar-secret' : '',
     contact = 'blip' + (scanning ? '' : ' on'),
@@ -101,7 +101,6 @@ export function radarHTML({ alarm, contacts, secret, scanning }: Radar) {
     (contacts ? ';--reach:' + (reach(contacts) - SWEEP) + 'ms' : '') +
     '" aria-hidden="true"><svg viewBox="0 0 240 164">' +
     trackerHTML(id) +
-    PANEL +
     '<path class="radar-room" d="' +
     ROOM +
     '"/>' +

@@ -182,7 +182,7 @@ const gauge = (cells: number) =>
 const contacts = () =>
   svg(
     'event-contacts',
-    '0 0 240 126',
+    '0 0 240 152',
     trackerHTML('event') +
       [15, 42, 63, 88, 112, 139, 164]
         .map((angle, i) => {
