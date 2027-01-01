@@ -1,4 +1,4 @@
-import { art, hexagon, pathHTML, Pixels } from './pixels';
+import { art, pathHTML, Pixels } from './pixels';
 
 /** A heartbeat on a monitor: a dim trace with a bright part running along it. Level 0 is a flat line. */
 export function vitalsHTML(level: number, width: number, height: number, beats: number, name = '') {
@@ -79,19 +79,6 @@ export const JAWS =
     ]),
   ) +
   '</g></g></svg>';
-
-/** A room with unknown rooms around it. */
-export const HEX_MAP =
-  '<svg class="hex-map" viewBox="0 0 120 120" aria-hidden="true">' +
-  [0, 60, 120, 180, 240, 300]
-    .map((a) => {
-      const [x, y] = [59.5 + 34 * Math.cos((a * Math.PI) / 180), 59.5 + 34 * Math.sin((a * Math.PI) / 180)];
-      return pathHTML(new Pixels().outline(hexagon(17, x, y), 2), 'unknown');
-    })
-    .join('') +
-  pathHTML(new Pixels().fill(hexagon(13, 59.5, 59.5), 0.3), 'here-floor') +
-  pathHTML(new Pixels().outline(hexagon(17, 59.5, 59.5)).outline(hexagon(16, 59.5, 59.5)), 'here') +
-  '</svg>';
 
 /** Small arrows for texts: the font has none. */
 const arrow = (rows: string, width: number) => {

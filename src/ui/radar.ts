@@ -1,6 +1,5 @@
 import type { Result } from '../game/types';
 import { TOKENS } from '../data/tokens';
-import { DITHER, hexagon, pathHTML, Pixels } from './pixels';
 
 /** Intruders found by the radar: lurking in the corridor, or in the room itself. */
 export interface Contacts {
@@ -21,51 +20,12 @@ export interface Radar {
   scanning?: boolean;
 }
 
-// The tracker is 120 × 120 blocks, with the room in the middle.
-const SIZE = 120;
-const MIDDLE = 59.5;
-const EDGE = 56;
 const PIPS = [
-  [68, 21],
-  [49, 27],
-  [83, 35],
-  [32, 41],
+  [137, 42],
+  [98, 55],
+  [165, 71],
+  [64, 82],
 ];
-
-const ring = (r: number, width = 1) => new Pixels().ring(MIDDLE, MIDDLE, r, width);
-const GRID = pathHTML(
-  ring(EDGE)
-    .ring(MIDDLE, MIDDLE, 38)
-    .ring(MIDDLE, MIDDLE, 20)
-    .line([MIDDLE, 3], [MIDDLE, 40], 1)
-    .line([MIDDLE, 79], [MIDDLE, 116], 1)
-    .line([3, MIDDLE], [40, MIDDLE], 1)
-    .line([79, MIDDLE], [116, MIDDLE], 1),
-  'radar-grid',
-);
-const room = hexagon(13, MIDDLE, MIDDLE);
-const FLOOR = new Pixels().fill(room).outline(room);
-const ROOM =
-  pathHTML(FLOOR, 'radar-floor') +
-  pathHTML(new Pixels().outline(room).outline(hexagon(12, MIDDLE, MIDDLE)), 'radar-room');
-
-/** A wave that spreads in jumps: one ring after another lights up. */
-export const wave = (rings: string[], name: string) =>
-  '<g class="wave ' +
-  name +
-  '" style="--n:' +
-  rings.length +
-  '">' +
-  rings.map((path, i) => path.replace('<path', '<path style="--i:' + i + '"')).join('') +
-  '</g>';
-const PING = wave(
-  [18, 24, 30, 36, 42, 48, 54].map((r) => pathHTML(ring(r))),
-  'radar-ping',
-);
-const LANDING = wave(
-  [16, 20, 24, 28].map((r) => pathHTML(ring(r, 2))),
-  'drop-ring',
-);
 
 /** What a drawn token puts on the radar. */
 export function contactsFor(r: Result): Contacts {
@@ -86,28 +46,34 @@ export function radarHTML({ alarm, contacts, secret, scanning }: Radar) {
   const hidden = secret ? ' radar-secret' : '',
     contact = 'blip' + (scanning ? '' : ' on');
   let pips = '';
-  if (contacts?.queen) pips = '<path class="' + contact + ' queen" data-contact d="' + ring(EDGE, 5).path() + '"/>';
+  if (contacts?.queen) pips = '<circle class="' + contact + ' queen" data-contact cx="120" cy="120" r="112"/>';
   else if (contacts?.where === 'room' && contacts.count)
     pips =
       '<g class="' +
       contact +
-      ' drop" data-contact>' +
-      LANDING +
-      pathHTML(new Pixels().disc(MIDDLE, MIDDLE, 5.5), 'pip') +
-      '</g>';
+      ' drop" data-contact><circle class="drop-ring" cx="120" cy="120" r="34"/><circle class="pip" cx="120" cy="120" r="11"/></g>';
   else if (contacts)
     pips = PIPS.slice(0, contacts.count)
       .map(([x, y], i) => {
-        const r = i >= contacts.count - contacts.drones ? 4 : 2;
+        const drone = i >= contacts.count - contacts.drones;
         return (
           '<g class="' +
           contact +
           '" data-contact style="--i:' +
           i +
-          '">' +
-          pathHTML(new Pixels().disc(x, y, r + 4, 0.4), 'pip-glow') +
-          pathHTML(new Pixels().disc(x, y, r), 'pip') +
-          '</g>'
+          '"><circle class="pip-glow" cx="' +
+          x +
+          '" cy="' +
+          y +
+          '" r="' +
+          (drone ? 14 : 11) +
+          '"/><circle class="pip" cx="' +
+          x +
+          '" cy="' +
+          y +
+          '" r="' +
+          (drone ? 8 : 5.5) +
+          '"/></g>'
         );
       })
       .join('');
@@ -116,58 +82,13 @@ export function radarHTML({ alarm, contacts, secret, scanning }: Radar) {
     (alarm && !secret ? ' alarm' : '') +
     '" style="--at:-' +
     (Date.now() % 12000) +
-    'ms" aria-hidden="true"><canvas class="radar-sweep" width="' +
-    SIZE +
-    '" height="' +
-    SIZE +
-    '"></canvas><svg viewBox="0 0 120 120">' +
-    GRID +
-    PING +
-    ROOM +
-    (alarm ? pathHTML(FLOOR, 'radar-alarm' + hidden) : '') +
+    'ms" aria-hidden="true"><i class="radar-sweep"></i><svg viewBox="0 0 240 240"><g class="radar-grid"><circle cx="120" cy="120" r="112"/><circle cx="120" cy="120" r="75"/><circle cx="120" cy="120" r="38"/><path d="M120 158v74M8 120h74M158 120h74M120 82V8' +
+    '"/></g><circle class="radar-ping" cx="120" cy="120" r="112"/>' +
+    '<path class="radar-room" d="m120 97 20 11.500v23L120 143l-20-11.500v-23Z"/>' +
+    (alarm ? '<path class="radar-alarm' + hidden + '" d="m120 97 20 11.500v23L120 143l-20-11.500v-23Z"/>' : '') +
     pips +
     '</svg></div>'
   );
-}
-
-/** The blocks that the beam can light, with their direction and their place in the pattern. */
-const beam: { at: number; angle: number; shade: number }[] = [];
-for (let y = 0; y < SIZE; y++)
-  for (let x = 0; x < SIZE; x++) {
-    const dx = x - MIDDLE,
-      dy = y - MIDDLE;
-    if (Math.hypot(dx, dy) < EDGE)
-      beam.push({
-        at: (y * SIZE + x) * 4,
-        angle: Math.atan2(dy, dx) / (2 * Math.PI) + 1,
-        shade: DITHER[(y & 3) * 4 + (x & 3)] / 16,
-      });
-  }
-
-/** The beam lights the blocks it passes, and they fade in patches behind it. */
-function sweep() {
-  document.querySelectorAll<HTMLCanvasElement>('.radar-sweep').forEach((canvas) => {
-    const context = canvas.offsetWidth ? canvas.getContext('2d') : null;
-    if (!context) return;
-    const turn = canvas.closest('.stage') ? 1500 : 4000,
-      now = (Date.now() % turn) / turn,
-      image = context.createImageData(SIZE, SIZE);
-    for (const { at, angle, shade } of beam) {
-      const behind = (now - angle + 2) % 1,
-        light = (1 - behind / 0.34) ** 1.5;
-      if (behind > 0.34 || light <= shade) continue;
-      const bright = behind < 0.012;
-      image.data.set(bright ? [157, 255, 192, 255] : light > 0.7 ? [56, 185, 106, 255] : [31, 122, 66, 255], at);
-    }
-    context.putImageData(image, 0, 0);
-  });
-}
-
-/** Stands still without effects, and rests while the page is hidden. */
-export function startRadar(moving: () => boolean) {
-  globalThis.setInterval?.(() => {
-    if (!document.hidden && moving()) sweep();
-  }, 80);
 }
 
 /** The picture and what to do about it: stacked, or side by side on a wide screen. */

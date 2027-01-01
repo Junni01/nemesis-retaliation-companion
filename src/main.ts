@@ -10,10 +10,7 @@ import './styles/events.css';
 import './styles/map.css';
 import './styles/console.css';
 import './styles/pixels.css';
+import './styles/radar.css';
 import './styles/reversed.css';
 import './offline';
 import './app';
-import { still } from './ui/effects';
-import { startRadar } from './ui/radar';
-
-startRadar(() => !still());

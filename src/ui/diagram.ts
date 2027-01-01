@@ -1,16 +1,11 @@
 import type { ExplorationCard } from '../game/types';
-import { CATALOG } from '../data/catalog';
 import { escapeHtml } from './html';
 import { TURN_LEFT, TURN_RIGHT } from './pictures';
-import { art, cosine, hexagon, pathHTML, Pixels, sine } from './pixels';
 
 // Display-only orientation preferences never change cards, corridors or game state.
 let diagramAngle = 0;
 // The same angle without wrapping at 360, so the map always turns the short way.
 let shownAngle = 0;
-// The map turns in jumps of whole blocks: this is the angle drawn right now.
-let drawnAngle = 0;
-let turnTimer: number | undefined;
 let gyroEnabled = false;
 let gyroHeading: number | null = null;
 let gyroNorth: number | null = null;
@@ -21,7 +16,7 @@ export let gyroWanted = false;
 
 try {
   const angle = Number(localStorage.getItem('retaliation-diagram-angle'));
-  if (Number.isFinite(angle)) drawnAngle = shownAngle = diagramAngle = ((angle % 360) + 360) % 360;
+  if (Number.isFinite(angle)) shownAngle = diagramAngle = ((angle % 360) + 360) % 360;
 } catch {}
 
 try {
@@ -109,28 +104,13 @@ function rotationStatus() {
   );
 }
 
-/** Draws the map again in its new direction. The sensor already moves in small steps; a button turn takes a few. */
-function turnMap() {
-  clearTimeout(turnTimer);
-  const maps = document.querySelectorAll?.<SVGElement>('[data-explore-map]');
-  if (!maps?.length) {
-    drawnAngle = shownAngle;
-    return;
-  }
-  const left = shownAngle - drawnAngle,
-    jump = gyroEnabled || globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 360 : 15;
-  if (Math.abs(left) < 1) return;
-  drawnAngle += Math.max(-jump, Math.min(jump, left));
-  maps.forEach((map) => {
-    const card = CATALOG.explore.find((c) => c.id === map.dataset.exploreMap);
-    if (card) map.innerHTML = mapPicture(card, Math.round(wrapAngle(drawnAngle)));
-  });
-  if (Math.abs(shownAngle - drawnAngle) >= 1) turnTimer = setTimeout(turnMap, 45);
-}
-
 export function syncDiagramRotation() {
   shownAngle += ((((diagramAngle - shownAngle) % 360) + 540) % 360) - 180;
-  turnMap();
+  document.querySelectorAll?.<SVGElement>('[data-explore-rotation]').forEach((node) => {
+    // The sensor already moves in small steps; only button turns are animated.
+    node.classList.toggle('live', gyroEnabled);
+    node.style.setProperty('--turn', shownAngle + 'deg');
+  });
   document.querySelectorAll?.('[data-rotate="gyro"]').forEach((node) => {
     node.setAttribute('aria-label', gyroLabel());
     node.setAttribute('aria-pressed', String(gyroEnabled));
@@ -256,66 +236,94 @@ document.addEventListener('visibilitychange', () => {
 });
 
 const DIRECTIONS = { E: 0, SE: 60, SW: 120, W: 180, NW: 240, NE: 300 };
-// Everything on the map is measured in blocks from the middle of the new room.
-const ROOM = 28;
-const WALL = 24;
-const CORRIDOR_END = 49;
-const RING = 58;
+// Everything on the map is measured from the middle of the new room.
+const ROOM = 86;
+const WALL = 74.5;
+const CORRIDOR_END = 150;
+const RING = 176;
 
-const MARKERS = Object.fromEntries(
-  Object.entries({
-    // A warning triangle with sound spreading from a point.
-    Noise:
-      '......#...... .....###..... .....###..... ....#####.... ....#####.... ...#######... ...#.###.#... ..#.##.##.#.. ..#.#...#.#.. .##.##.##.##. .###.###.###. ############# #############',
-    Fire: '......#...... ......##..... .....###..... ..#..####.... ..##.#####... .###.######.. .##########.. ############. #####.######. ####...#####. ####...#####. .###...####.. ..########...',
-    Malfunction:
-      '.....###..... .##..###..##. .###########. ..#########.. ..###...###.. ####.....#### ####.....#### ####.....#### ..###...###.. ..#########.. .###########. .##..###..##. .....###.....',
-  }).map(([name, rows]) => {
-    const picture = art(rows, -6, -6);
-    // A dark edge keeps the marker clear of the floor behind it.
-    return [name, pathHTML(picture.grown(), 'marker-edge') + pathHTML(picture, 'marker-face')];
-  }),
-);
+const hexagon = (r: number, x = 0, y = 0) =>
+  'M' +
+  [30, 90, 150, 210, 270, 330]
+    .map((a) => (x + r * cosine(a)).toFixed(1) + ' ' + (y + r * sine(a)).toFixed(1))
+    .join('L') +
+  'Z';
+const cosine = (degrees: number) => Math.cos((degrees * Math.PI) / 180);
+const sine = (degrees: number) => Math.sin((degrees * Math.PI) / 180);
 
-/** Labels and markers stay upright: only their place turns with the map. */
-const placed = ([x, y]: readonly [number, number], content: string, attributes = '') =>
-  '<g transform="translate(' + Math.round(x) + ' ' + Math.round(y) + ')"' + attributes + '>' + content + '</g>';
+// Shared by the markers on the map and in the list below it.
+const MARKER_COLOURS =
+  '<defs><linearGradient id="noise-face" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#4ae37f"/><stop offset="1" stop-color="#4ae37f"/></linearGradient>' +
+  '<linearGradient id="fire-outer" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#4ae37f"/><stop offset="1" stop-color="#38b96a"/></linearGradient>' +
+  '<linearGradient id="fire-inner" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#9dffc0"/><stop offset="1" stop-color="#4ae37f"/></linearGradient>' +
+  '<linearGradient id="gear-face" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#4ae37f"/><stop offset="1" stop-color="#4ae37f"/></linearGradient></defs>';
 
-const marker = (type: string, at: readonly [number, number]) =>
-  placed(at, '<g class="map-marker">' + MARKERS[type] + '</g>', ' data-marker="' + type + '"');
+const MARKERS: Record<string, string> = {
+  // A warning triangle with sound spreading from a point.
+  Noise:
+    '<path d="M0 -16 18.5 15H-18.5Z" fill="#050b07" stroke="#050b07" stroke-width="9" stroke-linejoin="round"/>' +
+    '<path d="M0 -16 18.5 15H-18.5Z" fill="url(#noise-face)" stroke="url(#noise-face)" stroke-width="5" stroke-linejoin="round"/>' +
+    '<g fill="none" stroke="#050b07" stroke-width="2.6" stroke-linecap="round"><path d="M-4.2 1.8A5.5 5.5 0 0 0 -4.2 10.2M4.2 1.8A5.5 5.5 0 0 1 4.2 10.2"/><path d="M-8.4 -1.2A10.5 10.5 0 0 0 -8.4 13.2M8.4 -1.2A10.5 10.5 0 0 1 8.4 13.2"/></g><circle cy="6" r="2.5" fill="#050b07"/>',
+  // A flame in three layers, hottest in the middle.
+  Fire:
+    '<path d="M2 -21C4 -13 14 -8 15 4 16 14 9 20 0 20S-16 14 -15 4C-14.5 -2 -11 -5 -10 -11 -7 -9 -5.5 -6 -5 -3 -1 -7 2 -13 2 -21Z" fill="url(#fire-outer)" stroke="#050b07" stroke-width="4" stroke-linejoin="round" paint-order="stroke"/>' +
+    '<path d="M2 -9C3 -3 10 0 10 8 10 14 6 18 0 18S-10 14 -10 8C-10 5 -8.5 3 -7.5 0 -5.5 1 -4.5 3 -4 5 -1 1 2 -3 2 -9Z" fill="url(#fire-inner)"/>' +
+    '<path d="M1 4C2 8 5.5 9 5.5 13 5.5 16 3 18 0 18S-5.5 16 -5.5 13C-5.5 9 0 8 1 4Z" fill="#050b07"/>',
+  Malfunction:
+    '<g fill="url(#gear-face)">' +
+    [0, 45, 90, 135, 180, 225, 270, 315]
+      .map((a) => '<path d="M-4.5 -12 -3.2 -20H3.2L4.5 -12Z" transform="rotate(' + a + ')"/>')
+      .join('') +
+    '<circle r="14"/></g><circle r="6" fill="#050b07"/>',
+};
 
-function corridor(direction: string, angle: number) {
-  const point = (along: number, across: number) =>
-      [along * cosine(angle) - across * sine(angle), along * sine(angle) + across * cosine(angle)] as const,
-    floor = [point(WALL, -8), point(CORRIDOR_END, -8), point(CORRIDOR_END, 8), point(WALL, 8)],
-    plates = new Pixels(),
-    walls = new Pixels();
-  for (const along of [31, 37, 43]) plates.line(point(along, -7), point(along, 7));
-  for (const side of [-8, -9, 8, 9]) walls.line(point(WALL, side), point(CORRIDOR_END, side));
-  const [x, y] = point(-20, 0);
+/** Keeps labels and markers readable while the map around them turns. */
+const upright = (x: number, y: number, content: string, attributes = '') =>
+  '<g transform="translate(' +
+  x.toFixed(1) +
+  ' ' +
+  y.toFixed(1) +
+  ')"' +
+  attributes +
+  '><g class="map-upright">' +
+  content +
+  '</g></g>';
+
+const marker = (type: string, x: number, y: number) =>
+  upright(x, y, '<g class="map-marker">' + MARKERS[type] + '</g>', ' data-marker="' + type + '"');
+
+function corridor(direction: string) {
   return (
     '<g data-corridor="' +
     direction +
-    '" class="map-corridor" style="--x:' +
-    Math.round(x) +
-    'px;--y:' +
-    Math.round(y) +
-    'px">' +
-    pathHTML(new Pixels().fill(floor), 'map-floor') +
-    pathHTML(plates, 'map-plates') +
-    pathHTML(walls, 'map-walls') +
-    '</g>'
+    '" transform="rotate(' +
+    DIRECTIONS[direction as keyof typeof DIRECTIONS] +
+    ')"><g class="map-corridor"><path class="map-floor" d="M' +
+    WALL +
+    ' -25H' +
+    CORRIDOR_END +
+    'V25H' +
+    WALL +
+    'Z"/><path class="map-plates" d="M94 -25V25M113 -25V25M132 -25V25"/><path class="map-walls" d="M' +
+    WALL +
+    ' -25H' +
+    CORRIDOR_END +
+    'M' +
+    WALL +
+    ' 25H' +
+    CORRIDOR_END +
+    '"/></g></g>'
   );
 }
 
 function legend(card: ExplorationCard) {
   const item = (picture: string, text: string) =>
-    '<li><svg viewBox="-7 -7 15 15" aria-hidden="true">' + picture + '</svg><span>' + text + '</span></li>';
+    '<li><svg viewBox="-22 -22 44 44" aria-hidden="true">' + picture + '</svg><span>' + text + '</span></li>';
   const count = (text: string, n: number) => text + ' <b>×' + n + '</b>';
   return (
     '<ul class="map-legend" aria-label="On this map">' +
     item(
-      '<path class="map-floor" d="M-6 -3H7V4H-6Z"/><path class="map-walls" d="M-6 -5H7V-3H-6ZM-6 4H7V6H-6Z"/>',
+      '<path class="map-floor" d="M-20 -11H20V11H-20Z"/><path class="map-walls" d="M-20 -11H20M-20 11H20"/>',
       count('Corridor', card.corridors.length),
     ) +
     (card.noiseMarkers.length ? item(MARKERS.Noise, count('Noise', card.noiseMarkers.length)) : '') +
@@ -324,53 +332,64 @@ function legend(card: ExplorationCard) {
   );
 }
 
-/** The map, turned to this angle. */
-function mapPicture(card: ExplorationCard, turn: number) {
-  const angleOf = (d: string) => DIRECTIONS[d as keyof typeof DIRECTIONS] + turn,
-    at = (angle: number, r: number) => [r * cosine(angle), r * sine(angle)] as const,
-    unknown = new Pixels(),
-    linked = new Pixels(),
-    ticks = new Pixels().ring(0, 0, RING);
-  for (const d of Object.keys(DIRECTIONS)) {
-    const open = card.corridors.some((c) => c === d);
-    (open ? linked : unknown).outline(hexagon(ROOM, ...at(angleOf(d), WALL + CORRIDOR_END), turn), open ? 0 : 2);
-  }
-  for (const picture of [unknown, linked]) picture.keep((x, y) => Math.hypot(x, y) < RING - 4);
-  for (let a = 0; a < 360; a += 10) ticks.line(at(a + turn, RING - (a % 30 ? 1 : 3)), at(a + turn, RING));
-  const room = hexagon(ROOM, 0, 0, turn),
-    type = card.roomType === 'ABC' ? 'A/B/C' : '?';
-  return (
-    pathHTML(unknown, 'map-neighbour') +
-    pathHTML(linked, 'map-neighbour linked') +
-    pathHTML(ticks, 'map-ticks') +
-    card.corridors.map((d) => corridor(d, angleOf(d))).join('') +
-    pathHTML(new Pixels().fill(room), 'map-room-floor') +
-    pathHTML(
-      new Pixels()
-        .outline(room)
-        .outline(hexagon(ROOM - 1, 0, 0, turn))
-        .outline(hexagon(ROOM - 4, 0, 0, turn), 1),
-      'map-room',
-    ) +
-    '<g class="map-content"><text class="map-room-type' +
+export function explorationDiagram(card: ExplorationCard | undefined) {
+  if (!card) return '';
+  const at = (d: string, r: number): [number, number] => {
+    const angle = DIRECTIONS[d as keyof typeof DIRECTIONS];
+    return [r * cosine(angle), r * sine(angle)];
+  };
+  const neighbours = Object.keys(DIRECTIONS)
+    .map(
+      (d) =>
+        '<path class="map-neighbour' +
+        (card.corridors.some((c) => c === d) ? ' linked' : '') +
+        '" d="' +
+        hexagon(ROOM, ...at(d, WALL + CORRIDOR_END)) +
+        '"/>',
+    )
+    .join('');
+  const ticks = Array.from({ length: 72 }, (_, i) => i * 5)
+    .map((a) => {
+      const inner = RING - (a % 30 ? 4 : 9);
+      return (
+        'M' +
+        (inner * cosine(a)).toFixed(1) +
+        ' ' +
+        (inner * sine(a)).toFixed(1) +
+        'L' +
+        (RING * cosine(a)).toFixed(1) +
+        ' ' +
+        (RING * sine(a)).toFixed(1)
+      );
+    })
+    .join('');
+  const compass = [
+    ['N', 0, -188],
+    ['E', 188, 0],
+    ['S', 0, 188],
+    ['W', -188, 0],
+  ] as const;
+  const type = card.roomType === 'ABC' ? 'A/B/C' : '?';
+  const room =
+    '<text class="map-room-type' +
     (type === '?' ? ' unknown' : '') +
     '" y="' +
-    (card.roomMarkers.length ? -8 : 0) +
+    (card.roomMarkers.length ? -22 : 0) +
     '">' +
     type +
     '</text>' +
-    card.roomMarkers.map((m, i) => marker(m, [card.roomMarkers.length === 2 ? i * 17 - 8 : 0, 9])).join('') +
-    '</g>' +
-    card.noiseMarkers.map((d) => marker('Noise', at(angleOf(d), 38))).join('') +
-    ['E', 'S', 'W', 'N']
-      .map((letter, i) => placed(at(i * 90 + turn, 63), '<text class="map-compass">' + letter + '</text>'))
-      .join('') +
-    '<path class="map-sweep" d="M-66 -66H66V-63H-66Z"/>'
-  );
-}
-
-export function explorationDiagram(card: ExplorationCard | undefined) {
-  if (!card) return '';
+    card.roomMarkers
+      .map(
+        (m, i) =>
+          '<g data-marker="' +
+          m +
+          '" transform="translate(' +
+          (card.roomMarkers.length === 2 ? i * 52 - 26 : 0) +
+          ' 28)"><g class="map-marker">' +
+          MARKERS[m] +
+          '</g></g>',
+      )
+      .join('');
   const desc =
     'Room and corridor layout. ' +
     card.corridors.join(', ') +
@@ -380,17 +399,43 @@ export function explorationDiagram(card: ExplorationCard | undefined) {
     (card.roomMarkers.join(', ') || 'none') +
     '.';
   return (
-    '<figure class="exploration-vector"><div class="map-frame"><svg class="map" viewBox="-66 -66 132 132" role="img" aria-label="' +
+    '<figure class="exploration-vector"><div class="map-frame"><svg class="map' +
+    (gyroEnabled ? ' live' : '') +
+    '" data-explore-rotation style="--turn:' +
+    shownAngle +
+    'deg" viewBox="-198 -198 396 396" role="img" aria-label="' +
     escapeHtml(desc) +
-    '"><title>' +
+    '" xmlns="http://www.w3.org/2000/svg"><title>' +
     escapeHtml(card.title) +
     '</title><desc>' +
     escapeHtml(desc) +
-    '</desc><g data-explore-map="' +
-    card.id +
-    '">' +
-    mapPicture(card, Math.round(wrapAngle(drawnAngle))) +
-    '</g></svg>' +
+    '</desc>' +
+    MARKER_COLOURS +
+    '<clipPath id="map-edge"><circle r="' +
+    (RING - 10) +
+    '"/></clipPath><circle class="map-ground" r="' +
+    RING +
+    '"/><g class="map-turn"><g clip-path="url(#map-edge)">' +
+    neighbours +
+    '</g><path class="map-ticks" d="' +
+    ticks +
+    '"/>' +
+    card.corridors.map((d) => corridor(d)).join('') +
+    '<path class="map-room" d="' +
+    hexagon(ROOM) +
+    '"/><path class="map-room-inner" d="' +
+    hexagon(ROOM - 9) +
+    '"/>' +
+    '<g class="map-content">' +
+    upright(0, 0, room) +
+    '</g>' +
+    card.noiseMarkers.map((d) => marker('Noise', ...at(d, 116))).join('') +
+    compass
+      .map(([letter, x, y]) =>
+        upright(x, y, '<text class="map-compass' + (letter === 'N' ? ' north' : '') + '">' + letter + '</text>'),
+      )
+      .join('') +
+    '</g><g class="map-sweep"><path d="M0 0 -88 -152.400A176 176 0 0 1 0 -176Z"/><path d="M0 0V-176"/></g></svg>' +
     cornerControls() +
     '</div>' +
     legend(card) +

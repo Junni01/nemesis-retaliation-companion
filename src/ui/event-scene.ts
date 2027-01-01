@@ -1,7 +1,6 @@
 import { EGG } from './nest';
 import { ICONS } from './html';
 import { art, cosine, DITHER, pathHTML, Pixels, sine } from './pixels';
-import { wave } from './radar';
 import { timeLines, type Tone, type TypedLine } from './typing';
 
 /**
@@ -179,34 +178,31 @@ const gauge = (cells: number) =>
   );
 
 /** Contacts come from the edge of the tracker towards you. */
-const contacts = () => {
-  const ring = (r: number) => pathHTML(new Pixels().ring(50, 52, r, 1, true)),
-    grid = new Pixels().ring(50, 52, 46, 1, true).ring(50, 52, 31, 1, true).ring(50, 52, 16, 1, true);
-  grid.line([4, 52], [96, 52]).line([50, 52], [50, 6], 1).line([50, 52], [18, 20], 1).line([50, 52], [82, 20], 1);
-  return svg(
+const contacts = () =>
+  svg(
     'event-contacts',
-    '0 0 101 54',
-    pathHTML(grid, 'tracker-grid') +
-      wave([10, 16, 22, 28, 34, 40, 46].map(ring), 'stage-ping') +
+    '0 0 200 108',
+    '<g class="tracker-grid"><path d="M8 102a92 92 0 0 1 184 0Z"/><path d="M39 102a61 61 0 0 1 122 0M69 102a31 31 0 0 1 62 0M100 102V10M100 102 35 37M100 102l65-65"/></g><path class="stage-ping" d="M8 102a92 92 0 0 1 184 0"/><path class="stage-ping late" d="M8 102a92 92 0 0 1 184 0"/>' +
       [15, 42, 63, 88, 112, 139, 164]
         .map((angle, i) => {
-          const near = 17 + ((i * 7) % 12),
-            far = 43 - near;
-          return (
-            '<path class="contact" d="' +
-            new Pixels().disc(50 + cosine(angle) * near, 52 - sine(angle) * near, 2).path() +
-            '" style="--x:' +
-            Math.round(cosine(angle) * far) +
-            'px;--y:' +
-            Math.round(-sine(angle) * far) +
-            'px;animation-delay:calc(var(--length) * ' +
-            (0.08 + ((i * 3) % 7) * 0.05).toFixed(2) +
-            ')"/>'
+          const near = 34 + ((i * 13) % 24);
+          const x = Math.cos((angle * Math.PI) / 180);
+          const y = Math.sin((angle * Math.PI) / 180);
+          const far = 86 - near;
+          return at(
+            Math.round(100 + x * near),
+            Math.round(102 - y * near),
+            '<circle class="contact" r="4.5" style="--x:' +
+              (x * far).toFixed(1) +
+              'px;--y:' +
+              (-y * far).toFixed(1) +
+              'px;animation-delay:calc(var(--length) * ' +
+              (0.08 + ((i * 3) % 7) * 0.05).toFixed(2) +
+              ')"/>',
           );
         })
         .join(''),
   );
-};
 
 const EGG_PLACES = [
   [-62, 6],

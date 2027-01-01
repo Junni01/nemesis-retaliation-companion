@@ -45,36 +45,6 @@ export class Pixels {
     return this;
   }
 
-  ring(cx: number, cy: number, r: number, width = 1, top = false) {
-    for (let y = Math.floor(cy - r - 1); y <= (top ? cy : cy + r + 1); y++)
-      for (let x = Math.floor(cx - r - 1); x <= cx + r + 1; x++) {
-        const distance = Math.hypot(x - cx, y - cy);
-        if (distance < r + 0.5 && distance >= r + 0.5 - width) this.set(x, y);
-      }
-    return this;
-  }
-
-  disc(cx: number, cy: number, r: number, shade = 1) {
-    for (let y = Math.floor(cy - r); y <= cy + r; y++)
-      for (let x = Math.floor(cx - r); x <= cx + r; x++)
-        if (Math.hypot(x - cx, y - cy) < r + 0.3 && DITHER[(y & 3) * 4 + (x & 3)] < shade * 16) this.set(x, y);
-    return this;
-  }
-
-  /** Keeps only what is allowed, for example inside a round frame. */
-  keep(allowed: (x: number, y: number) => boolean) {
-    for (const [y, row] of this.rows) for (const x of row) if (!allowed(x, y)) row.delete(x);
-    return this;
-  }
-
-  /** The same picture, one block wider on every side. */
-  grown() {
-    const wider = new Pixels();
-    for (const [y, row] of this.rows)
-      for (const x of row) for (const dy of [-1, 0, 1]) for (const dx of [-1, 0, 1]) wider.set(x + dx, y + dy);
-    return wider;
-  }
-
   /** One SVG path; neighbouring blocks on a row are joined. `size` is the width of a block. */
   path(size = 1) {
     let d = '';
