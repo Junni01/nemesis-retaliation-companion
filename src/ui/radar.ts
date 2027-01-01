@@ -26,9 +26,14 @@ const SWEEP = 1500;
 /** How long the wave takes from the middle to the contacts: none in the room, and the edge for the Queen. */
 const reach = ({ where, queen }: Contacts) => (queen ? 900 : where === 'room' ? 0 : 630);
 
-/** Milliseconds until a wave reaches the contacts, but at least this long. */
+/** An Intruder that comes into the room rushes in from the edge: when it flashes, and when it has arrived. */
+export const RUSH = [0, 260, 480, 680, 860, 1000];
+export const RUSH_TIME = RUSH.at(-1)!;
+
+/** Milliseconds until a wave finds the contacts, but at least this long. Those that rush in are found at the edge. */
 export function nextSweep(contacts: Contacts, earliest: number) {
-  const past = (Date.now() + earliest - reach(contacts) + SWEEP) % SWEEP;
+  const found = contacts.where === 'room' ? 900 : reach(contacts),
+    past = (Date.now() + earliest - found + SWEEP) % SWEEP;
   return earliest + ((SWEEP - past) % SWEEP);
 }
 

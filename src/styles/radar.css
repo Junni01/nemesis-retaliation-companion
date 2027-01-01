@@ -93,10 +93,14 @@
   stroke-width: 26;
   opacity: 0.35;
 }
-/* From the ceiling: it falls towards the screen and lands in the room. */
+/* It rushes in from the edge, closer with every flash, and stops in the room. The times are those of RUSH. */
+.stage .drop {
+  animation: none;
+}
 .drop.on .bloom {
-  transform-origin: 120px 124px;
-  animation: drop 0.4s steps(4) backwards;
+  animation:
+    rush 1s step-end,
+    blink 1.5s step-end 1s infinite;
 }
 .drop-ring {
   stroke: var(--glow);
@@ -104,9 +108,14 @@
   transform-origin: 120px 124px;
 }
 .drop.on .drop-ring {
-  animation: ping 1.5s ease-out 0.38s infinite backwards;
+  animation: ping 1.5s ease-out infinite backwards;
 }
-/* The view already shows them: only the build-up lets them fall. */
+.stage .drop.on .drop-ring {
+  animation-delay: 1s;
+  animation-fill-mode: none;
+  opacity: 0;
+}
+/* The view already shows them: only the build-up lets them rush in. */
 #view .drop .bloom {
   animation: none;
 }
@@ -166,10 +175,41 @@
     transform: translate(-7px, 3px);
   }
 }
-@keyframes drop {
-  from {
-    transform: scale(9);
-    opacity: 0;
+@keyframes rush {
+  0% {
+    transform: translate(52px, -90px);
+  }
+  14% {
+    transform: translate(52px, -90px);
+    opacity: 0.4;
+  }
+  26% {
+    transform: translate(34px, -82px);
+    opacity: 1;
+  }
+  38% {
+    transform: translate(34px, -82px);
+    opacity: 0.4;
+  }
+  48% {
+    transform: translate(37px, -56px);
+    opacity: 1;
+  }
+  59% {
+    transform: translate(37px, -56px);
+    opacity: 0.4;
+  }
+  68% {
+    transform: translate(13px, -44px);
+    opacity: 1;
+  }
+  78% {
+    transform: translate(13px, -44px);
+    opacity: 0.4;
+  }
+  86% {
+    transform: translate(11px, -20px);
+    opacity: 1;
   }
 }
 body:not(.fx) .radar-ping,

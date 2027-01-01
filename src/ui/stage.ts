@@ -5,7 +5,7 @@ import { explorationReadout } from './exploration-readout';
 import { drawEvent, eventPicture, eventScene, type EventScene } from './event-scene';
 import { escapeHtml } from './html';
 import { tokenRadar } from './noise-screens';
-import { consoleHTML, contactsFor, nextSweep, radarHTML } from './radar';
+import { consoleHTML, contactsFor, nextSweep, radarHTML, RUSH_TIME } from './radar';
 import { JAWS, vitalsHTML } from './pictures';
 import { drawNest, nestFor, nestHTML, type Nest } from './nest';
 import type { TypedLine } from './typing';
@@ -28,7 +28,7 @@ export interface Scene {
   /** The eggs shown above the report during bag development. */
   nest?: Nest;
   /** The motion tracker, with the moment each contact appears. */
-  radar?: { picture: string; contacts: number[]; calls: string[] };
+  radar?: { picture: string; contacts: number[]; calls: string[]; rushing?: boolean };
   /** The picture for an Event card. Its name follows the report. */
   event?: EventScene;
 }
@@ -108,8 +108,9 @@ export function sceneFor(cue: Cue, s: GameState): Scene | null {
     const type = TOKENS[shown.tokenId!]?.type || shown.title.replace(' token', ''),
       found = contactsFor(shown),
       room = found.where === 'room',
+      rushing = room && !found.queen && !!found.count,
       // One sweep reveals them all.
-      swept = nextSweep(found, room ? 1900 : 1300),
+      swept = nextSweep(found, room ? 1500 : 1300),
       times = Array.from({ length: found.count }, () => swept);
     return {
       ...scene(
@@ -129,12 +130,13 @@ export function sceneFor(cue: Cue, s: GameState): Scene | null {
                 : ['One alien', 'Two aliens', 'Three aliens', 'Four aliens'][found.count - 1],
         found.count ? 'danger' : 'calm',
         // The beat before the answer comes while they are still lit.
-        found.count ? swept + 450 : 2500 + uneven,
+        found.count ? swept + (rushing ? RUSH_TIME + 350 : 450) : 2500 + uneven,
       ),
       radar: {
         picture: tokenRadar(shown, true),
         contacts: times,
-        calls: room ? ['Scanning room…', 'Movement above…'] : ['Scanning corridor…'],
+        calls: room ? ['Scanning room…', 'Something is moving…'] : ['Scanning corridor…'],
+        rushing,
       },
     };
   }
@@ -244,13 +246,15 @@ export function drawTick(stage: HTMLElement, scene: Scene, progress: number, sti
     if (el && el.textContent !== text) el.textContent = text;
   };
   if (scene.radar) {
-    const { contacts, calls } = scene.radar,
+    const { contacts, calls, rushing } = scene.radar,
       found = contacts.filter((at) => progress * scene.wait >= at).length;
     stage.querySelectorAll('[data-contact]').forEach((el, i) => el.classList.toggle('on', i < found));
     set(
       'line',
       found
-        ? found + (found === 1 ? ' contact…' : ' contacts…')
+        ? rushing
+          ? 'Closing in…'
+          : found + (found === 1 ? ' contact…' : ' contacts…')
         : calls[Math.min(calls.length - 1, Math.floor(progress * calls.length))],
     );
     return;
