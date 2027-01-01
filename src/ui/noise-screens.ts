@@ -165,9 +165,8 @@ export function noiseRollReveal(r: Result) {
       '</h1><div class="choices">' +
       choice('Hostiles', 'The largest enters your room and attacks.', 'attack') +
       choice('Known signal', 'Remove the Noise marker and look closer.', 'token:Noise marker') +
-      choice('No visual', 'Place 1 Noise marker.', 'done') +
-      '</div><div class="actions">' +
-      button('No ' + corridor + ' here', 'done') +
+      '</div><p class="note"><strong>No visual:</strong> place 1 Noise marker.</p><div class="actions">' +
+      button('Acknowledged', 'done', 'primary') +
       '</div>' +
       helpHTML(
         rule(

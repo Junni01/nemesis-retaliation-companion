@@ -283,9 +283,16 @@ button.choice:hover:active * {
     display: none;
   }
 }
+/* The radar is wider than it is tall, so a phone needs less height for it. */
+@media (max-width: 599px) {
+  .console-picture:has(> .radar) {
+    height: min(62vw, 33dvh);
+  }
+}
 /* Small phones: all three noise actions fit without scrolling, and the tab already says Noise. */
 @media (max-width: 799px) and (max-height: 640px) {
-  .console-picture {
+  .console-picture,
+  .console-picture:has(> .radar) {
     height: 25dvh;
   }
   .console-side h1:has(+ .choices > [data-a='noise']) {
