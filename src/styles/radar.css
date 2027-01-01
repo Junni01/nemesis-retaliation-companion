@@ -1,38 +1,60 @@
 /* The radar, the map and their relatives are drawn with thin beams, as on a vector monitor: smooth lines, no blocks. */
-.radar svg {
-  position: absolute;
-  inset: 0;
+.radar svg,
+.event-contacts {
+  display: block;
   width: 100%;
   height: 100%;
-  overflow: visible;
   fill: none;
   stroke: var(--tone);
   stroke-width: 1.5;
 }
-.radar-sweep {
+.radar svg {
   position: absolute;
-  inset: 3.3%;
-  clip-path: circle(50%);
-  background: conic-gradient(#0000 0 68%, var(--tone));
-  opacity: 0.38;
-  animation: sweep 4s linear infinite;
-  animation-delay: var(--at);
+  inset: 0;
 }
-.stage .radar-sweep {
-  opacity: 0.6;
+/* The sweep is a wave from you to the edge, as on a motion tracker: a bright front with a broad glow behind it. */
+.radar-sweep,
+.radar-ping {
+  transform-origin: 120px 124px;
+  animation: wave 3s linear var(--at, 0s) infinite;
+}
+.radar-sweep {
+  stroke: none;
+}
+.radar-ping {
+  stroke: var(--hi);
+  stroke-width: 4;
+}
+.stage :is(.radar-sweep, .radar-ping) {
   animation-duration: 1.5s;
+}
+.wave-tail {
+  stop-color: var(--glow);
+  stop-opacity: 0;
+}
+.wave-glow {
+  stop-color: var(--glow);
+  stop-opacity: 0.5;
+}
+.wave-front {
+  stop-color: var(--hi);
+}
+.bloom {
+  stroke: none;
+}
+.bloom-core {
+  stop-color: var(--hi);
+}
+.bloom-glow {
+  stop-color: var(--glow);
+  stop-opacity: 0.7;
 }
 .radar-grid {
-  opacity: 0.38;
+  opacity: 0.6;
 }
-.radar .radar-ping {
-  stroke-width: 2.5;
-  transform-origin: 120px 120px;
-  animation: ping 3s ease-out infinite;
-  animation-delay: var(--at);
-}
-.stage .radar .radar-ping {
-  animation-duration: 1.5s;
+.radar-panel {
+  fill: var(--line);
+  stroke: none;
 }
 .radar-room {
   fill: var(--bg);
@@ -43,58 +65,52 @@
   stroke: var(--glow);
   animation: alarm 1s ease-in-out infinite;
 }
+/* With contacts, the wave and the flashes share one beat. */
+.radar:has(.blip) :is(.radar-ping, .radar-sweep) {
+  animation-duration: 1.5s;
+}
 .blip {
   visibility: hidden;
   stroke: none;
+  animation: blink 1.5s step-end calc(var(--at) + var(--reach)) infinite;
 }
 .blip.on {
   visibility: visible;
 }
-.pip {
-  fill: var(--hi);
-}
-.pip-glow {
-  fill: var(--glow);
-  opacity: 0.3;
-}
 /*
- * The tracker sees them only in flashes: each one fades in steps, and the next is somewhere else.
+ * The wave lights them all at once as it reaches them. They fade in steps, and the next one finds them somewhere else.
  * They wait in the dark: restless, but they come no closer.
  */
-.blip:not(.drop):not(.queen).on {
+.blip:not(.drop):not(.queen) {
   animation:
-    blink 1.5s step-end infinite,
-    lurk 6s step-end infinite;
-  animation-delay: 0s, calc(var(--i) * -1.5s);
-}
-/* In the build-up each starts with a flash as it is found. Later they are out of step with each other. */
-#view .blip:not(.drop):not(.queen).on {
-  animation-delay: calc(var(--i) * -0.4s), calc(var(--i) * -1.9s);
+    blink 1.5s step-end calc(var(--at) + var(--reach)) infinite,
+    lurk 6s step-end calc(var(--at) + var(--reach) - var(--i) * 1.5s) infinite;
 }
 .blip.queen {
   stroke: var(--hi);
   stroke-width: 9;
-  animation: blink 1.5s step-end infinite;
+}
+.queen-glow {
+  stroke: var(--glow);
+  stroke-width: 26;
+  opacity: 0.35;
 }
 /* From the ceiling: it falls towards the screen and lands in the room. */
-.drop .pip {
-  transform-origin: 120px 120px;
-  animation:
-    drop 0.4s steps(4) backwards,
-    blink 1.5s step-end 0.4s infinite;
+.drop.on .bloom {
+  transform-origin: 120px 124px;
+  animation: drop 0.4s steps(4) backwards;
 }
 .drop-ring {
   stroke: var(--glow);
   stroke-width: 4;
-  transform-origin: 120px 120px;
-  animation: ping 1.2s ease-out 0.38s infinite backwards;
+  transform-origin: 120px 124px;
 }
-.console-picture .drop .pip {
-  fill: var(--hi);
+.drop.on .drop-ring {
+  animation: ping 1.5s ease-out 0.38s infinite backwards;
 }
 /* The view already shows them: only the build-up lets them fall. */
-#view .drop .pip {
-  animation: blink 1.5s step-end infinite;
+#view .drop .bloom {
+  animation: none;
 }
 .hex-map path {
   stroke: var(--glow);
@@ -108,9 +124,19 @@
   opacity: 0.3;
   animation: unknown 3.6s ease-in-out infinite;
 }
-@keyframes sweep {
+@keyframes wave {
+  from {
+    transform: scale(0.2);
+    opacity: var(--lit, 1);
+  }
+  60% {
+    transform: none;
+    opacity: var(--lit, 1);
+  }
+  72%,
   to {
-    transform: rotate(1turn);
+    transform: none;
+    opacity: 0;
   }
 }
 @keyframes blink {
@@ -156,32 +182,16 @@ body:not(.fx) .radar-sweep {
   fill: none;
   stroke-width: 2;
 }
-.event-contacts {
-  fill: none;
-}
 /* 4. Contacts close in. */
-.event-contacts .tracker-grid {
-  stroke: var(--line);
-  stroke-width: 1;
-}
-.event-contacts .stage-ping {
-  stroke: var(--tone);
-  stroke-width: 2;
-  transform-origin: 100px 102px;
-  opacity: 0;
-  animation: ping 1s ease-out infinite;
-}
-.event-contacts .stage-ping.late {
-  animation-delay: 0.5s;
-}
 .contact {
-  fill: var(--hi);
+  stroke: none;
   animation:
     close-in calc(var(--length) * 0.6) steps(6) backwards,
-    blink 1.5s step-end infinite;
+    blink 1.5s step-end -1s infinite;
 }
 @media (prefers-reduced-motion: reduce) {
-  .radar .radar-ping {
+  .radar-ping,
+  .radar-sweep {
     opacity: 0.2;
   }
 }

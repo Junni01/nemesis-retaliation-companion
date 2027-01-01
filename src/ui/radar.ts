@@ -1,5 +1,6 @@
 import type { Result } from '../game/types';
 import { TOKENS } from '../data/tokens';
+import { arc, BASE, bloom, PANEL, point, trackerHTML } from './tracker';
 
 /** Intruders found by the radar: lurking in the corridor, or in the room itself. */
 export interface Contacts {
@@ -20,12 +21,19 @@ export interface Radar {
   scanning?: boolean;
 }
 
-const PIPS = [
-  [137, 42],
-  [98, 55],
-  [165, 71],
-  [64, 82],
-];
+/** Milliseconds between waves while there are contacts. Every radar keeps the same beat, so they never jump. */
+const SWEEP = 1500;
+/** How long the wave takes from the middle to the contacts: none in the room, and the edge for the Queen. */
+const reach = ({ where, queen }: Contacts) => (queen ? 900 : where === 'room' ? 0 : 630);
+
+/** Milliseconds until a wave reaches the contacts, but at least this long. */
+export function nextSweep(contacts: Contacts, earliest: number) {
+  const past = (Date.now() + earliest - reach(contacts) + SWEEP) % SWEEP;
+  return earliest + ((SWEEP - past) % SWEEP);
+}
+
+/** Far enough apart to be counted. */
+const PLACES = [point(82, 106), point(88, 62), point(84, 146), point(86, 28)];
 
 /** What a drawn token puts on the radar. */
 export function contactsFor(r: Result): Contacts {
@@ -41,52 +49,64 @@ export function contactsFor(r: Result): Contacts {
   return { where, count: adults + drones, drones, queen: false };
 }
 
-/** The room is in the middle, with contacts around it. Directions on the board are not shown. */
+const [x, y] = BASE;
+const ROOM = 'm' + x + ' ' + (y - 21) + ' 18 10.500v21L' + x + ' ' + (y + 21) + 'l-18-10.500v-21Z';
+
+/** The room is at the bottom, with contacts ahead of it. Directions on the board are not shown. */
 export function radarHTML({ alarm, contacts, secret, scanning }: Radar) {
   const hidden = secret ? ' radar-secret' : '',
-    contact = 'blip' + (scanning ? '' : ' on');
-  let pips = '';
-  if (contacts?.queen) pips = '<circle class="' + contact + ' queen" data-contact cx="120" cy="120" r="112"/>';
-  else if (contacts?.where === 'room' && contacts.count)
-    pips =
+    contact = 'blip' + (scanning ? '' : ' on'),
+    // The build-up and the screen behind it can both hold a radar.
+    id = scanning || secret ? 'scan' : 'view';
+  let blips = '';
+  if (contacts?.queen)
+    blips =
       '<g class="' +
       contact +
-      ' drop" data-contact><circle class="drop-ring" cx="120" cy="120" r="34"/><circle class="pip" cx="120" cy="120" r="11"/></g>';
+      ' queen" data-contact><path class="queen-glow" d="' +
+      arc(104) +
+      '"/><path d="' +
+      arc(104) +
+      '"/></g>';
+  else if (contacts?.where === 'room' && contacts.count)
+    blips =
+      '<g class="' +
+      contact +
+      ' drop" data-contact><circle class="drop-ring" cx="' +
+      x +
+      '" cy="' +
+      y +
+      '" r="34"/>' +
+      bloom(id, BASE, 24) +
+      '</g>';
   else if (contacts)
-    pips = PIPS.slice(0, contacts.count)
-      .map(([x, y], i) => {
-        const drone = i >= contacts.count - contacts.drones;
-        return (
+    blips = PLACES.slice(0, contacts.count)
+      .map(
+        (place, i) =>
           '<g class="' +
           contact +
           '" data-contact style="--i:' +
           i +
-          '"><circle class="pip-glow" cx="' +
-          x +
-          '" cy="' +
-          y +
-          '" r="' +
-          (drone ? 14 : 11) +
-          '"/><circle class="pip" cx="' +
-          x +
-          '" cy="' +
-          y +
-          '" r="' +
-          (drone ? 8 : 5.5) +
-          '"/></g>'
-        );
-      })
+          '">' +
+          bloom(id, place, i >= contacts.count - contacts.drones ? 29 : 21) +
+          '</g>',
+      )
       .join('');
   return (
     '<div class="radar' +
     (alarm && !secret ? ' alarm' : '') +
     '" style="--at:-' +
     (Date.now() % 12000) +
-    'ms" aria-hidden="true"><i class="radar-sweep"></i><svg viewBox="0 0 240 240"><g class="radar-grid"><circle cx="120" cy="120" r="112"/><circle cx="120" cy="120" r="75"/><circle cx="120" cy="120" r="38"/><path d="M120 158v74M8 120h74M158 120h74M120 82V8' +
-    '"/></g><circle class="radar-ping" cx="120" cy="120" r="112"/>' +
-    '<path class="radar-room" d="m120 97 20 11.500v23L120 143l-20-11.500v-23Z"/>' +
-    (alarm ? '<path class="radar-alarm' + hidden + '" d="m120 97 20 11.500v23L120 143l-20-11.500v-23Z"/>' : '') +
-    pips +
+    'ms' +
+    (contacts ? ';--reach:' + (reach(contacts) - SWEEP) + 'ms' : '') +
+    '" aria-hidden="true"><svg viewBox="0 0 240 164">' +
+    trackerHTML(id) +
+    PANEL +
+    '<path class="radar-room" d="' +
+    ROOM +
+    '"/>' +
+    (alarm ? '<path class="radar-alarm' + hidden + '" d="' + ROOM + '"/>' : '') +
+    blips +
     '</svg></div>'
   );
 }

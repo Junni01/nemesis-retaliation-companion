@@ -1,3 +1,4 @@
+import { point, trackerHTML } from './tracker';
 import { EGG } from './nest';
 import { ICONS } from './html';
 import { art, cosine, DITHER, pathHTML, Pixels, sine } from './pixels';
@@ -181,24 +182,23 @@ const gauge = (cells: number) =>
 const contacts = () =>
   svg(
     'event-contacts',
-    '0 0 200 108',
-    '<g class="tracker-grid"><path d="M8 102a92 92 0 0 1 184 0Z"/><path d="M39 102a61 61 0 0 1 122 0M69 102a31 31 0 0 1 62 0M100 102V10M100 102 35 37M100 102l65-65"/></g><path class="stage-ping" d="M8 102a92 92 0 0 1 184 0"/><path class="stage-ping late" d="M8 102a92 92 0 0 1 184 0"/>' +
+    '0 0 240 126',
+    trackerHTML('event') +
       [15, 42, 63, 88, 112, 139, 164]
         .map((angle, i) => {
-          const near = 34 + ((i * 13) % 24);
-          const x = Math.cos((angle * Math.PI) / 180);
-          const y = Math.sin((angle * Math.PI) / 180);
-          const far = 86 - near;
+          const near = 40 + ((i * 13) % 28);
+          const from = point(104, angle);
+          const to = point(near, angle);
           return at(
-            Math.round(100 + x * near),
-            Math.round(102 - y * near),
-            '<circle class="contact" r="4.5" style="--x:' +
-              (x * far).toFixed(1) +
+            to[0],
+            to[1],
+            '<circle class="contact" fill="url(#bloom-event)" r="16" style="--x:' +
+              (from[0] - to[0]).toFixed(1) +
               'px;--y:' +
-              (-y * far).toFixed(1) +
+              (from[1] - to[1]).toFixed(1) +
               'px;animation-delay:calc(var(--length) * ' +
               (0.08 + ((i * 3) % 7) * 0.05).toFixed(2) +
-              ')"/>',
+              '),-1s"/>',
           );
         })
         .join(''),

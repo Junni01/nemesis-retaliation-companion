@@ -5,7 +5,7 @@ import { explorationReadout } from './exploration-readout';
 import { drawEvent, eventPicture, eventScene, type EventScene } from './event-scene';
 import { escapeHtml } from './html';
 import { tokenRadar } from './noise-screens';
-import { consoleHTML, contactsFor, radarHTML } from './radar';
+import { consoleHTML, contactsFor, nextSweep, radarHTML } from './radar';
 import { JAWS, vitalsHTML } from './pictures';
 import { drawNest, nestFor, nestHTML, type Nest } from './nest';
 import type { TypedLine } from './typing';
@@ -108,8 +108,9 @@ export function sceneFor(cue: Cue, s: GameState): Scene | null {
     const type = TOKENS[shown.tokenId!]?.type || shown.title.replace(' token', ''),
       found = contactsFor(shown),
       room = found.where === 'room',
-      first = (room ? 1900 : 1300) + uneven,
-      times = Array.from({ length: found.count }, (_, i) => first + i * 480);
+      // One sweep reveals them all.
+      swept = nextSweep(found, room ? 1900 : 1300),
+      times = Array.from({ length: found.count }, () => swept);
     return {
       ...scene(
         room ? 'Proximity alert' : 'Investigating signal',
@@ -127,7 +128,8 @@ export function sceneFor(cue: Cue, s: GameState): Scene | null {
                 ? 'One larva'
                 : ['One alien', 'Two aliens', 'Three aliens', 'Four aliens'][found.count - 1],
         found.count ? 'danger' : 'calm',
-        found.count ? times.at(-1)! + 650 : 2500 + uneven,
+        // The beat before the answer comes while they are still lit.
+        found.count ? swept + 450 : 2500 + uneven,
       ),
       radar: {
         picture: tokenRadar(shown, true),

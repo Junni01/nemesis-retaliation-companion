@@ -317,7 +317,7 @@ for(const [id,mode,alive,answer,contacts,where] of [
 ['blank-0','Hazard',true,'No contact',0],['adult-12','Hazard',true,'Adult',1,'drop'],['drone-6','Hazard',true,'Drone',1,'drop'],['larva-0','Hazard',true,'Larva',1,'drop'],['queen-0','Hazard',true,'The Queen',1,'queen'],['queen-0','Hazard',false,'Drone',1,'drop']]){
 run(`s=fresh(3);undoStack=[];if(!${alive}){s.discards.queen.push(...s.decks.queen);s.decks.queen=[]}for(const k in s.reserve)s.reserve[k]=s.reserve[k].filter(x=>x!=='${id}');s.bag=['${id}',...s.bag.filter(x=>x!=='${id}')];Math.random=()=>0;resolveToken('${mode}');normalizeQueenInstructions(s)`);
 scene=JSON.parse(run("JSON.stringify(sceneFor('token',s))"));const label=[id,mode,alive].join(' '),view=run('screenHTML(s)');
-assert.equal(scene.answer,answer,label);assert.equal(scene.radar.contacts.length,contacts,label);assert.equal(scene.tone,contacts?'danger':'calm',label);assert(scene.wait<=4500,label+' '+scene.wait);
+assert.equal(scene.answer,answer,label);assert.equal(scene.radar.contacts.length,contacts,label);assert(new Set(scene.radar.contacts).size<=1,'One sweep reveals them all');assert.equal(scene.tone,contacts?'danger':'calm',label);assert(scene.wait<=4500,label+' '+scene.wait);
 for(const [picture,name] of [[scene.radar.picture,'blip'],[view,'blip on']]){assert.equal(picture.split('data-contact').length-1,contacts,label);if(contacts)assert(picture.includes('class="'+name+(where?' '+where:'')+'"'),label)}}
 run("s=fresh(3);undoStack=[];Math.random=()=>.35;rollNoise()");let rolled=run("sceneHTML(sceneFor('noise',s))");
 assert(rolled.includes('Scanning sector')&&!rolled.includes('Corridor 3'),'The corridor stays hidden until the answer');
