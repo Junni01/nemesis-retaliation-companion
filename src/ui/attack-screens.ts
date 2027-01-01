@@ -6,17 +6,10 @@ import { attackModifiers, helpHTML } from './reminders';
 export function attackerChoices(selected: string | undefined, inline = false) {
   return (
     '<div class="choices attackers">' +
-    (
-      [
-        ['adult', 'Adult'],
-        ['drone', 'Drone'],
-        ['queen', 'Queen'],
-        ['larva', 'Larva'],
-      ] as const
-    )
-      .map(([picture, type]) =>
+    (['Adult', 'Drone', 'Queen', 'Larva'] as const)
+      .map((type) =>
         actionRow(
-          picture,
+          type,
           type,
           (inline ? 'selectinline:' : 'selectattacker:') + type,
           '',

@@ -1,6 +1,6 @@
 import { point, trackerHTML } from './tracker';
 import { EGG } from './nest';
-import { ICONS } from './html';
+import { contact } from './html';
 import { art, cosine, DITHER, pathHTML, Pixels, sine } from './pixels';
 import { timeLines, type Tone, type TypedLine } from './typing';
 
@@ -226,7 +226,7 @@ const eggs = (name: string, extra = '') =>
     ).join('') + extra,
   );
 /** They circle the eggs: left and right at one pace, up and down at the same pace a quarter later. */
-const DRONE = pathHTML(art(ICONS.drone, -8, -8), 'drone', 1.5);
+const DRONE = pathHTML(contact('Drone', -0.5, -0.5), 'drone');
 const drones = () =>
   repeat(3, (i) => {
     const turn = i * 120 + 20;

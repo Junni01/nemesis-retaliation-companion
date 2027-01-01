@@ -45,6 +45,16 @@ export class Pixels {
     return this;
   }
 
+  /** A round dot, or a ring when it has a hole. */
+  disc(r: number, x: number, y: number, hole = -1) {
+    for (let row = Math.ceil(y - r); row <= y + r; row++)
+      for (let column = Math.ceil(x - r); column <= x + r; column++) {
+        const distance = Math.hypot(column - x, row - y);
+        if (distance <= r && distance > hole) this.set(column, row);
+      }
+    return this;
+  }
+
   /** Clears every block inside this shape. */
   cut(points: readonly Point[]) {
     for (const [y, row] of this.rows) for (const x of row) if (inside(points, x, y)) row.delete(x);
