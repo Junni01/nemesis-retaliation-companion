@@ -30,10 +30,7 @@
         "text": "Fire does not disable a Room Action, but ending your turn in a burning room costs 1 HP. Keep the room’s limits on Secure tokens and Malfunctions."
       }
     ],
-    "sources": [
-      "Official Rooms Help Sheet · room 10",
-      "Rulebook · pages 12–13, 19–20 and 23"
-    ]
+    "sources": ["Official Rooms Help Sheet · room 10", "Rulebook · pages 12–13, 19–20 and 23"]
   },
   {
     "title": "Armory",
@@ -57,10 +54,7 @@
         "text": "Fire does not disable a Room Action, but ending your turn in a burning room costs 1 HP. Keep the room’s limits on Secure tokens and Malfunctions."
       }
     ],
-    "sources": [
-      "Official Rooms Help Sheet · room 5",
-      "Rulebook · pages 12–13, 19–20 and 23"
-    ]
+    "sources": ["Official Rooms Help Sheet · room 5", "Rulebook · pages 12–13, 19–20 and 23"]
   },
   {
     "title": "Cooling System",
@@ -97,10 +91,7 @@
         "text": "Fire does not disable a Room Action, but ending your turn in a burning room costs 1 HP. Keep the room’s limits on Secure tokens and Malfunctions."
       }
     ],
-    "sources": [
-      "Official Rooms Help Sheet · room 21",
-      "Rulebook · pages 12–13, 19–20 and 23"
-    ]
+    "sources": ["Official Rooms Help Sheet · room 21", "Rulebook · pages 12–13, 19–20 and 23"]
   },
   {
     "title": "Decontamination Room",
@@ -129,10 +120,7 @@
         "text": "Fire does not disable a Room Action, but ending your turn in a burning room costs 1 HP. Keep the room’s limits on Secure tokens and Malfunctions."
       }
     ],
-    "sources": [
-      "Official Rooms Help Sheet · room 13",
-      "Rulebook · pages 12–13, 19–20 and 23"
-    ]
+    "sources": ["Official Rooms Help Sheet · room 13", "Rulebook · pages 12–13, 19–20 and 23"]
   },
   {
     "title": "Door Control Room",
@@ -156,10 +144,7 @@
         "text": "Fire does not disable a Room Action, but ending your turn in a burning room costs 1 HP. Keep the room’s limits on Secure tokens and Malfunctions."
       }
     ],
-    "sources": [
-      "Official Rooms Help Sheet · room 6",
-      "Rulebook · pages 12–13, 19–20 and 23"
-    ]
+    "sources": ["Official Rooms Help Sheet · room 6", "Rulebook · pages 12–13, 19–20 and 23"]
   },
   {
     "title": "Drilling Station",
@@ -192,10 +177,7 @@
         "text": "Fire does not disable a Room Action, but ending your turn in a burning room costs 1 HP. Keep the room’s limits on Secure tokens and Malfunctions."
       }
     ],
-    "sources": [
-      "Official Rooms Help Sheet · room 17",
-      "Rulebook · pages 12–13, 19–20 and 23"
-    ]
+    "sources": ["Official Rooms Help Sheet · room 17", "Rulebook · pages 12–13, 19–20 and 23"]
   },
   {
     "title": "Emergency Room",
@@ -224,10 +206,7 @@
         "text": "Fire does not disable a Room Action, but ending your turn in a burning room costs 1 HP. Keep the room’s limits on Secure tokens and Malfunctions."
       }
     ],
-    "sources": [
-      "Official Rooms Help Sheet · room 3",
-      "Rulebook · pages 12–13, 19–20 and 23"
-    ]
+    "sources": ["Official Rooms Help Sheet · room 3", "Rulebook · pages 12–13, 19–20 and 23"]
   },
   {
     "title": "Escape Shuttle",
@@ -256,10 +235,7 @@
         "text": "Fire does not disable a Room Action, but ending your turn in a burning room costs 1 HP. Keep the room’s limits on Secure tokens and Malfunctions."
       }
     ],
-    "sources": [
-      "Official Rooms Help Sheet · room 24",
-      "Rulebook · pages 12–13, 19–20 and 23"
-    ]
+    "sources": ["Official Rooms Help Sheet · room 24", "Rulebook · pages 12–13, 19–20 and 23"]
   },
   {
     "title": "Experimental Military Lab",
@@ -283,10 +259,7 @@
         "text": "Fire does not disable a Room Action, but ending your turn in a burning room costs 1 HP. Keep the room’s limits on Secure tokens and Malfunctions."
       }
     ],
-    "sources": [
-      "Official Rooms Help Sheet · room 11",
-      "Rulebook · pages 12–13, 19–20 and 23"
-    ]
+    "sources": ["Official Rooms Help Sheet · room 11", "Rulebook · pages 12–13, 19–20 and 23"]
   },
   {
     "title": "Gunnery Room",
@@ -319,10 +292,7 @@
         "text": "Fire does not disable a Room Action, but ending your turn in a burning room costs 1 HP. Keep the room’s limits on Secure tokens and Malfunctions."
       }
     ],
-    "sources": [
-      "Official Rooms Help Sheet · room 8",
-      "Rulebook · pages 12–13, 19–20 and 23"
-    ]
+    "sources": ["Official Rooms Help Sheet · room 8", "Rulebook · pages 12–13, 19–20 and 23"]
   },
   {
     "title": "Hibernatorium",
@@ -359,10 +329,7 @@
         "text": "Fire does not disable a Room Action, but ending your turn in a burning room costs 1 HP. Keep the room’s limits on Secure tokens and Malfunctions."
       }
     ],
-    "sources": [
-      "Official Rooms Help Sheet · room 18",
-      "Rulebook · pages 12–13, 19–20 and 23"
-    ]
+    "sources": ["Official Rooms Help Sheet · room 18", "Rulebook · pages 12–13, 19–20 and 23"]
   },
   {
     "title": "Landing Zone",
@@ -403,10 +370,7 @@
         "text": "Fire does not disable a Room Action, but ending your turn in a burning room costs 1 HP. Keep the room’s limits on Secure tokens and Malfunctions."
       }
     ],
-    "sources": [
-      "Official Rooms Help Sheet · room 14",
-      "Rulebook · pages 12–13, 19–20 and 23"
-    ]
+    "sources": ["Official Rooms Help Sheet · room 14", "Rulebook · pages 12–13, 19–20 and 23"]
   },
   {
     "title": "Life Support Control \"A\"",
@@ -435,10 +399,7 @@
         "text": "Fire does not disable a Room Action, but ending your turn in a burning room costs 1 HP. Keep the room’s limits on Secure tokens and Malfunctions."
       }
     ],
-    "sources": [
-      "Official Rooms Help Sheet · room 15",
-      "Rulebook · pages 12–13, 19–20 and 23"
-    ]
+    "sources": ["Official Rooms Help Sheet · room 15", "Rulebook · pages 12–13, 19–20 and 23"]
   },
   {
     "title": "Life Support Control \"B\"",
@@ -471,10 +432,7 @@
         "text": "Fire does not disable a Room Action, but ending your turn in a burning room costs 1 HP. Keep the room’s limits on Secure tokens and Malfunctions."
       }
     ],
-    "sources": [
-      "Official Rooms Help Sheet · room 19",
-      "Rulebook · pages 12–13, 19–20 and 23"
-    ]
+    "sources": ["Official Rooms Help Sheet · room 19", "Rulebook · pages 12–13, 19–20 and 23"]
   },
   {
     "title": "Life Support Control \"C\"",
@@ -503,10 +461,7 @@
         "text": "Fire does not disable a Room Action, but ending your turn in a burning room costs 1 HP. Keep the room’s limits on Secure tokens and Malfunctions."
       }
     ],
-    "sources": [
-      "Official Rooms Help Sheet · room 22",
-      "Rulebook · pages 12–13, 19–20 and 23"
-    ]
+    "sources": ["Official Rooms Help Sheet · room 22", "Rulebook · pages 12–13, 19–20 and 23"]
   },
   {
     "title": "Nest",
@@ -547,10 +502,7 @@
         "text": "Fire does not disable a Room Action, but ending your turn in a burning room costs 1 HP. Keep the room’s limits on Secure tokens and Malfunctions."
       }
     ],
-    "sources": [
-      "Official Rooms Help Sheet · room 25",
-      "Rulebook · pages 12–13, 19–20 and 23"
-    ]
+    "sources": ["Official Rooms Help Sheet · room 25", "Rulebook · pages 12–13, 19–20 and 23"]
   },
   {
     "title": "Pressure Control",
@@ -579,10 +531,7 @@
         "text": "Fire does not disable a Room Action, but ending your turn in a burning room costs 1 HP. Keep the room’s limits on Secure tokens and Malfunctions."
       }
     ],
-    "sources": [
-      "Official Rooms Help Sheet · room 9",
-      "Rulebook · pages 12–13, 19–20 and 23"
-    ]
+    "sources": ["Official Rooms Help Sheet · room 9", "Rulebook · pages 12–13, 19–20 and 23"]
   },
   {
     "title": "Reactor",
@@ -615,10 +564,7 @@
         "text": "Fire does not disable a Room Action, but ending your turn in a burning room costs 1 HP. Keep the room’s limits on Secure tokens and Malfunctions."
       }
     ],
-    "sources": [
-      "Official Rooms Help Sheet · room 23",
-      "Rulebook · pages 12–13, 19–20 and 23"
-    ]
+    "sources": ["Official Rooms Help Sheet · room 23", "Rulebook · pages 12–13, 19–20 and 23"]
   },
   {
     "title": "Security Robot Room",
@@ -647,10 +593,7 @@
         "text": "Fire does not disable a Room Action, but ending your turn in a burning room costs 1 HP. Keep the room’s limits on Secure tokens and Malfunctions."
       }
     ],
-    "sources": [
-      "Official Rooms Help Sheet · room 7",
-      "Rulebook · pages 12–13, 19–20 and 23"
-    ]
+    "sources": ["Official Rooms Help Sheet · room 7", "Rulebook · pages 12–13, 19–20 and 23"]
   },
   {
     "title": "Server Room",
@@ -683,10 +626,7 @@
         "text": "Fire does not disable a Room Action, but ending your turn in a burning room costs 1 HP. Keep the room’s limits on Secure tokens and Malfunctions."
       }
     ],
-    "sources": [
-      "Official Rooms Help Sheet · room 20",
-      "Rulebook · pages 12–13, 19–20 and 23"
-    ]
+    "sources": ["Official Rooms Help Sheet · room 20", "Rulebook · pages 12–13, 19–20 and 23"]
   },
   {
     "title": "Shelter",
@@ -715,10 +655,7 @@
         "text": "Fire does not disable a Room Action, but ending your turn in a burning room costs 1 HP. Keep the room’s limits on Secure tokens and Malfunctions."
       }
     ],
-    "sources": [
-      "Official Rooms Help Sheet · room 2",
-      "Rulebook · pages 12–13, 19–20 and 23"
-    ]
+    "sources": ["Official Rooms Help Sheet · room 2", "Rulebook · pages 12–13, 19–20 and 23"]
   },
   {
     "title": "Sprinklers Control",
@@ -742,10 +679,7 @@
         "text": "Fire does not disable a Room Action, but ending your turn in a burning room costs 1 HP. Keep the room’s limits on Secure tokens and Malfunctions."
       }
     ],
-    "sources": [
-      "Official Rooms Help Sheet · room 1",
-      "Rulebook · pages 12–13, 19–20 and 23"
-    ]
+    "sources": ["Official Rooms Help Sheet · room 1", "Rulebook · pages 12–13, 19–20 and 23"]
   },
   {
     "title": "Supply Room",
@@ -769,10 +703,7 @@
         "text": "Fire does not disable a Room Action, but ending your turn in a burning room costs 1 HP. Keep the room’s limits on Secure tokens and Malfunctions."
       }
     ],
-    "sources": [
-      "Official Rooms Help Sheet · room 4",
-      "Rulebook · pages 12–13, 19–20 and 23"
-    ]
+    "sources": ["Official Rooms Help Sheet · room 4", "Rulebook · pages 12–13, 19–20 and 23"]
   },
   {
     "title": "Surgery Room",
@@ -805,10 +736,7 @@
         "text": "Fire does not disable a Room Action, but ending your turn in a burning room costs 1 HP. Keep the room’s limits on Secure tokens and Malfunctions."
       }
     ],
-    "sources": [
-      "Official Rooms Help Sheet · room 16",
-      "Rulebook · pages 12–13, 19–20 and 23"
-    ]
+    "sources": ["Official Rooms Help Sheet · room 16", "Rulebook · pages 12–13, 19–20 and 23"]
   },
   {
     "title": "Technical Corridor Entrance",
@@ -841,10 +769,7 @@
         "text": "Fire does not disable a Room Action, but ending your turn in a burning room costs 1 HP. Keep the room’s limits on Secure tokens and Malfunctions."
       }
     ],
-    "sources": [
-      "Official Rooms Help Sheet · room 12",
-      "Rulebook · pages 12–13, 19–20 and 23"
-    ]
+    "sources": ["Official Rooms Help Sheet · room 12", "Rulebook · pages 12–13, 19–20 and 23"]
   },
   {
     "title": "Undiscovered Hibernatorium tile",
@@ -873,9 +798,6 @@
         "text": "Fire does not disable a Room Action, but ending your turn in a burning room costs 1 HP. Keep the room’s limits on Secure tokens and Malfunctions."
       }
     ],
-    "sources": [
-      "Official Rooms Help Sheet · room 18",
-      "Rulebook · pages 12–13, 19–20 and 23"
-    ]
+    "sources": ["Official Rooms Help Sheet · room 18", "Rulebook · pages 12–13, 19–20 and 23"]
   }
 ]

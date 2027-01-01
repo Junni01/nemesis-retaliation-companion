@@ -47,6 +47,8 @@ export default defineConfig({
   json: { stringify: false },
   build: {
     target: 'es2022',
+    // The font goes inside the page, so it works offline.
+    assetsInlineLimit: 100_000,
     // Readable output: the tests run the published file itself, and compression makes the size difference small.
     minify: false,
     cssMinify: false,

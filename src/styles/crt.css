@@ -1,4 +1,4 @@
-/* CRT monitor. All layers sit above the page, ignore touches, and only animate transform or opacity. */
+/* The picture tube. All layers sit above the page, ignore touches, and only animate transform or opacity. */
 #crt,
 .telemetry {
   display: none;
@@ -16,19 +16,20 @@ body.fx #crt {
   inset: 0;
   display: block;
 }
+/* Scan lines, and glass that darkens towards its edges and catches a little light. */
 .crt-glass {
   background:
-    repeating-linear-gradient(0deg, #0000002e 0 1px, #0000 1px 3px),
-    radial-gradient(ellipse at center, #0000 68%, #0005 100%);
+    repeating-linear-gradient(0deg, #0000 0 2px, #00000057 2px 3px),
+    radial-gradient(ellipse at 25% 0%, #ffffff0d, #0000 45%), radial-gradient(ellipse at center, #0000 62%, #0009 100%);
 }
 #crt .crt-band {
   bottom: auto;
   height: 22vh;
-  background: linear-gradient(#59e78800, #59e7880f 85%, #59e78800);
+  background: linear-gradient(#4ae37f00, #4ae37f12 85%, #4ae37f00);
   animation: band 9s linear infinite;
 }
 .crt-off {
-  background: #040706;
+  background: #020403;
   opacity: 0;
   animation: crt-off 0.75s ease-out;
 }
@@ -36,10 +37,24 @@ body.fx #crt {
   top: 50%;
   bottom: auto;
   height: 3px;
-  background: #cfefd7;
+  background: var(--hi);
   box-shadow: 0 0 24px 6px var(--glow);
   opacity: 0;
   animation: crt-line 0.55s ease-out;
+}
+/* The plastic case around the bulging glass. A phone only shows its edge. */
+.crt-case {
+  position: absolute;
+  inset: -7px;
+  width: calc(100% + 14px);
+  height: calc(100% + 14px);
+}
+.crt-case path {
+  fill: #23241f;
+  fill-rule: evenodd;
+  stroke: #0b0c0a;
+  stroke-width: 5;
+  vector-effect: non-scaling-stroke;
 }
 @keyframes band {
   from {
@@ -72,66 +87,32 @@ body.fx #crt {
     transform: scale(1, 60);
   }
 }
+/* Lit phosphor: each dot smears to the right and glows. */
 body.fx {
-  background:
-    linear-gradient(#93c8a00a 1px, #0000 1px) 0 0/32px 32px,
-    linear-gradient(90deg, #93c8a00a 1px, #0000 1px) 0 0/32px 32px,
-    radial-gradient(ellipse at 50% 35%, #14241c, #090e0b 75%) fixed,
-    #090e0b;
-}
-body.fx h1,
-body.fx .value,
-body.fx .track-cells .now {
+  background: radial-gradient(ellipse at 50% 45%, #0a1c11, #050b07 90%) fixed;
   text-shadow:
-    0 0 14px #59e78899,
-    0 0 2px #59e788;
+    1px 0 1px #4ae37f80,
+    0 0 10px #4ae37f4d;
 }
-body.fx h2 {
-  text-shadow: 0 0 9px #e2f5e755;
-}
-body.fx .tile-icon {
-  filter: drop-shadow(0 0 5px #59e78899);
-}
-body.fx .hero,
-body.fx .primary:not(:disabled),
-body.fx .track-cells .now b {
-  box-shadow: 0 0 18px #59e78847;
-}
-body.fx.alert .crt-glass {
-  box-shadow: inset 0 0 90px #ff4a2e59;
-}
-body.fx.alert #alert {
-  box-shadow: 0 0 24px #ff7a6266;
+body.fx .tile-icon,
+body.fx .radar svg {
+  filter: drop-shadow(0 0 4px #4ae37f80);
 }
 @media (min-width: 800px) {
-  /* The bezel: rounded glass, with the shadow filling the corners outside it. */
   body.fx {
-    --bezel: 16px;
+    --bezel: 24px;
   }
-  body.fx #crt .crt-glass {
-    inset: var(--bezel);
-    border-radius: 26px !important;
-    box-shadow:
-      0 0 0 3px #070b09,
-      0 0 0 4px #426453,
-      0 0 0 60px #1d2c25,
-      inset 0 0 0 2px #000a,
-      inset 0 0 70px #0009;
-  }
-  body.fx.alert #crt .crt-glass {
-    box-shadow:
-      0 0 0 3px #070b09,
-      0 0 0 4px #426453,
-      0 0 0 60px #1d2c25,
-      inset 0 0 0 2px #000a,
-      inset 0 0 100px #ff4a2e59;
+  .crt-case {
+    inset: 0;
+    width: 100%;
+    height: 100%;
   }
   body.fx header {
     padding-top: var(--bezel);
   }
   body.fx main {
-    padding-left: 44px;
-    padding-right: 44px;
+    padding-left: 52px;
+    padding-right: 52px;
     padding-bottom: 64px;
   }
   .home-round .round-track,
@@ -146,13 +127,12 @@ body.fx.alert #alert {
       linear-gradient(var(--c), var(--c)) 0 100%/16px 2px,
       linear-gradient(var(--c), var(--c)) 0 100%/2px 16px,
       linear-gradient(var(--c), var(--c)) 100% 100%/16px 2px,
-      linear-gradient(var(--c), var(--c)) 100% 100%/2px 16px,
-      #0e1713d9;
+      linear-gradient(var(--c), var(--c)) 100% 100%/2px 16px;
     background-repeat: no-repeat;
   }
   body.alert .home-round .round-track,
   body.alert .readout {
-    --c: var(--red);
+    --c: var(--hi);
   }
   .telemetry {
     display: grid;
@@ -163,23 +143,21 @@ body.fx.alert #alert {
   .readout {
     border: 1px solid var(--line);
     padding: 14px 16px;
-    font: 13px/1.4 var(--mono);
     min-width: 0;
   }
   .readout h2 {
     display: inline-block;
     margin: 0 0 10px;
     padding: 3px 8px;
-    font-size: 13px;
     background: var(--glow);
-    color: #0b120e;
+    color: var(--bg);
   }
   body.fx .readout h2 {
     text-shadow: none;
   }
   .gauge {
     display: grid;
-    grid-template-columns: 62px minmax(0, 1fr) auto;
+    grid-template-columns: 76px minmax(0, 1fr) auto;
     gap: 8px;
     align-items: center;
     margin-top: 7px;
@@ -189,7 +167,7 @@ body.fx.alert #alert {
   }
   .gauge-bar {
     height: 12px;
-    background: linear-gradient(90deg, var(--glow) calc(100% * var(--v) / var(--n)), #59e78824 0);
+    background: linear-gradient(90deg, var(--glow) calc(100% * var(--v) / var(--n)), #4ae37f24 0);
     -webkit-mask: repeating-linear-gradient(90deg, #000 0 calc(100% / var(--n) - 2px), #0000 0 calc(100% / var(--n)));
     mask: repeating-linear-gradient(90deg, #000 0 calc(100% / var(--n) - 2px), #0000 0 calc(100% / var(--n)));
   }
@@ -201,8 +179,8 @@ body.fx.alert #alert {
     stroke: var(--glow);
     stroke-width: 2;
     background:
-      linear-gradient(#59e78814 1px, #0000 1px) 0 0/12px 12px,
-      linear-gradient(90deg, #59e78814 1px, #0000 1px) 0 0/12px 12px;
+      linear-gradient(#4ae37f14 1px, #0000 1px) 0 0/12px 12px,
+      linear-gradient(90deg, #4ae37f14 1px, #0000 1px) 0 0/12px 12px;
   }
   .vitals path {
     vector-effect: non-scaling-stroke;
@@ -215,12 +193,11 @@ body.fx.alert #alert {
     animation: vitals 3.2s linear infinite;
   }
   .vitals.flat {
-    stroke: var(--red);
+    stroke: var(--hi);
   }
   .flatline {
     margin: 7px 0 0;
-    color: var(--red);
-    font-weight: 700;
+    color: var(--hi);
     text-transform: uppercase;
   }
   @keyframes vitals {
@@ -248,7 +225,7 @@ body.fx.alert #alert {
     color: var(--glow);
   }
   .log-lines li:first-child {
-    color: #e2f5e7;
+    color: var(--hi);
   }
 }
 @media (min-width: 1100px) and (orientation: landscape) {
@@ -257,7 +234,7 @@ body.fx.alert #alert {
     margin-top: 12px;
   }
   .readout {
-    padding: 12px;
+    padding: 8px 12px;
   }
 }
 body:not(.fx) .vitals-pulse {

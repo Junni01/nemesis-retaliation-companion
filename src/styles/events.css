@@ -15,19 +15,15 @@
   transform-origin: 0 50%;
   margin-top: 14px;
   color: var(--muted);
-  font-size: clamp(22px, 6vw, 44px);
-  font-weight: 750;
-  line-height: 1.15;
   opacity: 0.45;
 }
 .stage .event-title.known {
-  color: var(--amber);
+  color: var(--hi);
   opacity: 1;
-  text-shadow: 0 0 26px currentColor;
   animation: name-in 0.28s cubic-bezier(0.2, 1.4, 0.4, 1);
 }
 .stage .event-title.danger.known {
-  color: var(--red);
+  color: var(--hi);
 }
 /* The name is there from the start when nothing moves, but stays unseen until its time. */
 body:not(.fx) .event-title:not(.known) {
@@ -46,15 +42,15 @@ body:not(.fx) .event-title:not(.known) {
   animation: rise var(--length) cubic-bezier(0.3, 0.1, 0.5, 1) backwards;
 }
 .fire-back {
-  fill: #a8331f;
+  fill: var(--line);
   opacity: 0.55;
 }
 .fire-middle {
-  fill: var(--red);
+  fill: var(--muted);
   opacity: 0.6;
 }
 .fire-front {
-  fill: var(--amber);
+  fill: var(--glow);
   opacity: 0.8;
 }
 .flame {
@@ -69,7 +65,7 @@ body:not(.fx) .event-title:not(.known) {
   content: '';
   position: fixed;
   inset: 0;
-  background: var(--amber);
+  background: var(--hi);
   opacity: 0;
   pointer-events: none;
   animation: flash 0.7s ease-out 0.35s;
@@ -80,10 +76,10 @@ body:not(.fx) .event-title:not(.known) {
 }
 /* 2. Failure: systems go out and the picture tears. */
 .system-frame {
-  stroke: #2c5a3d;
+  stroke: var(--line);
 }
 .system-light {
-  fill: var(--red);
+  fill: var(--hi);
   opacity: 0.16;
   animation: go-out 0.5s linear backwards;
 }
@@ -95,29 +91,26 @@ body:not(.fx) .event-title:not(.known) {
   position: absolute;
   inset: 0 0 auto;
   height: 22%;
-  background: linear-gradient(#0000, #59e78830, #0000);
   opacity: 0;
   animation: roll 1.1s linear 3;
 }
 /* 3. Overheating. */
 .heat-frame {
-  stroke: #2c5a3d;
+  stroke: var(--line);
 }
 .heat-cell {
   fill: var(--glow);
   animation: light-up 0.12s linear backwards;
 }
 .heat-cell.warning {
-  fill: var(--amber);
+  fill: var(--hi);
 }
 .heat-cell.danger {
-  fill: var(--red);
+  fill: var(--hi);
 }
 .stage .event-degrees {
   margin-top: 6px;
   color: var(--muted);
-  font-size: clamp(18px, 4vw, 28px);
-  font-weight: 700;
   text-align: right;
 }
 /* 4. Contacts close in. */
@@ -136,7 +129,7 @@ body:not(.fx) .event-title:not(.known) {
   animation-delay: 0.5s;
 }
 .contact {
-  fill: var(--red);
+  fill: var(--hi);
   animation: close-in calc(var(--length) * 0.6) steps(9) backwards;
 }
 /* 5. The nest, and what comes out of it. */
@@ -145,10 +138,10 @@ body:not(.fx) .event-title:not(.known) {
 }
 .hatching .first .egg-shell {
   fill: none;
-  stroke: var(--amber);
+  stroke: var(--hi);
 }
 .hatching .first .egg-core {
-  fill: var(--amber);
+  fill: var(--hi);
   opacity: 1;
   animation: light-up 0.2s linear calc(var(--length) * 0.35) backwards;
 }
@@ -165,10 +158,10 @@ body:not(.fx) .event-title:not(.known) {
   animation: orbit 2.4s linear infinite;
 }
 .drone {
-  fill: var(--red);
+  fill: var(--hi);
 }
 .event-crew {
-  stroke: #4c9465;
+  stroke: var(--muted);
   stroke-width: 2.5;
   stroke-linecap: round;
 }
@@ -177,16 +170,16 @@ body:not(.fx) .event-title:not(.known) {
   animation: scan-crew calc(var(--length) * 0.9) linear backwards;
 }
 .scan-line {
-  stroke: var(--amber);
+  stroke: var(--hi);
 }
 .scan-glow {
-  fill: var(--amber);
+  fill: var(--hi);
   stroke: none;
   opacity: 0.16;
 }
 /* 6. The Queen's pulse. */
 .event-pulse {
-  stroke: var(--red);
+  stroke: var(--hi);
   stroke-width: 2.5;
   stroke-linejoin: round;
 }
@@ -237,7 +230,7 @@ body:not(.fx) .event-title:not(.known) {
     opacity: 0.35;
   }
   55% {
-    fill: var(--red);
+    fill: var(--hi);
     opacity: 1;
   }
 }
@@ -318,7 +311,7 @@ body:not(.fx) .event-title:not(.known) {
 .event-stage.blast ~ .stage-skip {
   z-index: 1;
   padding: 4px 10px;
-  background: #0b140f;
+  background: var(--bg);
 }
 .event-stage {
   width: min(620px, 100%);

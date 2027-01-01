@@ -9,5 +9,6 @@ import './styles/stage.css';
 import './styles/events.css';
 import './styles/map.css';
 import './styles/console.css';
+import './styles/reversed.css';
 import './offline';
 import './app';

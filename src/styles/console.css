@@ -3,7 +3,7 @@
   --tabs: 0px;
 }
 body.tabbed {
-  --tabs: calc(62px + env(safe-area-inset-bottom));
+  --tabs: calc(60px + max(18px, env(safe-area-inset-bottom)));
 }
 body.tabbed main {
   padding-bottom: calc(var(--tabs) + 20px);
@@ -13,14 +13,15 @@ body.tabbed.fx main {
 }
 #tabs {
   display: none;
+  box-shadow: 0 24px 0 var(--bg);
   position: fixed;
   z-index: 3;
   left: 0;
   right: 0;
   bottom: 0;
   height: var(--tabs);
-  padding-bottom: env(safe-area-inset-bottom);
-  background: #0b120e;
+  padding-bottom: max(18px, env(safe-area-inset-bottom));
+  background: var(--bg);
   border-top: 1px solid var(--edge);
 }
 .tabbed #tabs {
@@ -45,20 +46,11 @@ body.tabbed.fx main {
   border-top: 3px solid transparent;
   background: none;
   color: var(--muted);
-  font-size: 13px;
-  line-height: 1.2;
 }
 #tabs .tile-icon {
   width: 25px;
   height: 25px;
   color: inherit;
-}
-#tabs [aria-current] {
-  background: var(--glow);
-  color: #0b120e;
-}
-#tabs [aria-current] .tile-icon {
-  filter: none;
 }
 .tab-full {
   display: none;
@@ -70,7 +62,7 @@ body.tabbed.fx main {
   left: calc(50% + 13px);
   width: 9px;
   height: 9px;
-  background: var(--amber);
+  background: var(--hi);
 }
 .home-status {
   display: flex;
@@ -78,15 +70,13 @@ body.tabbed.fx main {
   gap: 18px;
   height: 48px;
   margin: 0 60px 10px 0;
-  font: 14px var(--mono);
   color: var(--muted);
 }
 .home-status b {
   color: var(--glow);
-  font-size: 18px;
 }
 .home-status .dead {
-  color: var(--red);
+  color: var(--hi);
 }
 /* The Queen's health must not give a reveal away. */
 .staged #status {
@@ -127,17 +117,12 @@ body.tabbed.fx main {
 .console-side h1 {
   margin: 0 0 6px;
 }
-.console-side h1.danger {
-  color: var(--red);
-  text-shadow: 0 0 14px #ff7a6299;
-}
 .console-side h1 + p {
   margin: 0 0 14px;
 }
 .console-side > .actions > .primary {
   flex: 1 1 auto;
   min-height: 60px;
-  font-size: 17px;
 }
 .choices {
   display: grid;
@@ -151,13 +136,9 @@ body.tabbed.fx main {
 .choice b {
   display: block;
   color: var(--glow);
-  font-size: 17px;
 }
 .choice small {
   display: block;
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 1.35;
   text-transform: none;
 }
 .action-row {
@@ -173,26 +154,16 @@ body.tabbed.fx main {
 .console-side h1 + .choices {
   margin-top: 14px;
 }
-.action-row[data-a='noise'] {
-  border-color: var(--glow);
-  background: #143222;
-}
-button.action-row[aria-pressed='true'],
-.action-row[aria-pressed='true'] * {
-  background-color: var(--glow);
-  color: #0b120e;
-}
 .attackers .action-row {
   padding-block: 9px;
 }
 .attackers + .actions > button {
   flex: 1 1 auto;
   min-height: 60px;
-  font-size: 17px;
 }
 button.choice:active *,
 button.choice:hover:active * {
-  color: #0b120e;
+  color: var(--bg);
 }
 .stage .console {
   margin-bottom: auto;
@@ -202,18 +173,12 @@ button.choice:hover:active * {
   gap: 12px;
   align-content: start;
 }
-.stage .console-side .stage-answer {
-  font-size: clamp(32px, 8vw, 56px);
-}
+
 /* The motion tracker. */
 .radar {
   position: relative;
   height: 100%;
   aspect-ratio: 1;
-}
-.radar.alarm,
-.stage-answered.danger .radar {
-  --tone: var(--red);
 }
 .radar svg {
   position: absolute;
@@ -228,7 +193,7 @@ button.choice:hover:active * {
 .radar-sweep {
   position: absolute;
   inset: 3.3%;
-  border-radius: 50% !important;
+  clip-path: circle(50%);
   background: conic-gradient(#0000 0 68%, var(--tone));
   opacity: 0.38;
   animation: sweep 4s linear infinite;
@@ -251,12 +216,12 @@ button.choice:hover:active * {
   animation-duration: 1.5s;
 }
 .radar-room {
-  fill: #143222;
+  fill: var(--bg);
   stroke-width: 2.5;
 }
 .radar-alarm {
-  fill: var(--red);
-  stroke: var(--red);
+  fill: var(--glow);
+  stroke: var(--glow);
   animation: alarm 1s ease-in-out infinite;
 }
 .stage:not(.stage-answered) .radar-secret {
@@ -270,10 +235,10 @@ button.choice:hover:active * {
   visibility: visible;
 }
 .pip {
-  fill: var(--red);
+  fill: var(--hi);
 }
 .pip-glow {
-  fill: var(--red);
+  fill: var(--glow);
   opacity: 0.3;
   transform-box: fill-box;
   transform-origin: center;
@@ -284,7 +249,7 @@ button.choice:hover:active * {
   animation: lurk 2.6s ease-in-out calc(var(--i) * -0.7s) infinite;
 }
 .blip.queen {
-  stroke: var(--red);
+  stroke: var(--hi);
   stroke-width: 9;
   animation: alarm 0.9s ease-in-out infinite;
 }
@@ -294,13 +259,13 @@ button.choice:hover:active * {
   animation: drop 0.4s cubic-bezier(0.6, 0, 1, 0.6) backwards;
 }
 .drop-ring {
-  stroke: var(--red);
+  stroke: var(--glow);
   stroke-width: 4;
   transform-origin: 120px 120px;
   animation: ping 1.2s ease-out 0.38s infinite backwards;
 }
 .console-picture .drop .pip {
-  fill: #fff0ed;
+  fill: var(--hi);
 }
 /* The view already shows them: only the build-up lets them fall. */
 #view .drop .pip {
@@ -310,7 +275,7 @@ button.choice:hover:active * {
   stroke: var(--glow);
 }
 .hex-map .here {
-  fill: #1d4a30;
+  fill: var(--line);
   stroke-width: 3;
 }
 .hex-map .unknown {
@@ -342,7 +307,7 @@ button.choice:hover:active * {
   stroke: var(--glow);
 }
 .console-picture > .vitals.flat {
-  stroke: var(--red);
+  stroke: var(--hi);
 }
 .console-picture .vitals path {
   vector-effect: non-scaling-stroke;
@@ -425,24 +390,18 @@ button.choice:hover:active * {
     display: inline;
   }
   #tabs button {
-    font-size: 14px;
     white-space: nowrap;
   }
   #tabs .tile-icon {
     width: 32px;
     height: 32px;
   }
-  .home-status {
-    font-size: 16px;
-  }
+
   .console-picture {
     height: min(84vw, 38dvh, 460px);
   }
   .console {
     gap: 28px;
-  }
-  .console-side h1 {
-    font-size: 40px;
   }
 }
 @media (min-width: 800px) {
@@ -454,12 +413,7 @@ button.choice:hover:active * {
     width: 50px;
     height: 50px;
   }
-  .action-row b {
-    font-size: 23px;
-  }
-  .action-row small {
-    font-size: 17px;
-  }
+
   .attackers .action-row {
     padding-block: 7px;
   }
@@ -530,5 +484,25 @@ body:not(.fx) .radar-sweep {
 }
 /* Room for the status line above and the tabs below the build-up. */
 body.tabbed {
-  --stage-chrome: calc(64px + var(--tabs));
+  --stage-chrome: calc(82px + var(--tabs));
+}
+@media (min-width: 1100px) and (orientation: landscape) {
+  .home-round {
+    align-items: start;
+  }
+  .console-side .exploration-rules {
+    margin-top: 12px;
+    padding-top: 4px;
+  }
+}
+@media (max-width: 359px) {
+  #tabs button {
+    font-size: 18px;
+  }
+}
+/* The glass bulges: the bar needs room below the case on a phone. */
+@media (max-width: 799px) {
+  body.fx #alert {
+    padding-top: 18px;
+  }
 }

@@ -1,21 +1,26 @@
-/* Phosphor green is the normal colour. Amber means a warning and red means danger. */
+@font-face {
+  font-family: VT323;
+  src: url('../fonts/vt323.woff2') format('woff2');
+}
+/* One phosphor: the same green in four strengths. What matters most is bright, or reversed. */
 :root {
   color-scheme: dark;
-  --glow: #59e788;
-  --amber: #ffb84d;
-  --muted: #8fc69d;
-  --line: #334c40;
+  --bg: #050b07;
+  --line: #1f7a42;
+  --muted: #38b96a;
+  --glow: #4ae37f;
+  --hi: #9dffc0;
 }
 * {
   box-sizing: border-box;
 }
 body {
   margin: 0;
-  background: radial-gradient(ellipse at top right, #21342b, transparent 65%), #0b120e;
-  color: #e2f5e7;
-  font:
-    16px/1.6 system-ui,
-    sans-serif;
+  background: var(--bg);
+  color: var(--glow);
+  font: var(--cell) / 1.1 var(--mono);
+  font-synthesis: none;
+  font-variant-ligatures: none;
   min-height: 100vh;
 }
 button,
@@ -23,11 +28,10 @@ select {
   font: inherit;
 }
 button {
-  background: #18261f;
+  background: none;
   color: inherit;
   border: 1px solid var(--line);
   padding: 14px 20px;
-  border-radius: 5px;
   cursor: pointer;
   min-height: 48px;
 }
@@ -35,25 +39,17 @@ button:disabled {
   opacity: 0.35;
   cursor: default;
 }
-.primary {
-  background: var(--glow);
-  color: #121b16;
-  font-weight: 750;
-}
 header {
   position: sticky;
   top: 0;
   z-index: 2;
 }
 .micro {
-  font: 11px/1.6 monospace;
-  letter-spacing: 2px;
   color: var(--muted);
   text-transform: uppercase;
 }
 #save {
-  color: #a8e2b6;
-  font-size: 12px;
+  color: var(--glow);
 }
 main {
   max-width: 1150px;
@@ -61,13 +57,10 @@ main {
   padding: 32px 25px 60px;
 }
 .banner {
-  border: 1px solid #39764d;
-  background: #152c1d55;
-  color: #91edb0;
+  border: 1px solid var(--line);
+  color: var(--glow);
   padding: 12px 17px;
-  font-size: 13px;
   margin-bottom: 30px;
-  border-radius: 4px;
 }
 .layout {
   display: grid;
@@ -75,22 +68,15 @@ main {
   gap: 32px;
 }
 h1 {
-  font-size: clamp(32px, 5vw, 48px);
-  letter-spacing: -1.5px;
-  line-height: 1.15;
   margin: 12px 0 20px;
 }
-h2 {
-  font-size: 23px;
-}
+
 p,
 small {
   color: var(--muted);
 }
 .panel {
-  background: linear-gradient(130deg, #192720, #111c17);
   border: 1px solid var(--line);
-  border-radius: 6px;
   padding: 24px;
 }
 .side {
@@ -117,17 +103,12 @@ small {
   width: 100%;
   text-align: left;
   padding: 25px;
-  background: linear-gradient(115deg, #79ec9f, #3ed771);
-  color: #101b15;
+  color: var(--bg);
   border: 0;
   margin-top: 25px;
 }
 .hero b {
   display: block;
-  font-size: 25px;
-}
-.hero small {
-  color: #293d33;
 }
 .actions {
   display: flex;
@@ -144,24 +125,18 @@ small {
 .step {
   padding: 7px 11px;
   border: 1px solid var(--line);
-  border-radius: 30px;
-  font-size: 12px;
   color: var(--muted);
 }
 .active {
   background: var(--glow);
-  color: #121b17;
+  color: var(--bg);
 }
 .value {
   color: var(--glow);
-  font-size: 85px;
-  font-weight: 850;
   margin: 20px 0;
 }
 .tag {
   color: var(--glow);
-  font: 12px monospace;
-  letter-spacing: 2px;
 }
 .log {
   padding: 15px 0;
@@ -171,10 +146,9 @@ small {
   display: block;
 }
 .error {
-  color: #f6a99d;
+  color: var(--glow);
 }
 select {
-  background: #14231c;
   color: inherit;
   border: 1px solid var(--line);
   padding: 10px;
@@ -186,12 +160,9 @@ nav {
   margin-top: 30px;
 }
 nav button {
-  font-size: 13px;
   padding: 10px 15px;
 }
-.note {
-  font-size: 13px;
-}
+
 .instructions {
   white-space: pre-line;
 }
@@ -208,17 +179,12 @@ nav button {
   main {
     padding: 22px 16px;
   }
-  .micro {
-    font-size: 9px;
-    letter-spacing: 1px;
-  }
 }
 .card-image {
   display: block;
   width: 100%;
   max-width: 390px;
   height: auto;
-  border-radius: 6px;
   margin: 20px 0;
 }
 .example {
@@ -240,22 +206,14 @@ nav button {
   padding: 9px 18px;
   min-height: 44px;
 }
-.quickbar .note {
-  font-size: 12px;
-}
+
 @media (max-width: 760px) {
   .quickbar {
     padding: 0 16px 10px;
   }
-  .quickbar .note {
-    font-size: 11px;
-  }
 }
-#view.interrupt h1 {
-  font-size: 30px;
-}
+
 #view.interrupt .value {
-  font-size: 65px;
   margin: 12px 0;
 }
 #view.interrupt .card-image {
@@ -266,99 +224,74 @@ nav button {
 }
 .exploration-vector {
   margin: 22px 0;
-  background: #0e1b15;
   border: 1px solid var(--line);
-  border-radius: 6px;
   padding: 12px;
 }
 .rule-reminder {
   margin-top: 16px;
   border-left: 3px solid var(--glow);
-  border-radius: 4px;
   padding: 15px 18px;
-  background: #59e7880b;
 }
 .rule-reminder p {
   margin: 8px 0;
-  font-size: 14px;
-  color: #b4e6c1;
+  color: var(--glow);
 }
 .rule-reminder strong {
-  color: var(--ink, #e2f5e7);
+  color: var(--ink, var(--hi));
 }
 .rule-reminder small {
-  font-size: 10px;
   color: var(--muted);
 }
 .room-instruction {
   margin-top: -8px;
-  font-size: 15px;
 }
 .secure-reminder {
-  font-size: 14px;
   margin: 15px 0;
-  color: #a6e1b5;
+  color: var(--glow);
 }
 .entrance-effect {
   margin-top: 22px;
-  border: 1px solid #3a9458;
+  border: 1px solid var(--muted);
   border-top: 4px solid var(--glow);
-  border-radius: 6px;
   padding: 23px;
-  background: linear-gradient(120deg, #1c4c2c50, #18261f);
 }
 .entrance-heading {
   display: flex;
   justify-content: space-between;
   gap: 12px;
   color: var(--glow);
-  font:
-    700 13px/1.5 system-ui,
-    sans-serif;
-  letter-spacing: 1.5px;
   text-transform: uppercase;
 }
 .entrance-effect .entrance-copy {
-  color: #e4f6e9;
-  font-size: 22px;
-  line-height: 1.5;
-  font-weight: 650;
+  color: var(--hi);
   margin: 13px 0 0;
   white-space: pre-line;
 }
 .removal-notice {
-  font-weight: 650;
-  color: #7ceca1;
-  border-top: 1px solid #337649;
+  color: var(--glow);
+  border-top: 1px solid var(--line);
   padding-top: 14px;
   margin: 18px 0 0;
 }
 .resolved-badge {
-  font-size: 11px;
-  color: #aae2b8;
-  letter-spacing: 0;
+  color: var(--glow);
 }
 .exploration-rules {
   border-top: 1px solid var(--line);
   margin-top: 30px;
   padding-top: 18px;
-  font-size: 13px;
   color: var(--muted);
 }
 .exploration-rules summary {
   cursor: pointer;
   padding: 8px 0;
-  font-weight: 600;
 }
 .exploration-rules strong {
-  color: #b5e6c1;
+  color: var(--glow);
 }
 @media (max-width: 600px) {
   .entrance-effect {
     padding: 18px;
-  }
-  .entrance-effect .entrance-copy {
-    font-size: 20px;
   }
 }
 .exploration-content {
@@ -375,9 +308,7 @@ nav button {
 .exploration-content .entrance-effect {
   margin-top: 0;
 }
-.exploration-content .secure-reminder {
-  font-size: 13px;
-}
+
 .exploration-content .entrance-effect .actions button {
   width: 100%;
 }
@@ -397,9 +328,7 @@ nav button {
 }
 .movement-step {
   border: 1px solid var(--line);
-  border-radius: 6px;
   padding: 20px;
-  background: #13231b;
 }
 .movement-step-heading {
   display: flex;
@@ -407,7 +336,6 @@ nav button {
   gap: 12px;
 }
 .movement-step-heading h2 {
-  font-size: 19px;
   margin: 0;
 }
 .step-number {
@@ -415,11 +343,8 @@ nav button {
   place-items: center;
   width: 28px;
   height: 28px;
-  border-radius: 50%;
   background: var(--glow);
-  color: #121b16;
-  font-weight: 800;
-  font-size: 14px;
+  color: var(--bg);
   flex-shrink: 0;
 }
 .movement-route {
@@ -436,40 +361,29 @@ nav button {
 }
 .move-arrow {
   color: var(--glow);
-  font-size: 28px;
 }
-.movement-step p {
-  font-size: 14px;
-}
+
 .movement-step .movement-critical {
-  color: #d5f1dc;
+  color: var(--hi);
 }
 .event-effect {
   margin: 18px 0;
   padding: 22px;
-  background: linear-gradient(120deg, #1c4c2c28, #16251e);
-  border: 1px solid #356746;
+  border: 1px solid var(--line);
   border-top: 3px solid var(--glow);
-  border-radius: 6px;
 }
 .event-effect .micro {
   color: var(--glow);
-  font-weight: 700;
 }
 .event-effect .event-effect-copy {
-  color: #e0f5e5;
-  font-size: 19px;
-  font-weight: 550;
-  line-height: 1.6;
+  color: var(--hi);
   white-space: pre-line;
   margin: 12px 0;
 }
 .no-movement {
   margin: 24px 0;
   padding: 16px 20px;
-  background: #16251e;
   border: 1px solid var(--line);
-  border-radius: 6px;
 }
 #view.interrupt .event-movement {
   grid-template-columns: 1fr;
@@ -503,33 +417,23 @@ nav button {
   margin: 22px 0;
   padding: 16px 20px;
   border: 1px solid var(--line);
-  border-radius: 5px;
-  background: #122019;
 }
 .bag-drawn span {
   color: var(--muted);
-  font-size: 14px;
 }
 .bag-drawn strong {
-  font-size: 24px;
   color: var(--glow);
 }
 .bag-outcome {
-  border: 1px solid #378b53;
+  border: 1px solid var(--muted);
   border-top: 4px solid var(--glow);
-  border-radius: 6px;
-  background: linear-gradient(120deg, #193e2545, #15251d);
   padding: 25px;
 }
 .bag-outcome-label {
-  font-size: 12px;
   text-transform: uppercase;
-  letter-spacing: 2px;
   color: var(--glow);
-  font-weight: 750;
 }
 .bag-outcome h2 {
-  font-size: 25px;
   margin: 18px 0 8px;
 }
 .bag-results {
@@ -537,9 +441,7 @@ nav button {
   margin: 20px 0 4px;
 }
 .bag-results li {
-  font-size: 21px;
-  line-height: 1.6;
-  color: #e0f5e5;
+  color: var(--hi);
   margin: 15px 0;
   padding-left: 8px;
 }
@@ -547,24 +449,18 @@ nav button {
   color: var(--glow);
 }
 .bag-results strong {
-  font-weight: 850;
-  color: #8ceeac;
+  color: var(--glow);
 }
 .bag-status {
-  font-size: 13px;
   color: var(--muted);
   margin: 20px 0;
 }
 .bag-status strong {
-  font-size: 17px;
-  color: #d4f1db;
+  color: var(--hi);
 }
 @media (max-width: 600px) {
   .bag-outcome {
     padding: 19px;
-  }
-  .bag-results li {
-    font-size: 19px;
   }
 }
 .attack-effects {
@@ -573,43 +469,34 @@ nav button {
   margin: 22px 0;
 }
 .attack-branch {
-  background: #13201a;
-  border: 1px solid #334c40;
-  border-left: 4px solid #59e788;
-  border-radius: 6px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--glow);
   padding: 21px 24px;
 }
 .attack-branch.lethal {
-  border-left-color: #ed7974;
-  background: #2e1512;
+  border-left-color: var(--muted);
 }
 .attack-condition {
-  font-size: 16px;
-  font-weight: 750;
-  color: #59e788;
+  color: var(--glow);
   margin: 0 0 13px;
 }
 .attack-branch.lethal .attack-condition {
-  color: #f49a95;
+  color: var(--glow);
 }
 .attack-effect-lines {
   display: grid;
   gap: 10px;
-  font-size: 21px;
-  font-weight: 650;
-  line-height: 1.45;
 }
 .attack-effect-line {
   margin: 0;
-  color: #e2f5e7;
+  color: var(--hi);
 }
 .attack-effect-note {
-  font-size: 15px;
-  color: #a3d0ae;
+  color: var(--glow);
   margin: 15px 0 0;
 }
 .attack-subtitle {
-  color: #8fc69d;
+  color: var(--glow);
   margin-top: -12px;
 }
 .attack-complete {
@@ -622,46 +509,29 @@ nav button {
   .attack-branch {
     padding: 18px;
   }
-  .attack-effect-lines {
-    font-size: 20px;
-  }
 }
-.noise-token-title {
-  font-size: 24px;
-  letter-spacing: -0.5px;
-}
+
 .noise-token-effect {
   padding: 26px;
-  border: 1px solid #378b53;
+  border: 1px solid var(--muted);
   border-left: 4px solid var(--glow);
-  border-radius: 6px;
-  background: linear-gradient(120deg, #193e2545, #15251d);
   margin: 22px 0;
 }
 .noise-token-effect .placement {
-  font-size: 30px;
-  line-height: 1.4;
-  font-weight: 750;
-  color: #e4f6e9;
+  color: var(--hi);
   margin: 0;
 }
 .noise-token-effect .token-label {
-  font-size: 13px;
   color: var(--glow);
   margin: 0 0 12px;
 }
 .noise-token-effect .queen-instructions {
-  font-size: 18px;
-  line-height: 1.6;
-  color: #d5f1dc;
+  color: var(--hi);
   margin-bottom: 0;
 }
 @media (max-width: 600px) {
   .noise-token-effect {
     padding: 20px;
-  }
-  .noise-token-effect .placement {
-    font-size: 25px;
   }
 }
 .item-reminder {
@@ -670,13 +540,11 @@ nav button {
   padding-top: 12px;
 }
 .item-reminder p {
-  font-size: 14px;
-  line-height: 1.6;
   margin: 10px 0;
-  color: #a0e0b0;
+  color: var(--glow);
 }
 .item-reminder strong {
-  color: #caedd3;
+  color: var(--hi);
 }
 .inventory {
   border-bottom: 1px solid var(--line);
@@ -684,7 +552,7 @@ nav button {
 }
 .inventory summary {
   cursor: pointer;
-  color: #b4e6c1;
+  color: var(--glow);
 }
 .inventory > summary {
   display: flex;
@@ -702,40 +570,29 @@ nav button {
 }
 .inventory ul {
   padding-left: 18px;
-  font-size: 13px;
-  line-height: 1.6;
 }
 .inventory li {
   margin: 8px 0;
 }
-.inventory p {
-  font-size: 13px;
-}
+
 .side {
   align-self: start;
 }
 .secure-box {
-  border: 1px solid #4a9f75;
-  border-left: 4px solid #89d2ae;
-  border-radius: 6px;
-  background: #1c4b3455;
-  color: #e1f5e6;
+  border: 1px solid var(--muted);
+  border-left: 4px solid var(--glow);
+  color: var(--hi);
   padding: 18px 20px;
   margin-bottom: 18px;
-  font-size: 16px;
-  line-height: 1.6;
 }
 .secure-box p {
-  color: #c2ebcc;
+  color: var(--hi);
   margin: 8px 0 0;
 }
 .entrance-steps {
   padding-left: 26px;
   margin: 15px 0 0;
-  color: #e4f6e9;
-  font-size: 22px;
-  font-weight: 650;
-  line-height: 1.5;
+  color: var(--hi);
 }
 .entrance-steps li {
   padding-left: 7px;
@@ -750,12 +607,9 @@ nav button {
 .queen-rule {
   padding: 18px 22px;
   border: 1px solid var(--line);
-  border-radius: 6px;
   margin-top: 20px;
-  background: #13231b;
 }
 .queen-rule h2 {
-  font-size: 17px;
   color: var(--glow);
   margin: 0 0 12px;
 }
@@ -764,9 +618,7 @@ nav button {
 }
 .queen-rule p,
 .queen-rule li {
-  color: #b8e7c4;
-  font-size: 16px;
-  line-height: 1.6;
+  color: var(--glow);
 }
 .procedure-drawer {
   max-width: 1100px;
@@ -775,8 +627,7 @@ nav button {
 }
 .procedure-drawer summary {
   cursor: pointer;
-  color: #a1e0b1;
-  font-size: 13px;
+  color: var(--glow);
   padding: 6px 0;
 }
 .procedure-buttons {
@@ -786,15 +637,12 @@ nav button {
   padding: 10px 0;
 }
 .procedure-buttons button {
-  font-size: 13px;
   padding: 7px 12px;
   min-height: 36px;
 }
 #procedure-dialog li {
-  font-size: 17px;
-  line-height: 1.6;
   margin: 16px 0;
-  color: #d6f1dd;
+  color: var(--hi);
 }
 #procedure-dialog ol {
   padding-left: 25px;
@@ -817,9 +665,7 @@ nav button {
 }
 .round-tasks li {
   padding: 12px 4px;
-  color: #e2f5e7;
-  font-size: 20px;
-  line-height: 1.55;
+  color: var(--hi);
   border-bottom: 1px solid var(--line);
 }
 .round-tasks li::marker {
@@ -833,28 +679,13 @@ nav button {
 .inline-attack-result {
   margin-top: 20px;
   padding: 18px;
-  border: 1px solid #358951;
-  border-radius: 6px;
-  background: #0e1b15;
-}
-/* Touch taps must not leave a persistent hover background. */
-@media (hover: hover) and (pointer: fine) {
-  button:enabled:hover {
-    border-color: var(--glow);
-    background: #2b4036;
-  }
-  .primary:enabled:hover {
-    background: #a3e0b2;
-  }
-  .hero:enabled:hover {
-    background: linear-gradient(115deg, #a3e0b2, #59e788);
-  }
+  border: 1px solid var(--muted);
 }
 button:focus-visible,
 a:focus-visible,
 summary:focus-visible,
 select:focus-visible {
-  outline: 3px solid #a0e0b0;
+  outline: 3px solid var(--glow);
   outline-offset: 4px;
 }
 /* Keep corridor instructions compact without shrinking touch targets. */
@@ -865,7 +696,6 @@ select:focus-visible {
 .menu-toggle {
   padding: 8px 12px;
   flex-shrink: 0;
-  font-size: 14px;
 }
 .drawer-status {
   margin-top: 22px;
@@ -888,20 +718,16 @@ select:focus-visible {
 }
 .setup-section {
   border: 1px solid var(--line);
-  border-radius: 6px;
   margin: 14px 0;
   padding: 14px 18px;
-  background: #13231b;
 }
 .setup-section summary {
-  font-size: 18px;
-  font-weight: 700;
   cursor: pointer;
   min-height: 36px;
 }
 .setup-section li {
   margin: 12px 0;
-  color: #e2f5e7;
+  color: var(--hi);
 }
 .setup-section ol {
   padding-left: 24px;
@@ -926,51 +752,38 @@ select:focus-visible {
 .reference-search {
   display: block;
   padding: 8px 0 14px;
-  font-size: 14px;
 }
 .reference-search input {
   display: block;
   width: 100%;
   margin-top: 6px;
-  background: #0e1b15;
-  color: #e2f5e7;
+  color: var(--hi);
   border: 1px solid var(--line);
-  border-radius: 5px;
   padding: 12px;
   font: inherit;
-  font-size: 16px;
 }
 .reference-entry {
   border: 1px solid var(--line);
   padding: 12px 14px;
-  border-radius: 5px;
   margin: 10px 0;
 }
 .reference-entry[hidden] {
   display: none;
 }
 .reference-entry summary {
-  font-size: 18px;
-  font-weight: 700;
   cursor: pointer;
   min-height: 44px;
 }
 .reference-entry small {
   display: block;
-  font-size: 12px;
-  font-weight: 400;
   margin-top: 4px;
 }
 .reference-effect {
-  color: #e2f5e7;
-  line-height: 1.5;
+  color: var(--hi);
 }
-.reference-meta {
-  font-size: 13px;
-}
+
 .reference-join {
   color: var(--glow);
-  font-weight: 700;
   margin: 8px 0;
 }
 .reference-notes {
@@ -978,20 +791,17 @@ select:focus-visible {
 }
 .reference-notes li {
   margin: 14px 0;
-  color: #e2f5e7;
+  color: var(--hi);
 }
 .reference-notes small {
   color: var(--muted);
-  font-size: 11px;
 }
 .room-common {
   border-top: 1px solid var(--line);
   padding-top: 12px;
   margin-top: 16px;
 }
-.room-common summary {
-  font-size: 15px;
-}
+
 /* Keep touch scrolling while suppressing double-tap and pinch page zoom. */
 html,
 body,
@@ -1003,33 +813,24 @@ select,
 label {
   touch-action: pan-x pan-y;
 }
-input,
-select,
-textarea {
-  font-size: 16px;
-}
 
 .diagram-controls {
   margin-top: 8px;
 }
 .diagram-controls .note {
   margin: 10px 0 0;
-  line-height: 1.45;
 }
 .exploration-vector {
   margin-bottom: 12px;
 }
 
 .targeting-reminder {
-  border: 1px solid #517a66;
-  border-left: 4px solid #93c8a0;
-  background: #152b20;
+  border: 1px solid var(--muted);
+  border-left: 4px solid var(--glow);
   padding: 14px 18px;
   margin: 16px 0;
-  border-radius: 5px;
 }
 .targeting-reminder h3 {
-  font-size: 17px;
   margin: 0 0 10px;
 }
 .targeting-reminder ol {
@@ -1038,8 +839,6 @@ textarea {
 }
 .targeting-reminder li,
 .targeting-reminder p {
-  font-size: 14px;
-  color: #d6f1dd;
-  line-height: 1.5;
+  color: var(--hi);
   margin: 8px 0;
 }

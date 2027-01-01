@@ -7,7 +7,6 @@
 }
 .round-track h2 {
   margin: 0 0 6px;
-  font-size: 19px;
 }
 .round-track .row div {
   display: flex;
@@ -19,7 +18,7 @@
   min-height: 44px;
 }
 .round-track .row b {
-  color: #e2f5e7;
+  color: var(--hi);
 }
 .round-track .exploration-rules {
   margin-top: 12px;
@@ -67,7 +66,6 @@
   }
   #view.interrupt .grid button {
     min-height: 64px;
-    font-size: 19px;
   }
 }
 @media (min-width: 800px) and (min-height: 1100px) and (orientation: portrait) {

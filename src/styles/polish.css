@@ -18,39 +18,18 @@
   color: var(--glow);
   stroke-width: 1.5;
 }
-button {
-  border-radius: 8px;
-  font-weight: 550;
-  line-height: 1.35;
-}
-.panel,
-.hero,
-.secure-box,
-.movement-step,
-.event-effect,
-.entrance-effect,
-.exploration-vector,
-.targeting-reminder,
-.noise-token-effect,
-.attack-branch {
-  border-radius: 10px;
-}
+
 #save {
   display: block;
-  color: #f6a99d;
-  font-size: 13px;
-  font-weight: 650;
+  color: var(--glow);
 }
 #save:empty {
   display: none;
 }
-.hero b {
-  line-height: 1.25;
-}
+
 .hero small {
   display: block;
   margin-top: 4px;
-  font-weight: 450;
 }
 .player-choice {
   display: grid;
@@ -59,8 +38,6 @@ button {
   margin-top: 12px;
 }
 .player-choice button {
-  font-size: 26px;
-  font-weight: 750;
   min-height: 72px;
   padding: 8px;
   color: var(--glow);
@@ -71,7 +48,6 @@ button {
 }
 .welcome h2 {
   margin: 28px 0 0;
-  font-size: 19px;
 }
 .menu-session {
   display: grid;
@@ -108,12 +84,8 @@ button {
 .step {
   padding: 8px 2px;
   text-align: center;
-  border-radius: 8px;
-  font-size: 13px;
 }
-.step.active {
-  font-weight: 750;
-}
+
 .targeting-reminder {
   padding: 0 16px;
 }
@@ -121,14 +93,11 @@ button {
   cursor: pointer;
   min-height: 48px;
   padding: 12px 0;
-  font-size: 15px;
-  line-height: 1.6;
-  color: #d6f1dd;
+  color: var(--hi);
 }
 .targeting-reminder summary span {
-  color: #95d7b6;
+  color: var(--glow);
   text-decoration: underline;
-  text-underline-offset: 3px;
   white-space: nowrap;
 }
 .targeting-reminder[open] {
@@ -138,9 +107,7 @@ button {
   cursor: pointer;
   min-height: 44px;
   padding: 8px 0;
-  font-size: 14px;
-  font-weight: 600;
-  color: #b5e6c1;
+  color: var(--glow);
 }
 .panel > h2:first-child,
 .panel > h2:first-of-type {
@@ -151,9 +118,7 @@ button {
     padding: 16px 16px max(28px, env(safe-area-inset-bottom));
   }
   h1 {
-    font-size: 28px;
     margin: 6px 0 14px;
-    letter-spacing: -0.8px;
   }
   .grid {
     margin-top: 0;
@@ -162,9 +127,7 @@ button {
     margin-top: 14px;
     padding: 18px;
   }
-  .hero b {
-    font-size: 22px;
-  }
+
   .panel {
     padding: 16px;
   }
@@ -176,7 +139,6 @@ button {
     padding-left: 22px;
   }
   .round-tasks li {
-    font-size: 17px;
     padding: 9px 2px;
   }
   .movement-step {
@@ -197,8 +159,6 @@ button {
     margin: 12px 0;
   }
   .event-effect .event-effect-copy {
-    font-size: 18px;
-    line-height: 1.45;
     margin: 8px 0;
   }
   .actions {
@@ -215,7 +175,6 @@ button {
     padding: 16px;
   }
   .entrance-steps {
-    font-size: 19px;
     margin-top: 8px;
   }
   .entrance-steps li {
@@ -224,7 +183,6 @@ button {
   .secure-box {
     padding: 13px 16px;
     margin-bottom: 12px;
-    font-size: 15px;
   }
   .item-reminder {
     margin-top: 14px;

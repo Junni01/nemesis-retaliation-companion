@@ -14,7 +14,6 @@ body.staged .stage {
   gap: 18px;
   min-height: calc(100dvh - 104px - var(--stage-chrome, 0px));
   text-align: center;
-  font-family: var(--mono);
   text-transform: uppercase;
   cursor: pointer;
   user-select: none;
@@ -25,15 +24,13 @@ body.staged .stage {
   margin: 0;
 }
 .stage.danger {
-  --tone: var(--red) !important;
+  --tone: var(--hi) !important;
 }
 .stage.calm {
-  --tone: #a1cfad !important;
+  --tone: var(--glow) !important;
 }
 .stage-label {
   color: var(--muted);
-  font-size: 15px;
-  letter-spacing: 3px;
 }
 .stage-visual {
   width: min(520px, 84vw);
@@ -49,22 +46,16 @@ body.staged .stage {
   stroke-width: 2;
 }
 .stage-text {
-  font-size: 18px;
   min-height: 60px;
 }
 .stage-answer {
   color: var(--tone);
-  font-size: clamp(34px, 8vw, 68px);
-  font-weight: 750;
-  line-height: 1.1;
   min-height: 60px;
-  text-shadow: 0 0 26px var(--tone);
   animation: slam 0.28s cubic-bezier(0.2, 1.4, 0.4, 1);
 }
 .stage-skip {
   position: absolute;
   bottom: 0;
-  font-size: 12px;
   color: var(--muted);
 }
 .stage-answered .stage-skip {
@@ -75,7 +66,6 @@ body.staged .stage {
   width: min(620px, 100%);
   padding: 20px clamp(12px, 3vw, 28px) 24px;
   border: 1px solid var(--line);
-  background: #0b140f;
   text-align: left;
 }
 .stage-terminal .stage-label {
@@ -86,16 +76,12 @@ body.staged .stage {
   margin: 14px 0 0;
   padding: 0;
   list-style: none;
-  font-size: clamp(13px, 4vw, 28px);
-  font-weight: 700;
-  line-height: 1.6;
   white-space: nowrap;
-  color: #d1f0d9;
+  color: var(--hi);
 }
 .stage-readout li {
   min-height: 1.6em;
   visibility: hidden;
-  text-shadow: 0 0 12px currentColor;
 }
 .stage-readout li.reached {
   visibility: visible;
@@ -105,10 +91,10 @@ body.staged .stage {
   opacity: 0.5;
 }
 .stage-readout .warning {
-  color: var(--amber);
+  color: var(--hi);
 }
 .stage-readout .danger {
-  color: var(--red);
+  color: var(--hi);
 }
 .stage-readout .current::after {
   content: '';
@@ -140,8 +126,8 @@ body.staged .stage {
   animation: brood 1.1s ease-in-out infinite;
 }
 .egg-shell {
-  fill: #16331f;
-  stroke: #4c9465;
+  fill: var(--bg);
+  stroke: var(--muted);
   stroke-width: 1.4;
   stroke-linecap: round;
   transition: transform 0.25s ease-out;
@@ -151,12 +137,12 @@ body.staged .stage {
   opacity: 0;
 }
 .scanned .egg-shell {
-  fill: #2c6b41;
-  stroke: #d4f1db;
+  fill: var(--line);
+  stroke: var(--hi);
 }
 .open .egg-shell {
   fill: none;
-  stroke: var(--amber);
+  stroke: var(--hi);
 }
 .open .egg-shell.left {
   transform: translateX(-4px) rotate(-14deg);
@@ -165,7 +151,7 @@ body.staged .stage {
   transform: translateX(4px) rotate(14deg);
 }
 .open .egg-core {
-  fill: var(--amber);
+  fill: var(--hi);
   opacity: 1;
 }
 .gone .egg {
@@ -180,29 +166,26 @@ body.staged .stage {
   animation: hatch 0.5s cubic-bezier(0.2, 1.5, 0.4, 1);
 }
 .born .egg-shell {
-  fill: #4a3514;
-  stroke: var(--amber);
+  fill: var(--bg);
+  stroke: var(--hi);
 }
 .nest.danger .born .egg-shell {
-  fill: #4a1d16;
-  stroke: var(--red);
+  fill: var(--bg);
+  stroke: var(--hi);
 }
 .stage .nest-found {
   min-height: 1.4em;
   color: var(--glow);
-  font-size: clamp(20px, 5vw, 32px);
-  font-weight: 750;
-  line-height: 1.4;
   text-align: center;
 }
 .stage .nest-found.warning {
-  color: var(--amber);
+  color: var(--hi);
 }
 .stage .nest-found.danger {
-  color: var(--red);
+  color: var(--hi);
 }
 .stage-claws path {
-  stroke: var(--red);
+  stroke: var(--glow);
   stroke-width: 9;
   stroke-linecap: round;
   opacity: 0.18;
@@ -245,7 +228,7 @@ body.staged .stage {
   content: '';
   position: fixed;
   inset: 0;
-  background: var(--red);
+  background: var(--hi);
   opacity: 0;
   pointer-events: none;
   animation: flash 0.5s ease-out;

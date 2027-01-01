@@ -124,5 +124,5 @@ export function attackModifiers() {
 }
 
 export function componentSource() {
-  return '<details class="exploration-rules"><summary>About</summary><p>Card text: <a href="https://github.com/metapone/Nemesis-Retaliation-Data" target="_blank" rel="noopener">Nemesis Retaliation Data</a>.</p><p><a href="data-source/LICENSE.txt">GPL-3.0 license</a></p></details>';
+  return '<details class="exploration-rules"><summary>About</summary><p>Card text: <a href="https://github.com/metapone/Nemesis-Retaliation-Data" target="_blank" rel="noopener">Nemesis Retaliation Data</a>.</p><p><a href="data-source/LICENSE.txt">GPL-3.0 license</a></p><p>Font: VT323, <a href="data-source/VT323-OFL.txt">Open Font License</a>.</p></details>';
 }

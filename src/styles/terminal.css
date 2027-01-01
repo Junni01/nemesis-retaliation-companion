@@ -1,35 +1,56 @@
-/* Ship's terminal: square panels, terminal type for titles, controls and numbers; rules text stays in plain type. */
+/* A character terminal has one letter size, and headings in double size. Sizes are whole steps of the font's own dots. */
 :root {
-  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, 'Roboto Mono', monospace;
-  --line: #426252;
-  --red: #ff7a62;
+  --mono: VT323, ui-monospace, Menlo, Consolas, monospace;
+  --cell: 21.333px;
   --edge: var(--line);
 }
-* {
-  border-radius: 0 !important;
+@media (max-width: 359px) {
+  :root {
+    --cell: 20px;
+  }
 }
-body {
-  background: #0b120e;
-}
-header {
-  background: #0b120e;
-  padding-top: env(safe-area-inset-top);
+@media (min-width: 800px) {
+  :root {
+    --cell: 24px;
+  }
 }
 h1,
+.value,
+.stage-answer,
+.stage .event-title,
+.player-choice button {
+  font-size: calc(var(--cell) * 2);
+  font-weight: 400;
+  line-height: 1;
+}
 h2,
 h3,
-button,
-.micro,
-.step,
-summary,
-.row,
-.value,
-.hero small,
-.step-number,
-#alert,
-#save {
-  font-family: var(--mono);
+strong,
+b {
+  font-size: inherit;
+  font-weight: 400;
+  color: var(--hi);
 }
+small {
+  font-size: inherit;
+}
+h1,
+.noise-token-effect .placement,
+.stage .nest-found {
+  color: var(--hi);
+}
+.noise-token-effect .placement,
+.entrance-steps,
+.attack-effect-lines,
+.bag-results {
+  font-size: 32px;
+  line-height: 1;
+}
+
+header {
+  padding-top: env(safe-area-inset-top);
+}
+
 h1,
 h2,
 h3,
@@ -41,52 +62,11 @@ button,
 .targeting-reminder summary strong {
   text-transform: uppercase;
 }
-h1 {
-  color: var(--glow);
-  font-weight: 650;
-  letter-spacing: -0.5px;
-}
-h2,
-h3 {
-  letter-spacing: 0;
-}
-.micro {
-  font-family: var(--mono);
-}
+
 .hero small {
   text-transform: none;
 }
-button {
-  font-weight: 600;
-  background: #121c17;
-}
-.primary,
-.hero {
-  background: var(--glow);
-  color: #0b120e;
-  border-color: var(--glow);
-}
-button:active {
-  background: #e2f5e7;
-  color: #0b120e;
-}
-button:active * {
-  color: #0b120e;
-}
-@media (hover: hover) {
-  button:not(:disabled):hover {
-    background: var(--glow);
-    color: #0b120e;
-    border-color: var(--glow);
-  }
-  button:not(:disabled):hover * {
-    color: #0b120e;
-  }
-  button.primary:not(:disabled):hover,
-  .hero:not(:disabled):hover {
-    background: #79ec9f;
-  }
-}
+
 :focus-visible {
   outline: 2px solid var(--glow);
   outline-offset: 3px;
@@ -95,20 +75,15 @@ button:active * {
 .movement-step,
 .exploration-vector {
   border-color: var(--edge);
-  background-color: #101a15;
 }
 .actions + .panel {
   margin-top: 22px;
 }
-.targeting-reminder summary {
-  font-family: inherit;
-}
+
 .round-track .row b {
   display: block;
 }
-.round-track .row span {
-  font-size: 14px;
-}
+
 .sr {
   position: absolute;
   clip-path: inset(50%);
@@ -127,7 +102,6 @@ button:active * {
   grid-template-columns: repeat(14, minmax(0, 1fr));
   gap: 3px;
   margin: 12px 0 8px;
-  font: 11px/1 var(--mono);
   color: var(--muted);
   text-align: center;
 }
@@ -137,38 +111,32 @@ button:active * {
   height: 26px;
   margin-bottom: 5px;
   border: 1px solid var(--line);
-  font-size: 13px;
-  color: #e2f5e7;
+  color: var(--hi);
 }
 .track-cells .past b {
-  background: #306b44;
-  border-color: #306b44;
+  background: var(--line);
+  border-color: var(--line);
 }
 .track-cells .now {
   color: var(--glow);
-  font-weight: 750;
 }
 .track-cells .now b {
   background: var(--glow);
   border-color: var(--glow);
-  color: #0b120e;
+  color: var(--bg);
 }
 .track-cells .lander b {
-  border: 2px solid #e2f5e7;
+  border: 2px solid var(--hi);
 }
 .track-cells .boom b {
-  background: var(--red);
-  border-color: var(--red);
-  color: #0b120e;
+  background: var(--hi);
+  border-color: var(--hi);
+  color: var(--bg);
 }
 .home-round .round-track .track-cells {
   grid-column: 1/-1;
 }
 #alert {
-  background: var(--red);
-  color: #0b120e;
-  font-size: 14px;
-  font-weight: 750;
   text-align: center;
   padding: 7px 12px;
 }
@@ -176,7 +144,7 @@ button:active * {
   display: none;
 }
 body.alert {
-  --edge: var(--red);
+  --edge: var(--hi);
 }
 @keyframes ping {
   from {
@@ -197,44 +165,9 @@ body.alert {
   }
 }
 @media (max-width: 799px) {
-  h1 {
-    font-size: 25px;
-  }
-  h2 {
-    font-size: 18px;
-  }
-  button {
-    font-size: 14px;
-  }
-  .step {
-    font-size: 11px;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   .reveal * {
     animation: none !important;
   }
-}
-/* Bad news is red: a Hazard, Intruders appearing, and attacks that hit. */
-.value.danger,
-.noise-token-effect.danger,
-.attack-branch.danger {
-  --glow: var(--red);
-}
-.value.danger {
-  color: var(--red);
-}
-body.fx .value.danger {
-  text-shadow:
-    0 0 14px #ff7a6299,
-    0 0 2px #ff7a62;
-}
-.noise-token-effect.danger,
-.attack-branch.danger {
-  border-color: #8a4538;
-  border-left-color: var(--red);
-  background: #1f1412;
-}
-.attack-branch.danger .attack-condition {
-  color: var(--red);
 }

@@ -1,0 +1,96 @@
+/* Dark on green: what is selected, what to press next, and danger. */
+.primary,
+.hero,
+.action-row[data-a='noise'],
+.action-row[aria-pressed='true'],
+#tabs [aria-current],
+#alert,
+.stage.danger .stage-answer,
+.stage .event-title.danger.known,
+.stage .nest-found.danger,
+.value.danger,
+.console-side h1.danger,
+.noise-token-effect.danger,
+.attack-branch.danger,
+.attack-branch.lethal {
+  --glow: #050b07;
+  --hi: #050b07;
+  --muted: #050b07;
+  --line: #1f7a42;
+  border-color: #4ae37f;
+  background: #4ae37f;
+  color: #050b07;
+}
+body.fx
+  :is(
+    .primary,
+    .hero,
+    .action-row[data-a='noise'],
+    .action-row[aria-pressed='true'],
+    #tabs [aria-current],
+    #alert,
+    .stage.danger .stage-answer,
+    .stage .event-title.danger.known,
+    .stage .nest-found.danger,
+    .value.danger,
+    .console-side h1.danger,
+    .noise-token-effect.danger,
+    .attack-branch.danger,
+    .attack-branch.lethal
+  ) {
+  text-shadow: none;
+  box-shadow: 0 0 12px #4ae37f59;
+}
+:is(.primary, .hero, .action-row[data-a='noise'], .action-row[aria-pressed='true'], #tabs [aria-current])
+  .tile-icon.tile-icon {
+  filter: none;
+}
+.stage.danger .stage-answer,
+.stage .event-title.danger.known,
+.stage .nest-found.danger,
+.value.danger,
+.console-side h1.danger {
+  width: fit-content;
+  padding: 0 0.4em;
+}
+.stage.danger .stage-answer,
+.stage .nest-found.danger {
+  margin-inline: auto;
+}
+/* A disabled button is never lit. */
+.primary:disabled {
+  background: none;
+  color: #4ae37f;
+  border-color: #1f7a42;
+}
+/* Danger blinks between reversed and normal, then stays reversed so it can be read. */
+.stage-answered.danger .stage-answer,
+.stage .event-title.danger.known,
+#view.reveal .noise-token-effect.danger,
+#view.reveal .attack-branch.lethal {
+  animation: alarm-blink 0.32s steps(1) 3 !important;
+}
+@keyframes alarm-blink {
+  50% {
+    background: none;
+    color: #9dffc0;
+    --hi: #9dffc0;
+    --glow: #4ae37f;
+  }
+}
+/* A press flashes bright. Touch taps must not leave a lit button behind. */
+@media (hover: hover) and (pointer: fine) {
+  button:enabled:hover {
+    border-color: #4ae37f;
+  }
+  .primary:enabled:hover,
+  .hero:hover,
+  .action-row[data-a='noise']:hover {
+    background: #9dffc0;
+  }
+}
+button:enabled:active,
+button:enabled:active * {
+  background: #9dffc0;
+  color: #050b07;
+}
