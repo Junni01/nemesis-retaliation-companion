@@ -63,25 +63,25 @@
  */
 .blip:not(.drop):not(.queen).on {
   animation:
-    blink 0.75s step-end infinite,
-    lurk 3s step-end infinite;
-  animation-delay: 0s, calc(var(--i) * -0.75s);
+    blink 1.5s step-end infinite,
+    lurk 6s step-end infinite;
+  animation-delay: 0s, calc(var(--i) * -1.5s);
 }
 /* In the build-up each starts with a flash as it is found. Later they are out of step with each other. */
 #view .blip:not(.drop):not(.queen).on {
-  animation-delay: calc(var(--i) * -0.48s), calc(var(--i) * -1.23s);
+  animation-delay: calc(var(--i) * -0.4s), calc(var(--i) * -1.9s);
 }
 .blip.queen {
   stroke: var(--hi);
   stroke-width: 9;
-  animation: blink 0.75s step-end infinite;
+  animation: blink 1.5s step-end infinite;
 }
 /* From the ceiling: it falls towards the screen and lands in the room. */
 .drop .pip {
   transform-origin: 120px 120px;
   animation:
     drop 0.4s steps(4) backwards,
-    blink 0.75s step-end 0.4s infinite;
+    blink 1.5s step-end 0.4s infinite;
 }
 .drop-ring {
   stroke: var(--glow);
@@ -94,7 +94,7 @@
 }
 /* The view already shows them: only the build-up lets them fall. */
 #view .drop .pip {
-  animation: blink 0.75s step-end infinite;
+  animation: blink 1.5s step-end infinite;
 }
 .hex-map path {
   stroke: var(--glow);
@@ -178,7 +178,7 @@ body:not(.fx) .radar-sweep {
   fill: var(--hi);
   animation:
     close-in calc(var(--length) * 0.6) steps(6) backwards,
-    blink 0.75s step-end infinite;
+    blink 1.5s step-end infinite;
 }
 @media (prefers-reduced-motion: reduce) {
   .radar .radar-ping {
