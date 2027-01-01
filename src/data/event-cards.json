@@ -11,7 +11,9 @@
     "bagEffect": null,
     "manual": false,
     "source": "Nemesis Retaliation Data · c7600e0",
-    "movementDirections": ["northeast–southwest"],
+    "movementDirections": [
+      "northeast–southwest"
+    ],
     "roomMovement": true,
     "noMovement": false
   },
@@ -27,7 +29,9 @@
     "bagEffect": null,
     "manual": false,
     "source": "Nemesis Retaliation Data · c7600e0",
-    "movementDirections": ["northeast–southwest"],
+    "movementDirections": [
+      "northeast–southwest"
+    ],
     "roomMovement": false,
     "noMovement": false
   },
@@ -43,7 +47,9 @@
     "bagEffect": "queens",
     "manual": false,
     "source": "Nemesis Retaliation Data · c7600e0",
-    "movementDirections": ["northeast–southwest"],
+    "movementDirections": [
+      "northeast–southwest"
+    ],
     "roomMovement": true,
     "noMovement": false
   },
@@ -59,7 +65,9 @@
     "bagEffect": null,
     "manual": false,
     "source": "Nemesis Retaliation Data · c7600e0",
-    "movementDirections": ["northwest–southeast"],
+    "movementDirections": [
+      "northwest–southeast"
+    ],
     "roomMovement": true,
     "noMovement": false
   },
@@ -75,7 +83,9 @@
     "bagEffect": null,
     "manual": false,
     "source": "Nemesis Retaliation Data · c7600e0",
-    "movementDirections": ["horizontal"],
+    "movementDirections": [
+      "horizontal"
+    ],
     "roomMovement": true,
     "noMovement": false
   },
@@ -107,7 +117,9 @@
     "bagEffect": null,
     "manual": false,
     "source": "Nemesis Retaliation Data · c7600e0",
-    "movementDirections": ["northwest–southeast"],
+    "movementDirections": [
+      "northwest–southeast"
+    ],
     "roomMovement": true,
     "noMovement": false
   },
@@ -123,7 +135,9 @@
     "bagEffect": null,
     "manual": false,
     "source": "Nemesis Retaliation Data · c7600e0",
-    "movementDirections": ["northwest–southeast"],
+    "movementDirections": [
+      "northwest–southeast"
+    ],
     "roomMovement": false,
     "noMovement": false
   },
@@ -139,7 +153,9 @@
     "bagEffect": null,
     "manual": false,
     "source": "Nemesis Retaliation Data · c7600e0",
-    "movementDirections": ["horizontal"],
+    "movementDirections": [
+      "horizontal"
+    ],
     "roomMovement": true,
     "noMovement": false
   },
@@ -155,7 +171,9 @@
     "bagEffect": null,
     "manual": false,
     "source": "Nemesis Retaliation Data · c7600e0",
-    "movementDirections": ["northeast–southwest"],
+    "movementDirections": [
+      "northeast–southwest"
+    ],
     "roomMovement": true,
     "noMovement": false
   },
@@ -171,7 +189,9 @@
     "bagEffect": null,
     "manual": false,
     "source": "Nemesis Retaliation Data · c7600e0",
-    "movementDirections": ["northeast–southwest"],
+    "movementDirections": [
+      "northeast–southwest"
+    ],
     "roomMovement": true,
     "noMovement": false
   },
@@ -187,7 +207,9 @@
     "bagEffect": null,
     "manual": false,
     "source": "Nemesis Retaliation Data · c7600e0",
-    "movementDirections": ["northwest–southeast"],
+    "movementDirections": [
+      "northwest–southeast"
+    ],
     "roomMovement": true,
     "noMovement": false
   },
@@ -203,7 +225,9 @@
     "bagEffect": "drones",
     "manual": false,
     "source": "Nemesis Retaliation Data · c7600e0",
-    "movementDirections": ["horizontal"],
+    "movementDirections": [
+      "horizontal"
+    ],
     "roomMovement": true,
     "noMovement": false
   },
@@ -219,7 +243,9 @@
     "bagEffect": null,
     "manual": false,
     "source": "Nemesis Retaliation Data · c7600e0",
-    "movementDirections": ["northwest–southeast"],
+    "movementDirections": [
+      "northwest–southeast"
+    ],
     "roomMovement": true,
     "noMovement": false
   },
@@ -235,7 +261,9 @@
     "bagEffect": null,
     "manual": false,
     "source": "Nemesis Retaliation Data · c7600e0",
-    "movementDirections": ["horizontal"],
+    "movementDirections": [
+      "horizontal"
+    ],
     "roomMovement": true,
     "noMovement": false
   },
@@ -251,7 +279,11 @@
     "bagEffect": null,
     "manual": false,
     "source": "Nemesis Retaliation Data · c7600e0",
-    "movementDirections": ["northwest–southeast", "horizontal", "northeast–southwest"],
+    "movementDirections": [
+      "northwest–southeast",
+      "horizontal",
+      "northeast–southwest"
+    ],
     "roomMovement": true,
     "noMovement": false
   },
@@ -267,7 +299,9 @@
     "bagEffect": null,
     "manual": false,
     "source": "Nemesis Retaliation Data · c7600e0",
-    "movementDirections": ["horizontal"],
+    "movementDirections": [
+      "horizontal"
+    ],
     "roomMovement": true,
     "noMovement": false
   },
@@ -283,7 +317,9 @@
     "bagEffect": null,
     "manual": false,
     "source": "Nemesis Retaliation Data · c7600e0",
-    "movementDirections": ["horizontal"],
+    "movementDirections": [
+      "horizontal"
+    ],
     "roomMovement": false,
     "noMovement": false
   },
@@ -299,7 +335,9 @@
     "bagEffect": null,
     "manual": false,
     "source": "Nemesis Retaliation Data · c7600e0",
-    "movementDirections": ["northwest–southeast"],
+    "movementDirections": [
+      "northwest–southeast"
+    ],
     "roomMovement": true,
     "noMovement": false
   },
@@ -315,7 +353,9 @@
     "bagEffect": null,
     "manual": false,
     "source": "Nemesis Retaliation Data · c7600e0",
-    "movementDirections": ["northeast–southwest"],
+    "movementDirections": [
+      "northeast–southwest"
+    ],
     "roomMovement": true,
     "noMovement": false
   }

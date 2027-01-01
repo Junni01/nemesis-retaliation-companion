@@ -1,10 +1,9 @@
 import type { GameState } from '../game/types';
-import { CATALOG, MANUAL_EXAMPLES } from '../data/catalog';
-import { LAST_ROUND, PHASES } from '../game/constants';
+import { MANUAL_EXAMPLES } from '../data/catalog';
+import { LAST_ROUND, PHASES, PHASE_NAMES } from '../game/constants';
 import { message, unreadable, unreadableSave } from '../game/state';
 import { attackReveal, larvaAttackReveal } from './attack-screens';
 import { bagDevelopmentReveal, eventReveal, explorationReveal, queenHealthReveal } from './card-screens';
-import { explorationDiagram } from './diagram';
 import { effects, suspense } from './effects';
 import { button, escapeHtml } from './html';
 import {
@@ -18,7 +17,7 @@ import {
 import { consoleHTML } from './radar';
 import { bag } from './readouts';
 import { setupHTML } from './reference-screens';
-import { attackModifiers, componentSource, returnTitle, ruleReminders } from './reminders';
+import { componentSource, gatherHelp, helpHTML, rule, targetingReminder } from './reminders';
 import { gameOverHTML, landerHTML } from './round-track';
 import { attackHTML, tabHTML } from './tabs';
 
@@ -41,198 +40,121 @@ export function screenHTML(s: GameState) {
       button('Import a saved game', 'import') +
       '</div></section>';
   else if (s.page === 'home')
-    html += (s.result ? button('Resume unresolved draw', 'result', 'primary resume') : '') + tabHTML(s);
+    html += (s.result ? button('Resume report', 'result', 'primary resume') : '') + tabHTML(s);
   if (s.page === 'lander') html += landerHTML();
   if (s.page === 'gameover') html += gameOverHTML(s);
 
   if (s.page === 'attack') html += attackHTML(s);
   if (s.page === 'result') {
-    let r = s.result;
-    if (r?.kind === 'attack') {
-      const c = CATALOG.attack.find((c) => c.id === r!.cardId);
-      if (c) r = { ...r, text: c.effects[r.type!] || c.text };
-    }
-    if (r?.kind === 'queen') {
-      const c = CATALOG.queen.find((c) => c.id === r!.cardId);
-      if (c)
-        r = {
-          ...r,
-          text:
-            'Discard ' +
-            c.extra +
-            ' additional card(s) without revealing them.\n\n' +
-            c.text +
-            (c.effect === 'tokens' ? '\nQueen tokens were added when this card was drawn.' : '') +
-            '\n\nReset the physical Hits track to 0.' +
-            (!s.decks.queen.length ? '\nQUEEN DEAD: resolve this effect and remove her model.' : ''),
-        };
-    }
-    if (r?.kind === 'explore') {
-      const c = CATALOG.explore.find((c) => c.id === r!.cardId || c.title === r!.title);
-      if (c)
-        r = {
-          ...r,
-          text: c.text + (c.remove ? '\n\nRemove this card permanently, even if entrance effects are skipped.' : ''),
-        };
-    }
-    if (r?.kind === 'event') {
-      const c = CATALOG.event.find((c) => c.id === r!.cardId || c.title === r!.title);
-      if (c)
-        r = {
-          ...r,
-          text:
-            c.text +
-            (r.reshuffled ? '\n\nEvent deck reshuffled, including this card.' : '') +
-            (r.bagApplied ? '\n\nBag effect already applied.' : ''),
-        };
-    }
-    if (!r) return html + '<h1>Actions</h1>' + button('Return to actions', 'home', 'primary');
+    const r = s.result;
+    if (!r) return html + button('Main screen', 'home', 'primary');
     if (r.inlineNoise) {
-      html += inlineNoiseReveal(r, s);
+      html += inlineNoiseReveal(r);
     } else if (r.kind === 'noise' && r.value === 'Hazard') {
-      html += hazardRollReveal(r, s);
+      html += hazardRollReveal(r);
     } else if (r.kind === 'larva') {
-      html += larvaAttackReveal(s);
+      html += larvaAttackReveal();
     } else if (r.kind === 'queen') {
       html += queenHealthReveal(r, s);
     } else if (r.kind === 'noise' && r.value !== 'Hazard') {
-      html += noiseRollReveal(r, s);
+      html += noiseRollReveal(r);
     } else if (r.kind === 'token' && r.type === 'Hazard') {
-      html += consoleHTML(tokenRadar(r), hazardTokenReveal(r, s));
+      html += consoleHTML(tokenRadar(r), hazardTokenReveal(r));
     } else if (r.kind === 'token' && r.type === 'Noise marker') {
-      html += consoleHTML(tokenRadar(r), noiseTokenReveal(r, s));
+      html += consoleHTML(tokenRadar(r), noiseTokenReveal(r));
     } else if (r.kind === 'attack') {
-      html += attackReveal(r, s);
+      html += attackReveal(r);
     } else if (r.kind === 'explore') {
-      html += explorationReveal(r, s);
+      html += explorationReveal(r);
     } else if (r.kind === 'event') {
       html += eventReveal(r, s);
     } else if (r.kind === 'token' && r.type === 'Bag development') {
       html += bagDevelopmentReveal(r, s);
     } else {
       html +=
-        (s.resolutionStack.length
-          ? '<p class="note">Return to: ' + escapeHtml(returnTitle(s.resolutionStack.at(-1))) + '</p>'
-          : '') +
         '<h1>' +
         escapeHtml(r.title) +
-        '</h1>' +
-        (r.type ? '<p>' + escapeHtml(r.type) + '</p>' : '') +
-        (r.value ? '<div class="value">' + escapeHtml(r.value) + '</div>' : '') +
-        (r.kind === 'explore'
-          ? explorationDiagram(
-              CATALOG.explore.find((c) => c.id === r!.cardId) || CATALOG.explore.find((c) => c.title === r!.title),
-            )
-          : '') +
-        '<div class="panel instructions">' +
-        escapeHtml(
-          r.text.replace(' Players resolve the applicable Intruder and Noise effects on the physical board.', ''),
-        ) +
-        '</div>' +
-        ruleReminders(r) +
-        '<div class="actions">';
-      if (r.kind === 'attack') html += attackModifiers();
-      if (r.kind === 'queen' && r.cardId === 'queen-real-6') html += button('Resolve noise for a Character', 'noise');
-      if (r.kind === 'noise' && r.value !== 'Hazard')
-        html += button('Resolve a Noise marker · Draw token', 'token:Noise marker');
-      if (r.kind === 'event' && r.text.includes('Hazard')) html += button('Resolve Hazard for a Character', 'hazard');
-      if (r.kind === 'explore' && !r.entranceResolved) {
-        const c = CATALOG.explore.find((c) => c.id === r!.cardId || c.title === r!.title);
-        if (c && (c.entrance.includes('Hazard') || c.entrance.includes('Noise roll')))
-          html += button(
-            c.entrance.includes('Hazard') ? 'Room setup done · Resolve Hazard' : 'Roll Noise',
-            'entrance',
-            'primary',
-          );
-      }
-      if (r.kind === 'event' && r.bagEffect && !r.bagApplied)
-        html += button(
-          r.bagEffect === 'queens' ? 'Queen alive · Add Queen tokens' : 'No Queen on map · Add 2 Drones',
-          'eventbag',
-        );
-      if (r.kind === 'token' && !r.pending) html += button('Resolve an Intruder attack', 'attack');
-      if (r.pending) html += button('Yes · Activate Queen', 'queenyes') + button('No · Apply alternative', 'queenno');
-      if (!r.pending)
-        html += button(s.resolutionStack.length ? 'Done · Return' : 'Done · Continue', 'done', 'primary') + '</div>';
-      if (['event', 'attack'].includes(r.kind) && !r.reshuffled)
-        html +=
-          '<p class="note">If instructed by the real effect, reshuffle including this card.</p>' +
-          button('Reshuffle ' + r.kind + ' deck', 'shuffle:' + r.kind);
+        '</h1><div class="panel instructions">' +
+        escapeHtml(r.text) +
+        '</div><div class="actions">' +
+        button('Acknowledged', 'done', 'primary') +
+        '</div>';
     }
   }
 
   if (s.page === 'flow') {
+    const drawn = s.eventDrawnRound === s.round,
+      next = s.round + 1;
     const tasks = [
+      ['1 Hit to each Intruder in a burning room. No die roll: only a Larva can die.', 'Nest on fire: destroy 1 Egg.'],
       [
-        'Apply 1 Hit to each Intruder in a burning room. This cannot kill an Intruder except a Larva: no die is rolled.',
-        'If the Nest is on fire, destroy 1 Egg.',
+        'Room by room from the top-left, largest Intruder first: resolve each attack before the next.',
+        'Secure tokens do not prevent these attacks.',
       ],
+      [],
+      [],
       [
-        'Resolve rooms in order, starting at the top-left.',
-        'In each room, resolve Intruder attacks from largest to smallest.',
-        'Determine the target and resolve each attack before continuing.',
-      ],
-      [
-        'Draw 1 Event card.',
-        'Resolve corridor movement, then room movement if shown.',
-        'Resolve the main effect, then the secondary effect.',
-      ],
-      ['Resolve the drawn bag-development token.', 'Resolve any Queen activation required by the result.'],
-      [
-        'Pass the starting-player token clockwise.',
-        'Refill Action hands to 5 cards; Characters with the Body Serious Wound refill to 4.',
+        'Pass the Starting Player token clockwise.',
+        'Refill Action hands to 5 cards. Body Serious Wound: 4.',
         s.round >= LAST_ROUND
-          ? 'This was the last round: the game ends.'
-          : 'Advance the Round marker to ' +
-            (s.round + 1) +
+          ? 'This was the last cycle: the game ends.'
+          : 'Move the Round marker to ' +
+            next +
             '.' +
-            (s.autodestruction === s.round + 1
+            (s.autodestruction === next
               ? ' Autodestruction destroys the Facility and ends the game.'
-              : s.lander.status === 'track' && s.lander.round === s.round + 1
-                ? ' The Lander arrives: check the Anti-Aircraft system.'
+              : s.lander.status === 'track' && s.lander.round === next
+                ? ' The Lander arrives.'
                 : ''),
       ],
-    ];
+    ][s.phase!];
     html +=
-      '<div class="micro">Round ' +
+      '<div class="micro">Cycle ' +
       s.round +
-      '</div><h1>End round</h1><div class="steps">' +
-      PHASES.map((x, i) => '<span class="step ' + (i === s.phase ? 'active' : '') + '">' + x + '</span>').join('') +
-      '</div><section class="panel"><h2>' +
-      PHASES[s.phase!] +
-      '</h2>' +
-      (s.phase === 2 && s.eventDrawnRound !== s.round && s.lander.status === 'landed'
-        ? '<div class="secure-box"><strong>Before drawing: launch the Lander?</strong><p>Any one Character inside may decide to launch. Everyone aboard Escapes and the Lander is removed from the game.</p>' +
-          button('Launch the Lander', 'launch') +
-          '</div>'
-        : '') +
-      '<ul class="round-tasks">' +
-      tasks[s.phase!].map((t: string) => '<li>' + escapeHtml(t) + '</li>').join('') +
-      '</ul>';
-    if (s.phase === 1)
+      ' · ' +
+      (s.phase! + 1) +
+      '/' +
+      PHASES.length +
+      '</div><h1>' +
+      PHASE_NAMES[s.phase!] +
+      '</h1><div class="steps" aria-hidden="true">' +
+      PHASES.map((_, i) => '<span class="step' + (i <= s.phase! ? ' active' : '') + '"></span>').join('') +
+      '</div>';
+    if (s.phase === 2 && !drawn && s.lander.status === 'landed')
       html +=
-        '<div class="secure-box"><strong>Secure tokens do not prevent these attacks.</strong><p>The Intruders are already in the room. Other applicable Item or Action effects may still prevent an attack.</p></div>';
-    if (s.result) html += button('Resume unresolved draw', 'result', 'primary');
-    if (s.phase === 1 && !s.result) html += button('Resolve attack', 'attack');
+        '<div class="secure-box"><strong>Launch the Lander now?</strong><p>Any one Character inside may decide. Everyone aboard Escapes, and the Lander leaves the game.</p>' +
+        button('Launch the Lander', 'launch') +
+        '</div>';
+    if (tasks.length)
+      html +=
+        '<ul class="round-tasks">' + tasks.map((t: string) => '<li>' + escapeHtml(t) + '</li>').join('') + '</ul>';
+    html += '<div class="actions">';
+    if (s.result) html += button('Resume report', 'result', 'primary');
+    else if (s.phase === 1) html += button('Hostile attacks', 'attack');
     if (s.phase === 2)
-      html +=
-        s.eventDrawnRound === s.round
-          ? '<button disabled>Event drawn</button>'
-          : button('Draw event', 'draw:event', 'primary');
+      html += drawn
+        ? '<button disabled>Event received</button>'
+        : button('Receive transmission', 'draw:event', 'primary');
     html +=
-      '</section><div class="actions">' +
-      (s.phase === 2 && s.eventDrawnRound !== s.round
-        ? '<button disabled>Draw the Event first</button>'
+      (s.phase === 2 && !drawn
+        ? ''
         : button(
             s.phase === 4
               ? s.round >= LAST_ROUND
-                ? 'Finish Round ' + s.round + ' → End of the game'
-                : 'Finish round → ' + (s.round + 1)
-              : 'Step complete → ' + PHASES[s.phase! + 1],
+                ? 'Final report'
+                : 'Begin cycle ' + next
+              : 'Next: ' + PHASE_NAMES[s.phase! + 1],
             'next',
             'primary',
-          )) +
-      '</div><p class="note">Continue when this step is complete.</p>';
+          )) + '</div>';
+    if (s.phase === 1)
+      html += helpHTML(
+        rule(
+          'Secure tokens',
+          '<p>The Intruders are already in the room, so Secure tokens do not prevent these attacks. Other applicable Item or Action effects may still prevent an attack.</p>',
+        ),
+        targetingReminder(false),
+      );
     if (s.phase === 3)
       html += '<details class="exploration-rules"><summary>Adjust bag contents</summary>' + bag() + '</details>';
   }
@@ -252,7 +174,7 @@ export function screenHTML(s: GameState) {
   if (s.page === 'history')
     html +=
       button('‹ Back', 'back', 'back-button') +
-      '<h1>Session history</h1>' +
+      '<h1>Session log</h1>' +
       (s.log.length
         ? s.log
             .slice(0, 100)
@@ -291,5 +213,5 @@ export function screenHTML(s: GameState) {
       componentSource();
   }
 
-  return html;
+  return gatherHelp(html);
 }

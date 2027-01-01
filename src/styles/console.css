@@ -52,9 +52,6 @@ body.tabbed.fx main {
   height: 25px;
   color: inherit;
 }
-.tab-full {
-  display: none;
-}
 /* Something in this tab is not finished. */
 .tab-open {
   position: absolute;
@@ -383,12 +380,6 @@ button.choice:hover:active * {
     bottom: var(--bezel);
     padding: 0 26px;
   }
-  .tab-short {
-    display: none;
-  }
-  .tab-full {
-    display: inline;
-  }
   #tabs button {
     white-space: nowrap;
   }
@@ -505,4 +496,46 @@ body.tabbed {
   body.fx #alert {
     padding-top: 18px;
   }
+}
+/* One HELP button at the end of a screen holds every rule for it. */
+.help {
+  margin-top: 22px;
+}
+.help > summary {
+  width: fit-content;
+  padding: 10px 16px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  text-transform: uppercase;
+  list-style: none;
+  cursor: pointer;
+}
+.help > summary::-webkit-details-marker {
+  display: none;
+}
+.help > summary::before {
+  content: '? ';
+}
+.help[open] > summary {
+  color: var(--hi);
+}
+.help-item {
+  margin-top: 18px;
+  padding-left: 14px;
+  border-left: 2px solid var(--line);
+}
+.help-item h3 {
+  margin: 0 0 6px;
+}
+.help-item p,
+.help-item ol {
+  margin: 6px 0;
+}
+.help-item ol {
+  padding-left: 24px;
+}
+/* The step bar: one block for each part of the cycle. */
+.step {
+  height: 10px;
+  padding: 0;
 }

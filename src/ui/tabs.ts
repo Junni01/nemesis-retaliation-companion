@@ -3,17 +3,17 @@ import { attackerChoices } from './attack-screens';
 import { actionRow, button, icon, type ICONS } from './html';
 import { consoleHTML, radarHTML } from './radar';
 import { telemetryHTML, vitalsPath } from './readouts';
-import { attackPrevention, targetingReminder } from './reminders';
+import { attackPrevention, helpHTML, rule, targetingReminder } from './reminders';
 import { roundTrackHTML } from './round-track';
 import { CLAWS } from './stage';
 
 // Most used first.
-const TABS: [TabName, keyof typeof ICONS, string, string][] = [
-  ['noise', 'marker', 'Noise', 'Noise'],
-  ['attack', 'attack', 'Attack', 'Intruder attack'],
-  ['explore', 'explore', 'Explore', 'Exploration'],
-  ['queen', 'queen', 'Queen', 'Queen health'],
-  ['round', 'round', 'Round', 'Round'],
+const TABS: [TabName, keyof typeof ICONS, string][] = [
+  ['noise', 'marker', 'Tracker'],
+  ['attack', 'attack', 'Hostiles'],
+  ['explore', 'explore', 'Survey'],
+  ['queen', 'queen', 'Queen'],
+  ['round', 'round', 'Cycle'],
 ];
 
 /** The tabs belong to the game itself, not to setup, settings or the end of the game. */
@@ -30,22 +30,20 @@ export function normalizeTab(s: GameState) {
 }
 
 export function tabsHTML(s: GameState) {
-  return TABS.map(([tab, picture, short, full]) => {
+  return TABS.map(([tab, picture, name]) => {
     const open = tab !== s.tab && (s.result?.tab === tab || (tab === 'round' && s.phase !== null));
     return (
       '<button data-a="tab:' +
       tab +
       '" aria-label="' +
-      full +
+      name +
       (open ? ' · unfinished' : '') +
       '"' +
       (tab === s.tab ? ' aria-current="page"' : '') +
       '>' +
       icon(picture) +
-      '<span class="tab-short">' +
-      short +
-      '</span><span class="tab-full">' +
-      full +
+      '<span>' +
+      name +
       '</span>' +
       (open ? '<i class="tab-open"></i>' : '') +
       '</button>'
@@ -70,16 +68,12 @@ function hexMap() {
 export function attackHTML(s: GameState) {
   return consoleHTML(
     CLAWS,
-    '<h1>Who attacks?</h1>' +
+    '<h1>Identify hostile</h1>' +
       attackerChoices(s.attackSelection?.type) +
-      '<p class="note">Attack prevented? ' +
       (s.attackSelection
-        ? 'Cancel: no card is drawn.</p><div class="actions">' +
-          button('Cancel · No card drawn', 'cancelattack') +
-          '</div>'
-        : 'Draw no card.</p>') +
-      targetingReminder(false) +
-      attackPrevention(),
+        ? '<div class="actions">' + button('Attack prevented · Stand down', 'cancelattack') + '</div>'
+        : '') +
+      helpHTML(targetingReminder(false), attackPrevention()),
   );
 }
 
@@ -87,22 +81,28 @@ export function attackHTML(s: GameState) {
 function noiseHTML() {
   return consoleHTML(
     radarHTML({}),
-    '<h1>Noise</h1><div class="choices">' +
-      actionRow('die', 'Noise roll', 'noise', 'Roll for noise') +
-      actionRow('marker', 'Noise marker', 'token:Noise marker', 'Resolve a noise marker') +
-      actionRow('hazard', 'Hazard symbol', 'manualhazard', 'Resolve a hazard symbol') +
-      '</div>',
+    '<h1>Motion tracker</h1><div class="choices">' +
+      actionRow('die', 'Scan corridors', 'noise') +
+      actionRow('marker', 'Investigate signal', 'token:Noise marker') +
+      actionRow('hazard', 'Proximity alert', 'manualhazard') +
+      '</div>' +
+      helpHTML(
+        rule(
+          'Motion tracker',
+          '<p><strong>Scan corridors:</strong> make a Noise roll.</p><p><strong>Investigate signal:</strong> resolve a Noise marker.</p><p><strong>Proximity alert:</strong> resolve a Hazard symbol.</p>',
+        ),
+      ),
   );
 }
 
 function roundHTML(s: GameState) {
   return (
-    '<h1 class="visually-hidden">Round</h1><div class="home-round">' +
+    '<h1 class="visually-hidden">Cycle</h1><div class="home-round">' +
     (s.over
-      ? '<button class="hero" data-a="gameoverpage"><b>End of the game</b><small>Final checks and winners</small></button>'
+      ? '<button class="hero" data-a="gameoverpage"><b>Final report</b></button>'
       : '<button class="hero" data-a="begin"><b>' +
-        (s.phase === null ? 'End round' : 'Resume round') +
-        '</b><small>Burning → Attacks → Event → Bag → Cleanup</small></button>' +
+        (s.phase === null ? 'End cycle' : 'Resume cycle') +
+        '</b></button>' +
         roundTrackHTML(s)) +
     '</div>' +
     telemetryHTML(s)
@@ -111,14 +111,12 @@ function roundHTML(s: GameState) {
 
 /** What a tab shows before anything is rolled or drawn. */
 export function tabHTML(s: GameState) {
-  const view = (picture: string, title: string, text: string, label: string, action: string) =>
+  const view = (picture: string, title: string, label: string, action: string) =>
     consoleHTML(
       picture,
       '<h1>' +
         title +
-        '</h1><p>' +
-        text +
-        '</p><div class="actions">' +
+        '</h1><div class="actions">' +
         (action ? button(label, action, 'primary') : '<button disabled>' + label + '</button>') +
         '</div>',
     );
@@ -127,7 +125,7 @@ export function tabHTML(s: GameState) {
     case 'attack':
       return attackHTML(s);
     case 'explore':
-      return view(hexMap(), 'Exploration', 'Resolve an exploration card', 'Draw exploration card', 'draw:explore');
+      return view(hexMap(), 'Survey', 'Survey new room', 'draw:explore');
     case 'queen':
       return view(
         '<svg class="vitals' +
@@ -137,9 +135,8 @@ export function tabHTML(s: GameState) {
           '"/><path class="vitals-pulse" pathLength="100" d="' +
           vitalsPath(queen ? 1 : 0) +
           '"/></svg>',
-        'Queen health',
-        queen ? 'Resolve a queen health card' : 'The Queen is dead',
-        'Draw queen health card',
+        'The Queen',
+        queen ? 'Read vital signs' : 'The Queen is dead',
         queen ? 'draw:queen' : '',
       );
     case 'round':

@@ -130,6 +130,6 @@ export function renderScreenState() {
     left = s.autodestruction! - s.round;
   document.body?.classList?.toggle('alert', active);
   alert.hidden = !active;
-  const text = active ? 'Autodestruction · ' + left + ' round' + (left === 1 ? '' : 's') + ' left' : '';
+  const text = active ? 'Autodestruction · ' + left + ' cycle' + (left === 1 ? '' : 's') + ' left' : '';
   if (alert.textContent !== text) alert.textContent = text;
 }

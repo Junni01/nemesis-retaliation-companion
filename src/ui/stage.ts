@@ -61,7 +61,7 @@ export function sceneFor(cue: Cue, s: GameState): Scene | null {
   if (cue === 'round') {
     if (s.over)
       return scene(
-        'Round ' + s.round,
+        'Cycle ' + s.round,
         ['Stand by…'],
         '',
         s.over === 'destroyed' ? 'Facility destroyed' : 'Time is up',
@@ -69,8 +69,8 @@ export function sceneFor(cue: Cue, s: GameState): Scene | null {
         1500,
       );
     return {
-      ...scene('Next round', [s.page === 'lander' ? 'Something is approaching…' : 'Stand by…'], '', '', '', 700),
-      answer: s.page === 'lander' ? 'Lander arriving' : 'Round ' + s.round,
+      ...scene('Next cycle', [s.page === 'lander' ? 'Something is approaching…' : 'Stand by…'], '', '', '', 700),
+      answer: s.page === 'lander' ? 'Lander inbound' : 'Cycle ' + s.round,
       hold: 700,
     };
   }
@@ -81,7 +81,7 @@ export function sceneFor(cue: Cue, s: GameState): Scene | null {
       'Autodestruction',
       ['Arming…'],
       '',
-      left + ' round' + (left === 1 ? '' : 's') + ' left',
+      left + ' cycle' + (left === 1 ? '' : 's') + ' left',
       'danger',
       1400,
     );
@@ -94,10 +94,10 @@ export function sceneFor(cue: Cue, s: GameState): Scene | null {
     const hazard = shown.value === 'Hazard';
     return {
       ...scene(
-        'Noise roll',
+        'Scanning corridors',
         [],
         '',
-        hazard ? 'Hazard' : 'Corridor ' + shown.value,
+        hazard ? 'Proximity alert' : 'Corridor ' + shown.value,
         hazard ? 'danger' : '',
         1900 + uneven,
       ),
@@ -116,7 +116,7 @@ export function sceneFor(cue: Cue, s: GameState): Scene | null {
       times = Array.from({ length: found.count }, (_, i) => first + i * 480);
     return {
       ...scene(
-        room ? 'Hazard in your room' : 'Noise in the corridor',
+        room ? 'Proximity alert' : 'Investigating signal',
         [],
         '',
         !found.count
@@ -142,20 +142,20 @@ export function sceneFor(cue: Cue, s: GameState): Scene | null {
   }
   if (cue === 'development') {
     const nest = nestFor(shown, s);
-    return { ...scene('Bag development', [], '', '', '', nest.lines.at(-1)!.end), readout: nest.lines, nest };
+    return { ...scene('Nest activity', [], '', '', '', nest.lines.at(-1)!.end), readout: nest.lines, nest };
   }
   if (cue === 'explore') {
     const card = CATALOG.explore.find((c) => c.id === shown.cardId);
     if (!card) return null;
     const readout = explorationReadout(card);
-    return { ...scene('Exploration', [], '', '', '', readout.at(-1)!.end), readout };
+    return { ...scene('Survey', [], '', '', '', readout.at(-1)!.end), readout };
   }
   if (cue === 'attack')
     return scene(
       (shown.type || 'Larva') + ' attack',
       ['It sees you…', 'It attacks…'],
       CLAWS,
-      shown.kind === 'larva' ? 'No card' : shown.title,
+      shown.kind === 'larva' ? 'It latches on' : shown.title,
       shown.title === 'Miss' ? 'calm' : 'danger',
       1700 + uneven,
     );
@@ -165,10 +165,10 @@ export function sceneFor(cue: Cue, s: GameState): Scene | null {
   }
   const left = s.decks.queen.length;
   return scene(
-    'Queen health',
+    'Vital signs',
     ['Direct hit…', 'Reading vitals…', 'Is she down?'],
     PULSE,
-    left ? 'Still alive · ' + left + ' left' : 'Queen dead',
+    left ? 'She is alive' : 'Queen dead',
     left ? 'danger' : 'calm',
     2300,
   );

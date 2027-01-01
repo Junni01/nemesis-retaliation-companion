@@ -8,12 +8,12 @@ export function autodestructionLabel(s: GameState) {
     ? 'Off'
     : s.autodestruction > LAST_ROUND
       ? 'At game end'
-      : 'Round ' + s.autodestruction;
+      : 'Cycle ' + s.autodestruction;
 }
 
 export function landerLabel(s: GameState) {
   return {
-    track: 'Arrives Round ' + s.lander.round,
+    track: 'Inbound · Cycle ' + s.lander.round,
     arriving: 'Arriving now',
     landed: 'In the Landing Zone',
     destroyed: 'Destroyed',
@@ -60,7 +60,7 @@ export function roundTrackHTML(s: GameState) {
   const step = (text: string, label: string, action: string, off: boolean) =>
     '<button aria-label="' + label + '" data-a="' + action + '" ' + (off ? 'disabled' : '') + '>' + text + '</button>';
   return (
-    '<section class="panel round-track"><h2>Round track</h2>' +
+    '<section class="panel round-track"><h2>Mission clock</h2>' +
     trackCellsHTML(s) +
     row(
       'Lander',
@@ -75,9 +75,9 @@ export function roundTrackHTML(s: GameState) {
     row(
       'Autodestruction',
       autodestructionLabel(s),
-      s.autodestruction === null ? button('Activate', 'autodestruct:on') : button('Turn off', 'autodestruct:off'),
+      s.autodestruction === null ? button('Arm', 'autodestruct:on') : button('Disarm', 'autodestruct:off'),
     ) +
-    '<details class="exploration-rules"><summary>End the game now</summary><p>Use when no Characters are left in play, or the Facility is destroyed because the Fire markers ran out.</p><div class="actions">' +
+    '<details class="exploration-rules"><summary>All contact lost</summary><p>Use when no Characters are left in play, or the Facility is destroyed because the Fire markers ran out.</p><div class="actions">' +
     button('No Characters left in play', 'endgame:early') +
     button('Facility destroyed', 'endgame:destroyed') +
     '</div></details></section>'
@@ -86,10 +86,10 @@ export function roundTrackHTML(s: GameState) {
 
 export function landerHTML() {
   return (
-    '<div class="micro">Round track</div><h1>The Lander arrives</h1><p>Reveal the top Anti-Aircraft token.</p><section class="panel"><h2>Inactive, or tokens removed from the game</h2><p>The Lander lands. Place it in the Landing Zone and remove the Anti-Aircraft tokens from the game.</p>' +
-    button('Inactive · Lander lands', 'lander:landed', 'primary') +
-    '</section><section class="panel"><h2>Active</h2><p>The Lander is destroyed. Remove its token from the game.</p>' +
-    button('Active · Lander destroyed', 'lander:destroyed') +
+    '<h1>Lander inbound</h1><p>Reveal the top Anti-Aircraft token.</p><section class="panel"><p>Inactive, or none left in the game: place the Lander in the Landing Zone. Remove the Anti-Aircraft tokens from the game.</p>' +
+    button('Inactive · It lands', 'lander:landed', 'primary') +
+    '</section><section class="panel"><p>Active: remove the Lander token from the game.</p>' +
+    button('Active · Shot down', 'lander:destroyed') +
     '</section>'
   );
 }
@@ -103,7 +103,7 @@ export function gameOverHTML(s: GameState) {
     destroyed,
   }[s.over!];
   return (
-    '<div class="micro">Game over</div><h1>End of the game</h1><p>' +
+    '<h1>Final report</h1><p>' +
     intro +
     '</p>' +
     (s.over !== 'destroyed' && s.autodestruction !== null
@@ -116,7 +116,7 @@ export function gameOverHTML(s: GameState) {
       .slice(1)
       .map((x) => '<li>' + escapeHtml(x) + '</li>')
       .join('') +
-    '</ol><p class="note">Rulebook · page 39</p><div class="actions">' +
+    '</ol><div class="actions">' +
     button('Start new game', 'confirm', 'primary') +
     (s.over === 'time' ? '' : button('Not finished · Keep playing', 'keepplaying')) +
     '</div>'

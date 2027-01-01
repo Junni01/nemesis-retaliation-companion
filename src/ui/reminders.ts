@@ -2,9 +2,37 @@ import type { Result } from '../game/types';
 import { CATALOG } from '../data/catalog';
 import { TOKENS } from '../data/tokens';
 
+/** A rule that stays out of sight until someone asks for it. */
+export function helpHTML(...sections: string[]) {
+  const content = sections.filter(Boolean).join('');
+  return content ? '<details class="help"><summary>Help</summary>' + content + '</details>' : '';
+}
+
+export function rule(title: string, body: string) {
+  return '<section class="help-item"><h3>' + title + '</h3>' + body + '</section>';
+}
+
+/** One HELP button for each screen, at its end, with every rule listed once. */
+export function gatherHelp(html: string) {
+  const rules = new Set<string>();
+  const screen = html.replace(/<details class="help"><summary>Help<\/summary>([\s\S]*?)<\/details>/g, (_, content) => {
+    for (const item of content.match(/<section class="help-item">[\s\S]*?<\/section>/g) || []) rules.add(item);
+    return '';
+  });
+  const help = helpHTML(...rules),
+    end = '</div></div>';
+  // Beside a picture, HELP belongs to the column with the instructions.
+  return screen.includes('class="console"') && screen.endsWith(end)
+    ? screen.slice(0, -end.length) + help + end
+    : screen + help;
+}
+
 export function markerLimitNote(text: string) {
   return /(Malfunction|Fire) marker/.test(text)
-    ? '<p class="note"><strong>Markers run out?</strong> No Malfunction markers left: place a Fire marker in that room instead, if possible. No Fire markers left: the Facility is destroyed and the game ends.</p>'
+    ? rule(
+        'Markers run out',
+        '<p>No Malfunction markers left: place a Fire marker in that room instead, if possible. No Fire markers left: the Facility is destroyed and the game ends.</p>',
+      )
     : '';
 }
 
@@ -74,53 +102,31 @@ export function ruleReminders(r: Result) {
         '<strong>The largest Intruder from each matching corridor enters your room and attempts one attack.</strong> Resolve existing Noise markers and new Noise markers according to the Noise roll instructions. ' +
         prevention,
     });
-  return sections
-    .map(
-      (x) =>
-        '<div class="rule-reminder"><div class="micro">' +
-        x.title +
-        '</div><p>' +
-        x.body +
-        '</p><small>Rulebook pp. 21, 23, 30–32</small></div>',
-    )
-    .join('');
-}
-
-export function returnTitle(frame: any) {
-  return (
-    frame?.result?.title ||
-    (
-      {
-        home: 'Actions',
-        flow: 'End round',
-        attack: 'Intruder attack',
-        settings: 'Settings',
-        examples: 'Component reference',
-        history: 'History',
-      } as Record<string, string>
-    )[frame?.page] ||
-    'Game'
-  );
+  return sections.map((x) => rule(x.title, '<p>' + x.body + '</p>')).join('');
 }
 
 export function targetingReminder(routes = true) {
-  return (
-    '<details class="targeting-reminder"><summary><strong>Target:</strong> closest Character. <span>Ties' +
-    (routes ? ' and routes' : '') +
-    '</span></summary><ol><li>Choose the closest Character, using the shortest route. Ignore Doors when measuring.</li><li>If Characters tie: choose the Character triggering this effect, if they are among the tied targets.</li><li>If still tied, or no Character triggered the effect: choose the tied Character first in turn order (starting with the Starting Player).</li></ol>' +
-    (routes
-      ? '<p><strong>Equal routes to that target:</strong> use the route whose next Corridor or Room has the lowest ID. If that corridor is full, use another equally short route if possible; otherwise move only the Intruders that fit.</p><p>A closed Door is destroyed instead of moving through it. Intruders already sharing a room with a Character stay in combat.</p>'
-      : '') +
-    '</details>'
+  return rule(
+    'Target: closest Character',
+    '<ol><li>Choose the closest Character, using the shortest route. Ignore Doors when measuring.</li><li>If Characters tie: choose the Character triggering this effect, if they are among the tied targets.</li><li>If still tied, or no Character triggered the effect: choose the tied Character first in turn order (starting with the Starting Player).</li></ol>' +
+      (routes
+        ? '<p><strong>Equal routes to that target:</strong> use the route whose next Corridor or Room has the lowest ID. If that corridor is full, use another equally short route if possible; otherwise move only the Intruders that fit.</p><p>A closed Door is destroyed instead of moving through it. Intruders already sharing a room with a Character stay in combat.</p>'
+        : ''),
   );
 }
 
 export function attackPrevention() {
-  return '<details class="exploration-rules"><summary>Prevention and reactions · check before drawing</summary><p><strong>Assault Shotgun:</strong> spend all Ammo from that weapon, deal 1 Hit to the Intruder and prevent its attack.</p><p><strong>Bayonet:</strong> place a Malfunction marker on the Bayonet to prevent the attack.</p><p><strong>Stay Calm:</strong> the Officer can prevent an Intruder attack on a Character in the Officer’s room.</p><p><strong>Duck And Cover:</strong> its reaction redirects the attack to another Character in the room; choose the new target before drawing. Its movement effect prevents 1 attack.</p><p><strong>Flashbang, Tactical Retreat, Breakthrough:</strong> prevent attacks during the movement specified by the component. <strong>Shoot First:</strong> resolve its optional Shoot or Burst before the attack when applicable.</p><p>Movement-only prevention does not cover attacks from a subsequent Hazard roll. Pay costs and resolve hits on the table. If the attack is prevented, cancel without drawing.</p></details>';
+  return rule(
+    'Preventing an attack',
+    '<p><strong>Assault Shotgun:</strong> spend all Ammo from that weapon, deal 1 Hit to the Intruder and prevent its attack.</p><p><strong>Bayonet:</strong> place a Malfunction marker on the Bayonet to prevent the attack.</p><p><strong>Stay Calm:</strong> the Officer can prevent an Intruder attack on a Character in the Officer’s room.</p><p><strong>Duck And Cover:</strong> its reaction redirects the attack to another Character in the room; choose the new target before drawing. Its movement effect prevents 1 attack.</p><p><strong>Flashbang, Tactical Retreat, Breakthrough:</strong> prevent attacks during the movement specified by the component. <strong>Shoot First:</strong> resolve its optional Shoot or Burst before the attack when applicable.</p><p>Movement-only prevention does not cover attacks from a subsequent Hazard roll. Pay costs and resolve hits on the table. If the attack is prevented, cancel without drawing.</p>',
+  );
 }
 
 export function attackModifiers() {
-  return '<details class="exploration-rules"><summary>Armor effects</summary><p><strong>Tactical Armor:</strong> lose 1 HP fewer whenever an Intruder Attack makes you lose HP.</p><p><strong>Biohazard Armor:</strong> whenever you gain a Contamination, lose 1 HP instead.</p></details>';
+  return rule(
+    'Armor effects',
+    '<p><strong>Tactical Armor:</strong> lose 1 HP fewer whenever an Intruder Attack makes you lose HP.</p><p><strong>Biohazard Armor:</strong> whenever you gain a Contamination, lose 1 HP instead.</p>',
+  );
 }
 
 export function componentSource() {

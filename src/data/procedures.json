@@ -177,7 +177,9 @@
   "computers": [
     "Malfunction and computers",
     2,
-    ["A Malfunction marker does not remove or disable a room’s computer icon unless a specific effect says otherwise."],
+    [
+      "A Malfunction marker does not remove or disable a room’s computer icon unless a specific effect says otherwise."
+    ],
     "Official FAQ · page 2"
   ],
   "shelter": [
@@ -202,7 +204,9 @@
   "endautodestruction": [
     "Autodestruction at game end",
     2,
-    ["If Autodestruction is active when the game ends, resolve destruction before the end-game sequence."],
+    [
+      "If Autodestruction is active when the game ends, resolve destruction before the end-game sequence."
+    ],
     "Official FAQ · page 2"
   ],
   "attacks": [

@@ -92,10 +92,10 @@ run(`
 s=fresh();undoStack=[];s.result={kind:'token',type:'Hazard',tokenId:'adult-0',title:'Adult token',back:'2',text:'Place 1 Adult in the room.'};s.page='result';
 if(!hazardTokenReveal(s.result,s).includes('typedhazard:Adult'))throw Error('Missing typed Adult attack');
 typedHazardAttack('Adult');if(s.result.kind!=='attack'||s.result.type!=='Adult')throw Error('Typed attack did not draw Adult effect');finishResult();if(s.result.kind!=='token')throw Error('Typed attack parent lost');
-const larva=hazardTokenReveal({kind:'token',type:'Hazard',tokenId:'larva-0',title:'Larva token',text:'Place 1 Larva in the room.'},s);if(!larva.includes('No Attack card is drawn.')||larva.includes('typedhazard:Larva'))throw Error('Larva must use special instructions');
+const larva=hazardTokenReveal({kind:'token',type:'Hazard',tokenId:'larva-0',title:'Larva token',text:'Place 1 Larva in the room.'},s);if(!larva.includes('Gain 1 Contamination')||larva.includes('typedhazard:Larva'))throw Error('Larva must use special instructions');
 const queen=hazardTokenReveal({kind:'token',type:'Hazard',tokenId:'queen-0',title:'Queen token',queenActivated:false,text:'Place the Queen in the room.'},s);if(!queen.includes('typedhazard:Queen'))throw Error('Placed Queen attack missing');
 `);
-run(`s=fresh();undoStack=[];s.phase=2;s.page='flow';draw('event');const eventDeckAfter=JSON.stringify(s.decks.event),eventDiscardAfter=JSON.stringify(s.discards.event);s.result=null;s.page='flow';draw('event');if(JSON.stringify(s.decks.event)!==eventDeckAfter||JSON.stringify(s.discards.event)!==eventDiscardAfter)throw Error('Second Event drawn in same round');if(!screenHTML(s).includes('<button disabled>Event drawn</button>'))throw Error('Event drawn status missing');`);
+run(`s=fresh();undoStack=[];s.phase=2;s.page='flow';draw('event');const eventDeckAfter=JSON.stringify(s.decks.event),eventDiscardAfter=JSON.stringify(s.discards.event);s.result=null;s.page='flow';draw('event');if(JSON.stringify(s.decks.event)!==eventDeckAfter||JSON.stringify(s.discards.event)!==eventDiscardAfter)throw Error('Second Event drawn in same round');if(!screenHTML(s).includes('<button disabled>Event received</button>'))throw Error('Event drawn status missing');`);
 run(`s=fresh();undoStack=[];const recoveryDecks=JSON.stringify(s.decks);manualBagDraw();if(!valid(s)||s.result.kind!=='manualtoken'||JSON.stringify(s.decks)!==recoveryDecks)throw Error('Recovery draw changed decks or invalidated inventory');if(inventoryHTML().includes('data-a="manualbag"'))throw Error('Removed manual draw control still visible');finishResult();if(s.result)throw Error('Recovery draw did not return');`);
 run(`
 s=fresh();undoStack=[];s.phase=2;s.page='flow';draw('event');const parentEvent=s.result.cardId;Math.random=()=>.99;noise();s.result.inlineNoise=true;s.result.flowSteps=[];if(s.result.value!=='Hazard'||s.result.flowSteps.length)throw Error('Hazard must wait for token button');const depth=s.resolutionStack.length;
@@ -118,7 +118,7 @@ console.log('Passed: standalone and inline selection do not draw; confirmation u
 run(`s=fresh();undoStack=[];s.phase=2;s.page='flow';draw('event');const separateEvent=s.result.cardId;Math.random=()=>.99;noise();if(s.result.inlineNoise||s.result.kind!=='noise')throw Error('Noise still inline');const separateAdult=s.bag.find(id=>TOKENS[id].type==='Adult');s.bag=[separateAdult,...s.bag.filter(id=>id!==separateAdult)];Math.random=()=>0;hazard();if(s.result.kind!=='token')throw Error('No separate token result');typedHazardAttack('Adult');if(s.result.kind!=='attack')throw Error('No separate attack result');finishResult();if(s.result.kind!=='token')throw Error('Attack did not return to token');if(!valid(s))throw Error('Hazard token save invalid');finishResult();if(s.result?.cardId!==separateEvent||s.noiseDialog)throw Error('Hazard token did not return straight to Event');`);
 run(`
 s=fresh();undoStack=[];s.phase=2;s.page='flow';draw('event');const recoveryEvent=s.result.cardId;Math.random=()=>0;noise();openAttack();chooseAttacker('Adult');confirmAttackSelection();const pausedCard=s.result.cardId;const pausedDecks=JSON.stringify(s.decks),pausedBag=JSON.stringify(s.bag),pausedDepth=s.resolutionStack.length;
-page('home');if(!screenHTML(s).includes('Resume unresolved draw')||s.result.cardId!==pausedCard||JSON.stringify(s.decks)!==pausedDecks||JSON.stringify(s.bag)!==pausedBag||s.resolutionStack.length!==pausedDepth)throw Error('Leaving for home changed game progress');page('result');if(!valid(s))throw Error('Paused dialog state invalid');finishResult();if(s.result.kind!=='noise')throw Error('Paused attack lost noise parent');finishResult();if(s.result.cardId!==recoveryEvent)throw Error('Paused dialog lost Event parent');
+page('home');if(!screenHTML(s).includes('Resume report')||s.result.cardId!==pausedCard||JSON.stringify(s.decks)!==pausedDecks||JSON.stringify(s.bag)!==pausedBag||s.resolutionStack.length!==pausedDepth)throw Error('Leaving for home changed game progress');page('result');if(!valid(s))throw Error('Paused dialog state invalid');finishResult();if(s.result.kind!=='noise')throw Error('Paused attack lost noise parent');finishResult();if(s.result.cardId!==recoveryEvent)throw Error('Paused dialog lost Event parent');
 `);
 console.log('Passed: leaving an unfinished effect for home and resuming it preserve cards, bag, result and return path.');
 
@@ -126,7 +126,7 @@ console.log('Passed: leaving an unfinished effect for home and resuming it prese
 run(`
 s=fresh();undoStack=[];Math.random=()=>0;
 const adultId=Object.keys(TOKENS).find(id=>TOKENS[id].type==='Adult');
-s.bag=[adultId];manualHazard();if(s.result.kind!=='token'||s.result.type!=='Hazard'||!s.noiseDialog||s.resolutionStack.length!==1||!screenHTML(s).includes('Resolve attack for Adult'))throw Error('Manual Hazard attacker');
+s.bag=[adultId];manualHazard();if(s.result.kind!=='token'||s.result.type!=='Hazard'||!s.noiseDialog||s.resolutionStack.length!==1||!screenHTML(s).includes('Adult attacks'))throw Error('Manual Hazard attacker');
 typedHazardAttack('Adult');if(s.result.kind!=='attack'||s.result.type!=='Adult')throw Error('Wrong manual Hazard attack');
 finishResult();finishResult();if(s.page!=='home'||s.result||s.noiseDialog||s.resolutionStack.length)throw Error('Manual Hazard did not return');
 s=fresh();undoStack=[];Math.random=()=>0;s.bag=[adultId];token();if(s.result.type!=='Noise marker'||!screenHTML(s).includes('in the corridor.'))throw Error('Manual corridor spawn');
@@ -183,7 +183,7 @@ console.log('Passed: gyro persists across cards, backgrounding and reload; targe
 run(`
 const press=a=>{const [action]=[a];if(!screenHTML(s).includes('data-a="'+action+'"'))throw Error('Missing button '+action)};
 s=fresh(3);undoStack=[];s.phase=2;s.page='flow';
-if(!screenHTML(s).includes('Draw the Event first')||screenHTML(s).includes('data-a="next"'))throw Error('Event can be skipped');
+if(!screenHTML(s).includes('Receive transmission')||screenHTML(s).includes('data-a="next"'))throw Error('Event can be skipped');
 `);
 app.click('next');
 assert.equal(run('s.phase'),2,'Skipping the Event is blocked in the handler too');
@@ -247,11 +247,11 @@ console.log('Passed: player choice on first launch, Back navigation, shortened c
 
 // Terminal look: the round track, countdown and effects switch only display the game.
 run("s=fresh(3);s.round=7;s.autodestruction=12;s.page='home';undoStack=[];render()");
-assert.equal(run("document.querySelector('#alert').textContent"),'Autodestruction · 5 rounds left');
+assert.equal(run("document.querySelector('#alert').textContent"),'Autodestruction · 5 cycles left');
 const track=run('trackCellsHTML(s)');
 assert.equal(track.split('<span').length-1,14);assert.equal(track.split('class="past').length-1,6);
 assert(track.includes('now"><b></b>7<')&&track.includes('lander"><b>L</b>10<')&&track.includes('boom"><b>A</b>12<'));
-run("s.autodestruction=8;render()");assert.equal(run("document.querySelector('#alert').textContent"),'Autodestruction · 1 round left');
+run("s.autodestruction=8;render()");assert.equal(run("document.querySelector('#alert').textContent"),'Autodestruction · 1 cycle left');
 run("s.autodestruction=null;render()");assert.equal(run("document.querySelector('#alert').hidden"),true);
 const gameBefore=run('JSON.stringify(s)');app.click('effects:off');
 assert.equal(run('effects'),false);assert.equal(run('JSON.stringify(s)'),gameBefore);assert.equal(run('undoStack.length'),0);
@@ -265,11 +265,11 @@ app.click('back');assert.equal(run('s.page'),'attack');app.click('home');
 assert.deepEqual([run('s.page'),run('!!s.attackSelection'),run('!!s.noiseDialog'),run('s.decks.attack.length')],['home',false,false,20]);
 // Suspense names what was really drawn, for every kind of reveal.
 run(`s=fresh(3);undoStack=[];rollNoise();`);let scene=JSON.parse(run("JSON.stringify(sceneFor('noise',s))"));
-assert.equal(scene.answer,run("s.result.value==='Hazard'?'Hazard':'Corridor '+s.result.value"));
+assert.equal(scene.answer,run("s.result.value==='Hazard'?'Proximity alert':'Corridor '+s.result.value"));
 for(const kind of ['attack','queen']){run(`s=fresh(3);undoStack=[];draw('${kind}','${kind==='attack'?'Drone':''}')`);scene=JSON.parse(run(`JSON.stringify(sceneFor('${kind}',s))`));assert(scene.answer&&scene.wait<3000,kind);if(kind==='attack')assert.equal(scene.answer,run('s.result.title'))}
 const reports={
-0:'Room type: A/B/C|Corridors found: 2|Lockdown: close all doors|Warning: Hazard',
-1:'Room type: A/B/C|Corridors found: 3|Noise in 1 corridor|Warning: Hazard',
+0:'Room type: A/B/C|Corridors found: 2|Lockdown: close all doors|Proximity alert',
+1:'Room type: A/B/C|Corridors found: 3|Noise in 1 corridor|Proximity alert',
 2:'Room type: A/B/C|Corridors found: 3|Noise in 2 corridors|Movement behind you: 2 Adults|Listening...',
 3:'Room type: A/B/C|Corridors found: 2|Noise in 1 corridor|Systems offline|Lockdown: close all doors|Listening...',
 4:'Room type: A/B/C|Corridors found: 3|Noise in 1 corridor|Systems offline|Listening...',
@@ -278,7 +278,7 @@ const reports={
 7:'Room type: A/B/C|Corridors found: 2|Fire detected|Lockdown: close all doors|Listening...',
 8:'Room type: unknown|Corridors found: 3|Noise in 1 corridor|Systems offline|Fire detected|Lockdown: close all doors|Listening...',
 9:'Room type: A/B/C|Corridors found: 3|Noise in 1 corridor|Movement behind you: 4 Adults|Listening...',
-10:'Room type: unknown|Corridors found: 3|Noise in 1 corridor|Warning: Hazard',
+10:'Room type: unknown|Corridors found: 3|Noise in 1 corridor|Proximity alert',
 11:'Room type: unknown|Corridors found: 4|Noise in 4 corridors|Systems offline|Lockdown: close all doors'};
 for(const [n,report] of Object.entries(reports)){run(`s=fresh(3);undoStack=[];s.decks.explore=['explore-real-${n}',...s.decks.explore.filter(x=>x!=='explore-real-${n}')];draw('explore')`);scene=JSON.parse(run("JSON.stringify(sceneFor('explore',s))"));assert.equal(scene.readout.map(l=>l.text).join('|'),'Scanning room...|'+report);assert(scene.wait+scene.hold<=7500&&scene.wait===scene.readout.at(-1).end,'Readout time '+(scene.wait+scene.hold))}
 const eventReports={
@@ -295,8 +295,8 @@ const [picture,...lines]=(!alive&&deadQueenReports[title]||eventReports[title]).
 assert(scene.wait+scene.hold<=4500&&scene.wait>scene.readout.at(-1).end,title+' time '+(scene.wait+scene.hold));
 const shownScene=run("sceneHTML(sceneFor('event',s))");assert(!/undefined|NaN/.test(shownScene)&&!shownScene.includes(title.replace('&','&amp;')),'The name comes last')}
 const queenTab=()=>run("s.page='home';s.tab='queen';screenHTML(s)");
-run('s=fresh(3);undoStack=[]');assert(queenTab().includes('Resolve a queen health card')&&queenTab().includes('data-a="draw:queen"'));
-run('s.discards.queen.push(...s.decks.queen);s.decks.queen=[]');assert(queenTab().includes('The Queen is dead')&&!queenTab().includes('data-a="draw:queen"')&&!queenTab().includes('Resolve a'),'Dead Queen tab');
+run('s=fresh(3);undoStack=[]');assert(queenTab().includes('Read vital signs')&&queenTab().includes('data-a="draw:queen"'));
+run('s.discards.queen.push(...s.decks.queen);s.decks.queen=[]');assert(queenTab().includes('The Queen is dead')&&!queenTab().includes('data-a="draw:queen"')&&!queenTab().includes('Read vital'),'Dead Queen tab');
 for(const [type,alive,reserve,report,growth] of [
 ['Blank',true,9,'No life signs|2 Adults join the hive|Hive size: N',2],
 ['Larva',true,9,'Larva maturing|2 Drones join the hive|Hive size: N',1],
@@ -321,7 +321,7 @@ assert.equal(scene.answer,answer,label);assert.equal(scene.radar.contacts.length
 for(const [picture,name] of [[scene.radar.picture,'blip'],[view,'blip on']]){assert.equal(picture.split('data-contact').length-1,contacts,label);if(contacts)assert(picture.includes('class="'+name+(where?' '+where:'')+'"'),label)}}
 run("s=fresh(3);undoStack=[];Math.random=()=>.35;rollNoise()");let rolled=run("sceneHTML(sceneFor('noise',s))");
 assert(rolled.includes('Scanning sector')&&!rolled.includes('Corridor 3'),'The corridor stays hidden until the answer');
-assert(run('screenHTML(s)').includes('What is in the adjacent corridor 3?'));
+assert(run('screenHTML(s)').includes('Signal in corridor 3'));
 // Tabs: each action has its own view, and an unfinished result waits in the tab where it was drawn.
 run('s=fresh(3);undoStack=[];s.log=[];render()');
 const lit=()=>run("document.querySelector('#tabs').innerHTML").match(/data-a="tab:(\w+)"[^>]*aria-current/)[1],waiting=()=>[...run("document.querySelector('#tabs').innerHTML").matchAll(/data-a="tab:(\w+)"[^>]*unfinished/g)].map(m=>m[1]).join();
@@ -344,6 +344,16 @@ app.click('settings');assert.equal(run("document.querySelector('#tabs').innerHTM
 console.log('Passed: tabs open their view without changing the game; unfinished results wait in their tab; the radar matches every token.');
 app.click('settings');app.click('suspense:off');assert.equal(run('suspense'),false);app=boot();run=app.run;assert.equal(run('suspense'),false,'Suspense setting is remembered');app.click('suspense:on');
 console.log('Passed: no popups; attack choice survives other screens; suspense names the real result; every exploration card, event and bag development has its own readout; setting remembered.');
+
+// Themed wording never hides the order itself: card effects stay visible, and every rule sits behind one HELP button.
+for(const [kind,type] of [['event'],['queen'],['attack','Adult'],['attack','Drone'],['attack','Queen'],['explore']])for(const id of JSON.parse(run('JSON.stringify(CATALOG.'+kind+'.map(c=>c.id))'))){
+run(`s=fresh(3);undoStack=[];s.decks.${kind}=['${id}',...s.decks.${kind}.filter(x=>x!=='${id}')];draw('${kind}','${type||''}')`);
+const screen=run('screenHTML(s)'),[shown,...help]=screen.split('<details class="help">'),card=JSON.parse(run(`JSON.stringify(CATALOG.${kind}.find(c=>c.id==='${id}'))`));
+assert(help.length<=1&&!shown.includes('help-item'),id+' HELP');
+if(kind==='event')for(const text of [card.main,card.secondary])assert(shown.includes(run(`escapeHtml(${JSON.stringify(text)})`)),id);
+if(kind==='queen'&&card.effect!=='tokens')assert(shown.includes(run(`escapeHtml(${JSON.stringify(card.text)})`)),id);
+if(['event','explore'].includes(kind)&&/(Fire|Malfunction) marker/.test(JSON.stringify([card.main,card.secondary])))assert(help[0].includes('Markers run out'),id)}
+console.log('Passed: card effects stay visible and the rules sit behind one HELP button.');
 
 // Home readouts show the real game, and flatline when the Queen dies.
 run("s=fresh(3);s.log=[{text:'<b>x</b>',time:''}]");

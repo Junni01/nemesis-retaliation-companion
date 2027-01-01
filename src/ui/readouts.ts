@@ -46,8 +46,8 @@ export function vitalsPath(level: number) {
 export function homeStatusHTML(s: GameState) {
   const queen = s.decks.queen.length;
   return (
-    '<p class="home-status">Round <b>' +
-    s.round +
+    '<p class="home-status">Cycle <b>' +
+    String(s.round).padStart(2, '0') +
     '/' +
     LAST_ROUND +
     '</b> <span>Queen <b' +
@@ -80,11 +80,11 @@ export function telemetryHTML(s: GameState) {
     vitalsPath(queen ? 0.3 + (0.7 * queen) / total : 0) +
     '"/></svg>' +
     (queen ? bar('Health', queen, total) : '<p class="flatline">No signal · Queen dead</p>') +
-    '</section><section class="readout"><h2>Decks</h2>' +
+    '</section><section class="readout"><h2>Data banks</h2>' +
     bar('Event', s.decks.event.length, CATALOG.event.length) +
-    bar('Explore', s.decks.explore.length, CATALOG.explore.length) +
-    bar('Attack', s.decks.attack.length, CATALOG.attack.length) +
-    '<div class="gauge"><span>Bag</span><span></span><b>' +
+    bar('Survey', s.decks.explore.length, CATALOG.explore.length) +
+    bar('Hostile', s.decks.attack.length, CATALOG.attack.length) +
+    '<div class="gauge"><span>Nest</span><span></span><b>' +
     s.bag.length +
     ' tokens</b></div></section><section class="readout"><h2>Log</h2><ol class="log-lines">' +
     (s.log
@@ -145,7 +145,7 @@ export function inventoryHTML() {
       }),
     );
   let h =
-    '<div class="row"><span>Round</span><b>' +
+    '<div class="row"><span>Cycle</span><b>' +
     s.round +
     ' / ' +
     LAST_ROUND +

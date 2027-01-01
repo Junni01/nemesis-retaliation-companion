@@ -16,7 +16,7 @@ export function explorationReadout(card: ExplorationCard): TypedLine[] {
   if (card.entrance.includes('Close all Doors')) lines.push(['Lockdown: close all doors', 'warning']);
   const adults = card.entrance.match(/Place (\d+) Adults/);
   if (adults) lines.push(['Movement behind you: ' + adults[1] + ' Adults', 'danger']);
-  if (card.entrance.includes('Hazard')) lines.push(['Warning: Hazard', 'danger']);
+  if (card.entrance.includes('Hazard')) lines.push(['Proximity alert', 'danger']);
   if (card.entrance.includes('Noise roll')) lines.push(['Listening...', 'warning']);
   return timeLines(lines);
 }

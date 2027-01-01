@@ -1,7 +1,7 @@
-import type { GameState, Result } from '../game/types';
+import type { Result } from '../game/types';
 import { CATALOG } from '../data/catalog';
 import { actionRow, button, escapeHtml } from './html';
-import { attackModifiers, returnTitle } from './reminders';
+import { attackModifiers, helpHTML } from './reminders';
 
 export function attackerChoices(selected: string | undefined, inline = false) {
   return (
@@ -27,11 +27,11 @@ export function attackerChoices(selected: string | undefined, inline = false) {
     '</div><div class="actions">' +
     (selected
       ? button(
-          selected === 'Larva' ? 'Resolve Larva attack · No card' : 'Draw attack card',
+          selected === 'Larva' ? 'Brace for contact · No card' : 'Brace for contact',
           inline ? 'confirminline' : 'confirmattack',
           'primary',
         )
-      : '<button disabled>Draw attack card</button>') +
+      : '<button disabled>Brace for contact</button>') +
     '</div>'
   );
 }
@@ -92,15 +92,11 @@ export function attackEffectSections(card: any, type: string) {
   ];
 }
 
-export function attackReveal(r: Result, state: GameState) {
+export function attackReveal(r: Result) {
   const card = CATALOG.attack.find((c) => c.id === r.cardId);
-  if (!card)
-    return '<div class="panel instructions">' + escapeHtml(r.text) + '</div>' + button('Done · Return', 'done');
+  if (!card) return '<div class="panel instructions">' + escapeHtml(r.text) + '</div>' + button('Acknowledged', 'done');
   let h =
-    (state.resolutionStack.length
-      ? '<p class="note">Return to: ' + escapeHtml(returnTitle(state.resolutionStack.at(-1))) + '</p>'
-      : '') +
-    '<div class="micro">Intruder attack</div><h1>' +
+    '<h1>' +
     escapeHtml(card.title) +
     '</h1><p class="attack-subtitle">' +
     escapeHtml(r.type) +
@@ -118,23 +114,25 @@ export function attackReveal(r: Result, state: GameState) {
       '</section>';
   h += '</div>';
   if (r.reshuffled) h += '<p class="attack-complete">Intruder Attack deck reshuffled, including this card.</p>';
-  h +=
-    attackModifiers() +
-    '<div class="actions">' +
-    button(state.resolutionStack.length ? 'Done · Return' : 'Done · Continue', 'done', 'primary') +
-    '</div>';
+  h += '<div class="actions">' + button('Acknowledged', 'done', 'primary') + '</div>' + helpHTML(attackModifiers());
   if (!r.reshuffled)
     h +=
-      '<details class="exploration-rules attack-controls"><summary>Deck controls</summary><p>Use only when a component instructs you to reshuffle.</p>' +
+      '<details class="exploration-rules attack-controls"><summary>Reshuffle</summary><p>Only when a component tells you to.</p>' +
       button('Reshuffle attack deck', 'shuffle:attack') +
       '</details>';
   return h;
 }
 
-export function larvaAttackReveal(state: GameState) {
+/** A Larva draws no card. */
+export const larvaAttackSteps =
+  '<section class="attack-branch danger"><div class="attack-effect-lines"><p class="attack-effect-line">Gain 1 Contamination in your discard pile.</p><p class="attack-effect-line">Place the attacking Larva on your Character board. If you already have one, discard it instead.</p></div></section>';
+
+export function larvaAttackReveal() {
   return (
-    '<h1>Larva attack</h1><section class="noise-token-effect"><p class="placement">No Attack card is drawn.</p></section><ul class="round-tasks"><li>If the attack is prevented, apply none of its effects.</li><li>Otherwise, gain 1 Contamination in your discard pile.</li><li>Place the attacking Larva on your Character board.</li><li>If you already have a Larva on your board, discard the attacking Larva instead.</li></ul><div class="actions">' +
-    button('Done · Return', 'done', 'primary') +
+    '<h1>Larva attack</h1>' +
+    larvaAttackSteps +
+    '<div class="actions">' +
+    button('Acknowledged', 'done', 'primary') +
     '</div>'
   );
 }
