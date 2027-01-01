@@ -560,10 +560,10 @@ nav button {
   gap: 8px;
 }
 .inventory > summary:before {
-  content: '▸';
+  content: '+';
 }
 .inventory[open] > summary:before {
-  content: '▾';
+  content: '-';
 }
 .inventory details {
   margin: 12px 0 8px 10px;

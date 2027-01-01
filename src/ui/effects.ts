@@ -39,7 +39,7 @@ export function setRevealCue(next: Cue) {
   revealCue = next;
 }
 
-const still = () => !effects || !!globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+export const still = () => !effects || !!globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
 function leaveStage() {
   clearInterval(ticker);

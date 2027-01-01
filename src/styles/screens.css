@@ -35,8 +35,8 @@ body.panel-open #stage {
   color: var(--glow);
 }
 .menu-toggle .ui-icon {
-  width: 26px;
-  height: 26px;
+  width: 32px;
+  height: 32px;
 }
 #view > h1,
 #view > .micro,

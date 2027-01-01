@@ -1,5 +1,6 @@
 import type { GameState, Result } from '../game/types';
 import { TOKENS } from '../data/tokens';
+import { art, pathHTML } from './pixels';
 import { timeLines, type Tone, type TypedLine } from './typing';
 
 /** Bag development, shown as a scan of the nest: one egg for each token in the bag. */
@@ -15,10 +16,27 @@ export interface Nest {
 }
 
 /** One egg, drawn around its middle. */
+const HALVES = '....## ...#.. ..#... ..#... .#.... .#.... #..... #..... #..... #..... .#.... ..#... ...###';
+const SIZE = 1.7;
 export const EGG =
-  '<path class="egg-core" d="M0 -6C4 -3 5 1 4 4 3 7 -3 7 -4 4 -5 1 -4 -3 0 -6Z"/>' +
-  '<path class="egg-shell left" d="M0 -11C-6 -8 -8.5 -1 -8 4 -7.5 9 -3 11 0 11"/>' +
-  '<path class="egg-shell right" d="M0 -11C6 -8 8.5 -1 8 4 7.5 9 3 11 0 11"/>';
+  pathHTML(
+    art('..###.. .#####. .#####. ####### ####### ####### ####### ####### ####### .#####. ..###..', -3, -5),
+    'egg-body',
+    SIZE,
+  ) +
+  pathHTML(art('.###. ##### ##### ##### .###.', -2, -1), 'egg-core', SIZE) +
+  pathHTML(art(HALVES, -5, -6), 'egg-shell left', SIZE) +
+  pathHTML(
+    art(
+      HALVES.split(' ')
+        .map((row) => [...row].reverse().join(''))
+        .join(' '),
+      0,
+      -6,
+    ),
+    'egg-shell right',
+    SIZE,
+  );
 
 const LOCKED = 2100;
 const OPENED = 2500;

@@ -6,6 +6,7 @@ import { drawEvent, eventPicture, eventScene, type EventScene } from './event-sc
 import { escapeHtml } from './html';
 import { tokenRadar } from './noise-screens';
 import { consoleHTML, contactsFor, radarHTML } from './radar';
+import { JAWS, vitalsHTML } from './pictures';
 import { drawNest, nestFor, nestHTML, type Nest } from './nest';
 import type { TypedLine } from './typing';
 
@@ -31,11 +32,6 @@ export interface Scene {
   /** The picture for an Event card. Its name follows the report. */
   event?: EventScene;
 }
-
-export const CLAWS =
-  '<svg class="stage-claws" viewBox="0 0 200 108"><path d="M52 8c2 38 10 66 28 92"/><path d="M88 4c2 40 10 70 26 98"/><path d="M124 6c2 36 9 64 24 90"/></svg>';
-const PULSE =
-  '<svg class="stage-pulse" viewBox="0 0 300 60" preserveAspectRatio="none"><path d="M0 30h40l6-8 6 8h8l5 6 7-34 8 46 6-18h44l6-8 6 8h8l5 6 7-34 8 46 6-18h70"/></svg>';
 
 /** The build-up to show, or null when there is nothing to reveal. */
 export function sceneFor(cue: Cue, s: GameState): Scene | null {
@@ -154,7 +150,7 @@ export function sceneFor(cue: Cue, s: GameState): Scene | null {
     return scene(
       (shown.type || 'Larva') + ' attack',
       ['It sees you…', 'It attacks…'],
-      CLAWS,
+      JAWS,
       shown.kind === 'larva' ? 'It latches on' : shown.title,
       shown.title === 'Miss' ? 'calm' : 'danger',
       1700 + uneven,
@@ -167,7 +163,7 @@ export function sceneFor(cue: Cue, s: GameState): Scene | null {
   return scene(
     'Vital signs',
     ['Direct hit…', 'Reading vitals…', 'Is she down?'],
-    PULSE,
+    vitalsHTML(1, 120, 48, 2, 'stage-pulse'),
     left ? 'She is alive' : 'Queen dead',
     left ? 'danger' : 'calm',
     2300,

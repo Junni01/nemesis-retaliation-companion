@@ -3,6 +3,8 @@ import { CATALOG } from '../data/catalog';
 import { TOKENS } from '../data/tokens';
 import { explorationDiagram } from './diagram';
 import { button, escapeHtml } from './html';
+import { ARROW } from './pictures';
+import { cosine, hexagon, pathHTML, Pixels, sine } from './pixels';
 import { helpHTML, markerLimitNote, rule, ruleReminders, targetingReminder } from './reminders';
 import { autodestructionLabel } from './round-track';
 
@@ -60,20 +62,33 @@ export function explorationReveal(r: Result) {
 export function movementGlyph(kind: string, orientation = 'horizontal') {
   const angle = orientation === 'northeast–southwest' ? -45 : orientation === 'northwest–southeast' ? 45 : 0;
   const label = kind === 'room' ? 'Room' : orientation + ' corridor';
-  const path =
-    kind === 'room'
-      ? '<path d="M32 7 L54 19.5 V44.5 L32 57 L10 44.5 V19.5 Z"/>'
-      : '<g transform="translate(32 32) rotate(' +
-        angle +
-        ')"><path d="M-25 -8 H-9 L-5 -13 H5 L9 -8 H25 V8 H9 L5 13 H-5 L-9 8 H-25 Z"/></g>';
+  const turn = ([x, y]: number[]) =>
+      [15.5 + x * cosine(angle) - y * sine(angle), 15.5 + x * sine(angle) + y * cosine(angle)] as const,
+    shape =
+      kind === 'room'
+        ? hexagon(13, 15.5, 15.5)
+        : [
+            [-13, -4],
+            [-5, -4],
+            [-3, -7],
+            [3, -7],
+            [5, -4],
+            [13, -4],
+            [13, 4],
+            [5, 4],
+            [3, 7],
+            [-3, 7],
+            [-5, 4],
+            [-13, 4],
+          ].map(turn);
   return (
-    '<svg class="movement-glyph" viewBox="0 0 64 64" role="img" aria-label="' +
+    '<svg class="movement-glyph" viewBox="0 0 32 32" role="img" aria-label="' +
     escapeHtml(label) +
-    '" xmlns="http://www.w3.org/2000/svg"><title>' +
+    '"><title>' +
     escapeHtml(label) +
-    '</title><g fill="#050b07" stroke="#4ae37f" stroke-width="2.5" stroke-linejoin="round">' +
-    path +
-    '</g></svg>'
+    '</title>' +
+    pathHTML(new Pixels().outline(shape)) +
+    '</svg>'
   );
 }
 
@@ -96,7 +111,9 @@ export function eventReveal(r: Result, state: GameState) {
     h +=
       '<div class="event-movement"><section class="movement-step"><div class="movement-step-heading"><span class="step-number">1</span><h2>Corridors</h2></div><div class="movement-route">' +
       orientations.map((o) => movementGlyph('corridor', o)).join('') +
-      '<span class="move-arrow" aria-label="moves into">→</span>' +
+      '<span class="move-arrow" aria-label="moves into">' +
+      ARROW +
+      '</span>' +
       movementGlyph('room') +
       '</div><p>Move Intruders in these corridors toward their target, row by row from the top-left.</p><p class="movement-critical">Into an occupied room: only the largest from each corridor enters. It attacks once.</p><div class="actions">' +
       button('Hostile attacks', 'attack') +
@@ -105,7 +122,9 @@ export function eventReveal(r: Result, state: GameState) {
       h +=
         '<section class="movement-step"><div class="movement-step-heading"><span class="step-number">2</span><h2>Rooms</h2></div><div class="movement-route">' +
         movementGlyph('room') +
-        '<span class="move-arrow" aria-label="moves into">→</span>' +
+        '<span class="move-arrow" aria-label="moves into">' +
+        ARROW +
+        '</span>' +
         '<span class="room-destinations">' +
         ['northwest–southeast', 'horizontal', 'northeast–southwest'].map((o) => movementGlyph('corridor', o)).join('') +
         '</span></div><p>Then move Intruders from rooms into the next corridor toward their target.</p><p class="movement-critical">Those in a room with a Character stay.</p></section>';

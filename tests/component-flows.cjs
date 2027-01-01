@@ -361,5 +361,5 @@ let readouts=run('telemetryHTML(s)');
 assert(readouts.includes('12/12')&&readouts.includes('20/20')&&readouts.includes(run('s.bag.length')+' tokens'));
 assert(readouts.includes('&lt;b&gt;x')&&!readouts.includes('<b>x</b>'),'Log text is escaped');
 run("s.discards.queen=s.decks.queen;s.decks.queen=[]");readouts=run('telemetryHTML(s)');
-assert(readouts.includes('Queen dead')&&readouts.includes('M0 30 H300'));
+assert(readouts.includes('Queen dead')&&readouts.includes('class="vitals flat"')&&readouts.includes('d="M0 19h170v1h-170z"'));
 console.log('Passed: home readouts follow the game and flatline when the Queen dies.');

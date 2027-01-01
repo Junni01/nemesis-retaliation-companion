@@ -1,22 +1,17 @@
 /* Shared polish: one header row, quieter chrome, consistent controls. */
 .ui-icon,
 .tile-icon {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  fill: currentColor;
 }
 .ui-icon {
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
   flex-shrink: 0;
 }
 .tile-icon {
   width: 32px;
   height: 32px;
   color: var(--glow);
-  stroke-width: 1.5;
 }
 
 #save {

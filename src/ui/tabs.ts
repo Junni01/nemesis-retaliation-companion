@@ -2,10 +2,10 @@ import type { GameState, TabName } from '../game/types';
 import { attackerChoices } from './attack-screens';
 import { actionRow, button, icon, type ICONS } from './html';
 import { consoleHTML, radarHTML } from './radar';
-import { telemetryHTML, vitalsPath } from './readouts';
+import { HEX_MAP, JAWS, vitalsHTML } from './pictures';
+import { telemetryHTML } from './readouts';
 import { attackPrevention, helpHTML, rule, targetingReminder } from './reminders';
 import { roundTrackHTML } from './round-track';
-import { CLAWS } from './stage';
 
 // Most used first.
 const TABS: [TabName, keyof typeof ICONS, string][] = [
@@ -51,23 +51,9 @@ export function tabsHTML(s: GameState) {
   }).join('');
 }
 
-function hexMap() {
-  const hex = (x: number, y: number, cls = '') =>
-    '<path class="' + cls + '" d="m' + x + ' ' + (y - 32) + ' 27.700 16v32l-27.700 16-27.700-16v-32Z"/>';
-  return (
-    '<svg class="hex-map" viewBox="0 0 240 240" aria-hidden="true">' +
-    Array.from({ length: 6 }, (_, i) => {
-      const angle = (i * Math.PI) / 3;
-      return hex(Math.round(120 + 66 * Math.cos(angle)), Math.round(120 + 66 * Math.sin(angle)), 'unknown');
-    }).join('') +
-    hex(120, 120, 'here') +
-    '</svg>'
-  );
-}
-
 export function attackHTML(s: GameState) {
   return consoleHTML(
-    CLAWS,
+    JAWS,
     '<h1>Identify hostile</h1>' +
       attackerChoices(s.attackSelection?.type) +
       (s.attackSelection
@@ -82,7 +68,7 @@ function noiseHTML() {
   return consoleHTML(
     radarHTML({}),
     '<h1>Motion tracker</h1><div class="choices">' +
-      actionRow('die', 'Scan corridors', 'noise') +
+      actionRow('scan', 'Scan corridors', 'noise') +
       actionRow('marker', 'Investigate signal', 'token:Noise marker') +
       actionRow('hazard', 'Proximity alert', 'manualhazard') +
       '</div>' +
@@ -125,16 +111,10 @@ export function tabHTML(s: GameState) {
     case 'attack':
       return attackHTML(s);
     case 'explore':
-      return view(hexMap(), 'Survey', 'Survey new room', 'draw:explore');
+      return view(HEX_MAP, 'Survey', 'Survey new room', 'draw:explore');
     case 'queen':
       return view(
-        '<svg class="vitals' +
-          (queen ? '' : ' flat') +
-          '" viewBox="0 0 300 48" preserveAspectRatio="none" aria-hidden="true"><path d="' +
-          vitalsPath(queen ? 1 : 0) +
-          '"/><path class="vitals-pulse" pathLength="100" d="' +
-          vitalsPath(queen ? 1 : 0) +
-          '"/></svg>',
+        vitalsHTML(queen ? 1 : 0, 120, 60, 3),
         'The Queen',
         queen ? 'Read vital signs' : 'The Queen is dead',
         queen ? 'draw:queen' : '',

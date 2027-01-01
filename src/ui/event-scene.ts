@@ -1,4 +1,7 @@
 import { EGG } from './nest';
+import { ICONS } from './html';
+import { art, cosine, DITHER, pathHTML, Pixels, sine } from './pixels';
+import { wave } from './radar';
 import { timeLines, type Tone, type TypedLine } from './typing';
 
 /**
@@ -75,47 +78,54 @@ const at = (x: number, y: number, content: string) =>
 /** Delays are part of the whole scene, so a longer report has a slower picture. */
 const delay = (part: number) => ' style="animation-delay:calc(var(--length) * ' + part.toFixed(2) + ')"';
 
-/** Flames along the bottom of the whole screen, behind the report. */
-function flames() {
-  const tongues = (count: number, height: number, name: string) =>
-    '<g class="' +
-    name +
-    '">' +
-    repeat(count, (i) => {
-      const h = height * (0.7 + ((i * 7) % 5) * 0.1);
-      return at(
-        Math.round((1200 / (count - 1)) * i),
-        420,
-        '<path class="flame" style="animation-delay:-' +
-          ((i * 37) % 90) / 100 +
-          's" d="M-90 0C-105 ' +
-          -h * 0.4 +
-          ' -30 ' +
-          -h * 0.55 +
-          ' -12 ' +
-          -h +
-          'C8 ' +
-          -h * 0.75 +
-          ' 38 ' +
-          -h * 0.7 +
-          ' 34 ' +
-          -h * 0.45 +
-          'C70 ' +
-          -h * 0.5 +
-          ' 102 ' +
-          -h * 0.25 +
-          ' 90 0Z"/>',
-      );
-    }) +
-    '</g>';
-  return (
-    '<svg class="event-fire" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g class="fire-rise">' +
-    tongues(11, 390, 'fire-back') +
-    tongues(14, 270, 'fire-middle') +
-    tongues(17, 130, 'fire-front') +
-    '</g></svg>'
-  );
+/** Fire along the bottom of the whole screen, behind the report. */
+const flames = () => '<canvas class="event-fire" data-fire aria-hidden="true"></canvas>';
+const BLOCK = 6;
+let heat = new Float32Array(0);
+
+/** Heat climbs from tongues along the bottom row, sways and cools on its way up. */
+function drawFire(canvas: HTMLCanvasElement, part: number, time: number, still: boolean) {
+  const context = canvas.getContext?.('2d');
+  if (!context) return;
+  if (!canvas.width || !canvas.dataset.steps) {
+    canvas.dataset.steps = '0';
+    canvas.width = Math.ceil(canvas.clientWidth / BLOCK);
+    canvas.height = Math.ceil(canvas.clientHeight / BLOCK);
+    heat = new Float32Array(canvas.width * canvas.height);
+  } else if (still) return;
+  const { width, height } = canvas,
+    // The same speed on a slow device: as many steps as the time that has passed.
+    due = still ? height * 2 : Math.floor(time / 9),
+    done = Number(canvas.dataset.steps),
+    cooling = 1.5 / (height * (0.3 + 0.7 * part));
+  canvas.dataset.steps = String(due);
+  for (let step = Math.max(done, due - height * 2); step < due; step++) {
+    for (let x = 0; x < width; x++)
+      heat[(height - 1) * width + x] = 0.72 + 0.28 * Math.sin(x / 3.1 + step / 23) * Math.sin(x / 7.3 - step / 31);
+    for (let y = 1; y < height; y++)
+      for (let x = 0; x < width; x++) {
+        const sway = Math.floor(Math.random() * 3),
+          to = Math.min(width - 1, Math.max(0, x + 1 - sway));
+        heat[(y - 1) * width + to] = Math.max(
+          0,
+          heat[y * width + x] - (sway & 1 ? cooling * 2 * Math.random() : 0) * 2,
+        );
+      }
+  }
+  const image = context.createImageData(width, height);
+  heat.forEach((value, i) => {
+    const shade = (DITHER[(Math.floor(i / width) & 3) * 4 + ((i % width) & 3)] + 0.5) / 16,
+      level = Math.floor(value * 4.2 + shade * 0.8 - 0.3);
+    if (level > 0) image.data.set(FIRE[Math.min(FIRE.length, level) - 1], i * 4);
+  });
+  context.putImageData(image, 0, 0);
 }
+const FIRE = [
+  [20, 78, 43, 255],
+  [31, 122, 66, 255],
+  [56, 185, 106, 255],
+  [74, 227, 127, 255],
+];
 
 /** A panel of ship systems that go out one after another. */
 const failure = () =>
@@ -138,7 +148,7 @@ const failure = () =>
     }),
   );
 
-const heat = (cells: number) =>
+const gauge = (cells: number) =>
   svg(
     'event-heat',
     '0 0 300 60',
@@ -148,9 +158,9 @@ const heat = (cells: number) =>
         '<rect class="heat-frame" x="' +
         (i * 20 + 1) +
         '" y="' +
-        (40 - i * 2.6) +
+        (40 - Math.round(i * 2.6)) +
         '" width="16" height="' +
-        (18 + i * 2.6) +
+        (18 + Math.round(i * 2.6)) +
         '"/>' +
         (i < cells
           ? '<rect class="heat-cell ' +
@@ -160,40 +170,43 @@ const heat = (cells: number) =>
             ' x="' +
             (i * 20 + 1) +
             '" y="' +
-            (40 - i * 2.6) +
+            (40 - Math.round(i * 2.6)) +
             '" width="16" height="' +
-            (18 + i * 2.6) +
+            (18 + Math.round(i * 2.6)) +
             '"/>'
           : ''),
     ),
   );
 
 /** Contacts come from the edge of the tracker towards you. */
-const contacts = () =>
-  svg(
+const contacts = () => {
+  const ring = (r: number) => pathHTML(new Pixels().ring(50, 52, r, 1, true)),
+    grid = new Pixels().ring(50, 52, 46, 1, true).ring(50, 52, 31, 1, true).ring(50, 52, 16, 1, true);
+  grid.line([4, 52], [96, 52]).line([50, 52], [50, 6], 1).line([50, 52], [18, 20], 1).line([50, 52], [82, 20], 1);
+  return svg(
     'event-contacts',
-    '0 0 200 108',
-    '<g class="tracker-grid"><path d="M8 102a92 92 0 0 1 184 0Z"/><path d="M39 102a61 61 0 0 1 122 0M69 102a31 31 0 0 1 62 0M100 102V10M100 102 35 37M100 102l65-65"/></g><path class="stage-ping" d="M8 102a92 92 0 0 1 184 0"/><path class="stage-ping late" d="M8 102a92 92 0 0 1 184 0"/>' +
+    '0 0 101 54',
+    pathHTML(grid, 'tracker-grid') +
+      wave([10, 16, 22, 28, 34, 40, 46].map(ring), 'stage-ping') +
       [15, 42, 63, 88, 112, 139, 164]
         .map((angle, i) => {
-          const near = 34 + ((i * 13) % 24);
-          const x = Math.cos((angle * Math.PI) / 180);
-          const y = Math.sin((angle * Math.PI) / 180);
-          const far = 86 - near;
-          return at(
-            Math.round(100 + x * near),
-            Math.round(102 - y * near),
-            '<circle class="contact" r="4.5" style="--x:' +
-              (x * far).toFixed(1) +
-              'px;--y:' +
-              (-y * far).toFixed(1) +
-              'px;animation-delay:calc(var(--length) * ' +
-              (0.08 + ((i * 3) % 7) * 0.05).toFixed(2) +
-              ')"/>',
+          const near = 17 + ((i * 7) % 12),
+            far = 43 - near;
+          return (
+            '<path class="contact" d="' +
+            new Pixels().disc(50 + cosine(angle) * near, 52 - sine(angle) * near, 2).path() +
+            '" style="--x:' +
+            Math.round(cosine(angle) * far) +
+            'px;--y:' +
+            Math.round(-sine(angle) * far) +
+            'px;animation-delay:calc(var(--length) * ' +
+            (0.08 + ((i * 3) % 7) * 0.05).toFixed(2) +
+            ')"/>'
           );
         })
         .join(''),
   );
+};
 
 const EGG_PLACES = [
   [-62, 6],
@@ -216,54 +229,73 @@ const eggs = (name: string, extra = '') =>
       ),
     ).join('') + extra,
   );
+/** They circle the eggs: left and right at one pace, up and down at the same pace a quarter later. */
+const DRONE = pathHTML(art(ICONS.drone, -8, -8), 'drone', 1.5);
 const drones = () =>
-  repeat(
-    3,
-    (i) =>
-      '<g transform="scale(1 0.38)"><g class="orbit" style="--turn:' +
-      i * 120 +
-      'deg"><path class="drone" d="M86 -16 102 0 86 16 91 0Z"/></g></g>',
-  );
+  repeat(3, (i) => {
+    const turn = i * 120 + 20;
+    return (
+      '<g class="orbit-x" style="--x:' +
+      Math.round(88 * cosine(turn)) +
+      'px;--part:' +
+      (turn / 360).toFixed(3) +
+      '"><g class="orbit-y" style="--y:' +
+      Math.round(32 * sine(turn)) +
+      'px">' +
+      DRONE +
+      '</g></g>'
+    );
+  });
 
 /** Four people and a scanner: everyone is checked, nobody is named. */
+const PERSON = pathHTML(
+  art(
+    '....###.... ...#####... ...#####... ....###.... ........... .#########. ########### ##.#####.## ##.#####.## ##.#####.## ##.#####.## ...#####... ...##.##... ...##.##... ...##.##... ...##.##... ...##.##... ..###.###..',
+    -5,
+    0,
+  ),
+  '',
+  4,
+);
 const crew = () =>
   svg(
     'event-crew',
-    '0 0 240 96',
-    repeat(4, (i) =>
-      at(
-        i * 60 + 30,
-        0,
-        '<circle cx="0" cy="17" r="9"/><path d="M-18 90V52C-18 37 -10 31 0 31S18 37 18 52V90M-9 90V56M9 90V56"/>',
-      ),
-    ) + '<g class="crew-scan"><path class="scan-glow" d="M-26 4H0V94H-26Z"/><path class="scan-line" d="M0 4V94"/></g>',
+    '0 0 240 80',
+    repeat(4, (i) => at(i * 60 + 28, 4, PERSON)) +
+      '<g class="crew-scan"><path class="scan-glow" d="M-24 0H0V80H-24Z"/><path class="scan-line" d="M0 0H4V80H0Z"/></g>',
   );
 
 /** A flat line that starts to beat, harder each time. */
 function pulse(alive: boolean) {
-  const beat = (size: number) =>
-    'l6 ' +
-    -5 * size +
-    ' 6 ' +
-    5 * size +
-    'h6l5 ' +
-    6 * size +
-    ' 7 ' +
-    -34 * size +
-    ' 8 ' +
-    46 * size +
-    ' 6 ' +
-    -18 * size;
-  const path = 'M0 42H55' + (alive ? beat(0.3) + 'h22' + beat(0.6) + 'h20' + beat(0.95) : '') + 'H300';
-  return svg('event-pulse' + (alive ? '' : ' flat'), '0 0 300 74', '<path pathLength="100" d="' + path + '"/>');
+  const trace = new Pixels();
+  let x = 0;
+  const go = (...steps: [number, number][]) => {
+    for (const [dx, y] of steps) trace.line([x, last], [(x += dx), (last = y)]);
+  };
+  let last = 24;
+  go([26, 24]);
+  if (alive)
+    for (const size of [0.3, 0.6, 0.95])
+      go(
+        [3, 24 - 3 * size],
+        [3, 24],
+        [3, 24],
+        [2, 24 + 4 * size],
+        [3, 24 - 22 * size],
+        [4, 24 + 13 * size],
+        [3, 24],
+        [10, 24],
+      );
+  go([149 - x, 24]);
+  return svg('event-pulse' + (alive ? '' : ' flat'), '0 0 150 40', pathHTML(trace));
 }
 
 const PICTURES: Record<Picture, () => string> = {
   fire: flames,
   blast: flames,
   failure,
-  heat: () => heat(12) + '<p class="event-degrees" data-degrees></p>',
-  overheat: () => heat(15) + '<p class="event-degrees" data-degrees></p>',
+  heat: () => gauge(12) + '<p class="event-degrees" data-degrees></p>',
+  overheat: () => gauge(15) + '<p class="event-degrees" data-degrees></p>',
   contacts,
   hatching: () => eggs('hatching'),
   guarded: () => eggs('guarded', drones()),
@@ -282,6 +314,8 @@ export function drawEvent(stage: HTMLElement, event: EventScene, title: string, 
   const text = known || still ? title : title.replace(/\S/g, (_, i: number) => '#/<>%=+*'[(tick * 3 + i * 5) % 8]);
   if (heading.textContent !== text) heading.textContent = text;
   heading.classList.toggle('known', known);
+  const fire = stage.querySelector<HTMLCanvasElement>('[data-fire]');
+  if (fire) drawFire(fire, Math.min(1, time / event.titleAt), time, still);
   const degrees = stage.querySelector('[data-degrees]');
   if (!degrees) return;
   const part = still ? 1 : Math.min(1, time / (event.titleAt * 0.9));

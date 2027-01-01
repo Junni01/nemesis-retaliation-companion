@@ -39,88 +39,13 @@
 .diagram-controls .note:empty {
   display: none;
 }
-.map-turn {
-  transform: rotate(var(--turn));
-  transition: transform 0.45s cubic-bezier(0.3, 0, 0.2, 1);
-}
-.map-upright {
-  transform: rotate(calc(-1 * var(--turn)));
-  transition: transform 0.45s cubic-bezier(0.3, 0, 0.2, 1);
-}
-.map.live .map-turn,
-.map.live .map-upright {
-  transition: none;
-}
-.map-ground {
-  fill: var(--bg);
-  stroke: var(--line);
-}
-.map-ticks {
-  fill: none;
-  stroke: var(--muted);
-}
-.map-neighbour {
-  fill: none;
-  stroke: var(--line);
-  stroke-width: 1.5;
-  stroke-dasharray: 5 5;
-}
-.map-neighbour.linked {
-  fill: var(--bg);
-  stroke: var(--muted);
-}
-.map-floor {
-  fill: var(--line);
-}
-.map-plates {
-  fill: none;
-  stroke: var(--bg);
-  stroke-width: 2;
-}
-.map-walls {
-  fill: none;
-  stroke: var(--glow);
-  stroke-width: 3.5;
-}
-.map-room {
-  fill: var(--bg);
-  stroke: var(--glow);
-  stroke-width: 4;
-  stroke-linejoin: round;
-}
-.map-room-inner {
-  fill: none;
-  stroke: var(--glow);
-}
+
 .map-room-type,
 .map-compass {
   text-anchor: middle;
   dominant-baseline: central;
 }
-.map-room-type {
-  fill: var(--hi);
-  font-size: 40px;
-}
-.map-room-type.unknown {
-  font-size: 64px;
-}
-.map-compass {
-  fill: var(--glow);
-  font-size: 24px;
-}
-.map-compass.north {
-  fill: var(--glow);
-  font-size: 28px;
-}
-.map-sweep {
-  visibility: hidden;
-  fill: var(--glow);
-  stroke: var(--glow);
-  stroke-width: 1.5;
-}
-.map-sweep path:first-child {
-  stroke: none;
-}
+
 .map-legend {
   display: flex;
   flex-wrap: wrap;
@@ -148,52 +73,12 @@
   }
 }
 
-/* A new room is scanned in: one sweep, then corridors and markers appear. */
-#view.reveal .map-sweep {
-  visibility: visible;
-  animation: map-sweep 1.1s ease-in-out both;
-}
-#view.reveal .map-corridor {
-  animation: map-extend 0.35s 0.35s ease-out backwards;
-}
 #view.reveal .map-content {
   animation: map-appear 0.2s 0.6s backwards;
 }
-#view.reveal .map-turn .map-marker {
-  animation: map-ping 0.4s 0.9s ease-out backwards;
-}
-@keyframes map-sweep {
-  from {
-    transform: rotate(0);
-  }
-  85% {
-    opacity: 1;
-  }
-  to {
-    transform: rotate(360deg);
-    opacity: 0;
-  }
-}
-@keyframes map-extend {
-  from {
-    transform: translateX(-60px);
-    opacity: 0;
-  }
-}
+
 @keyframes map-appear {
   from {
     opacity: 0;
-  }
-}
-@keyframes map-ping {
-  from {
-    transform: scale(2);
-    opacity: 0;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .map-turn,
-  .map-upright {
-    transition: none;
   }
 }

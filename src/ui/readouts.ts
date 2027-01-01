@@ -4,43 +4,7 @@ import { LAST_ROUND } from '../game/constants';
 import { TOKENS } from '../data/tokens';
 import { s } from '../game/state';
 import { button, escapeHtml } from './html';
-
-// iPad readouts on the Round tab. Everything shown is real game data; the phone keeps it in the menu.
-export function vitalsPath(level: number) {
-  let d = 'M0 30';
-  for (let i = 0; i < 5; i++) {
-    const x = i * 60,
-      y = (n: number) => (30 - n * level).toFixed(1);
-    d += level
-      ? ' H' +
-        (x + 16) +
-        ' L' +
-        (x + 20) +
-        ' ' +
-        y(5) +
-        ' L' +
-        (x + 24) +
-        ' 30 H' +
-        (x + 28) +
-        ' L' +
-        (x + 32) +
-        ' ' +
-        y(-7) +
-        ' L' +
-        (x + 37) +
-        ' ' +
-        y(26) +
-        ' L' +
-        (x + 42) +
-        ' ' +
-        y(-14) +
-        ' L' +
-        (x + 46) +
-        ' 30'
-      : '';
-  }
-  return d + ' H300';
-}
+import { vitalsHTML } from './pictures';
 
 /** The round and the Queen, in one line above every tab. */
 export function homeStatusHTML(s: GameState) {
@@ -56,6 +20,7 @@ export function homeStatusHTML(s: GameState) {
   );
 }
 
+// iPad readouts on the Cycle tab. Everything shown is real game data; the phone keeps it in the menu.
 export function telemetryHTML(s: GameState) {
   const queen = s.decks.queen.length,
     total = CATALOG.queen.length;
@@ -72,13 +37,8 @@ export function telemetryHTML(s: GameState) {
     all +
     '</b></div>';
   return (
-    '<div class="telemetry"><section class="readout"><h2>Queen vitals</h2><svg class="vitals' +
-    (queen ? '' : ' flat') +
-    '" viewBox="0 0 300 48" preserveAspectRatio="none" aria-hidden="true"><path d="' +
-    vitalsPath(queen ? 0.3 + (0.7 * queen) / total : 0) +
-    '"/><path class="vitals-pulse" pathLength="100" d="' +
-    vitalsPath(queen ? 0.3 + (0.7 * queen) / total : 0) +
-    '"/></svg>' +
+    '<div class="telemetry"><section class="readout"><h2>Queen vitals</h2>' +
+    vitalsHTML(queen ? 0.3 + (0.7 * queen) / total : 0, 170, 30, 6) +
     (queen ? bar('Health', queen, total) : '<p class="flatline">No signal · Queen dead</p>') +
     '</section><section class="readout"><h2>Data banks</h2>' +
     bar('Event', s.decks.event.length, CATALOG.event.length) +
