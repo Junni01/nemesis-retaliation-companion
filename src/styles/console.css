@@ -182,11 +182,6 @@ button.choice:hover:active * {
   visibility: visible;
 }
 
-/* The view already shows them: only the build-up lets them fall. */
-#view .drop .pip {
-  animation: none;
-}
-
 .hex-map .unknown:nth-child(2) {
   animation-delay: 0.6s;
 }

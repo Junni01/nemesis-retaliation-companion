@@ -56,23 +56,32 @@
 .pip-glow {
   fill: var(--glow);
   opacity: 0.3;
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: pip 1.1s ease-in-out infinite;
 }
-/* They wait in the dark: restless, but they come no closer. */
+/*
+ * The tracker sees them only in flashes: each one fades in steps, and the next is somewhere else.
+ * They wait in the dark: restless, but they come no closer.
+ */
 .blip:not(.drop):not(.queen).on {
-  animation: lurk 2.6s ease-in-out calc(var(--i) * -0.7s) infinite;
+  animation:
+    blink 0.75s step-end infinite,
+    lurk 3s step-end infinite;
+  animation-delay: 0s, calc(var(--i) * -0.75s);
+}
+/* In the build-up each starts with a flash as it is found. Later they are out of step with each other. */
+#view .blip:not(.drop):not(.queen).on {
+  animation-delay: calc(var(--i) * -0.48s), calc(var(--i) * -1.23s);
 }
 .blip.queen {
   stroke: var(--hi);
   stroke-width: 9;
-  animation: alarm 0.9s ease-in-out infinite;
+  animation: blink 0.75s step-end infinite;
 }
 /* From the ceiling: it falls towards the screen and lands in the room. */
 .drop .pip {
   transform-origin: 120px 120px;
-  animation: drop 0.4s cubic-bezier(0.6, 0, 1, 0.6) backwards;
+  animation:
+    drop 0.4s steps(4) backwards,
+    blink 0.75s step-end 0.4s infinite;
 }
 .drop-ring {
   stroke: var(--glow);
@@ -85,7 +94,7 @@
 }
 /* The view already shows them: only the build-up lets them fall. */
 #view .drop .pip {
-  animation: none;
+  animation: blink 0.75s step-end infinite;
 }
 .hex-map path {
   stroke: var(--glow);
@@ -104,18 +113,33 @@
     transform: rotate(1turn);
   }
 }
-@keyframes pip {
-  50% {
-    transform: scale(1.7);
-    opacity: 0.1;
+@keyframes blink {
+  0% {
+    opacity: 1;
+  }
+  36% {
+    opacity: 0.55;
+  }
+  52% {
+    opacity: 0.25;
+  }
+  68% {
+    opacity: 0.05;
   }
 }
+/* One place for each flash. */
 @keyframes lurk {
-  30% {
-    transform: translate(3px, -3px);
+  0% {
+    transform: translate(0, 0);
   }
-  65% {
-    transform: translate(-3px, 2px);
+  25% {
+    transform: translate(6px, -4px);
+  }
+  50% {
+    transform: translate(-3px, -6px);
+  }
+  75% {
+    transform: translate(-7px, 3px);
   }
 }
 @keyframes drop {
@@ -152,7 +176,9 @@ body:not(.fx) .radar-sweep {
 }
 .contact {
   fill: var(--hi);
-  animation: close-in calc(var(--length) * 0.6) steps(9) backwards;
+  animation:
+    close-in calc(var(--length) * 0.6) steps(6) backwards,
+    blink 0.75s step-end infinite;
 }
 @media (prefers-reduced-motion: reduce) {
   .radar .radar-ping {
